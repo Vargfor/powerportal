@@ -15,6 +15,7 @@ define('gimle\\SITE_DIR', substr(__DIR__, 0, strrpos(__DIR__, DIRECTORY_SEPARATO
 require SITE_DIR . 'module/gimle/init.php';
 
 require SITE_DIR . 'lib/tilgang.php';
+require SITE_DIR . 'lib/melding.php';
 
 ini_set('session.use_strict_mode', '1');
 session_start();
@@ -72,6 +73,10 @@ $router->bind('pc', 'logg-ut', static function () use ($visSide): void {
 }, [], Router::R_POST);
 
 foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav) {
+	$metoder = Router::R_GET | Router::R_HEAD;
+	if ($krav === 'leverandor') {
+		$metoder |= Router::R_POST;
+	}
 	$router->bind('pc', $sti, static function () use ($router, $rolle, $krav, $visSide): void {
 		if ($rolle === null) {
 			omdiriger();
@@ -80,13 +85,26 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 			$visSide('Ingen tilgang', 'Kontoen din har ikke tilgang til denne siden.', 403);
 			return;
 		}
-		if ($rolle === 'leverandor') {
-			Canvas::title('Meld inn forventet strømforbruk – Powerportal');
-			$router->setTemplate('melding');
-		} else {
+		if ($rolle === 'leser') {
 			$visSide('Meldingsoversikt', 'Kartet og tekstoversikten er under utvikling.');
+			return;
 		}
-	});
+
+		$verdier = $feil = [];
+		$melding = null;
+		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+			if (!gyldigToken()) {
+				$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
+				return;
+			}
+			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto']);
+			if ($feil) {
+				http_response_code(422);
+			}
+		}
+		Canvas::title(($feil ? 'Rett feil – ' : '') . 'Meld inn forventet strømforbruk – Powerportal');
+		$router->setTemplate('melding', $verdier, $feil, $melding !== null);
+	}, [], $metoder);
 }
 
 $router->dispatch();

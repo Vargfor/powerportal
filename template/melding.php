@@ -1,45 +1,64 @@
 <?php
 declare(strict_types=1);
 namespace gimle;
+[$verdier, $feil, $gyldig] = inc_get_args();
 ?>
 <h1>Meld inn forventet strømforbruk</h1>
 <p>Innlogget som <strong><?=htmlspecialchars($_SESSION['konto'])?></strong></p>
 <p>Velg fylke og periode for kundene dine. Alle feltene er obligatoriske.</p>
 
-<form class="melding" method="post" action="<?=htmlspecialchars(BASE_PATH)?>leverandor">
+<?php if ($feil): ?>
+	<p class="feil" tabindex="-1" autofocus>Rett feltene som er merket med feil, og kontroller meldingen på nytt.</p>
+<?php elseif ($gyldig): ?>
+	<p tabindex="-1" autofocus><strong>Meldingen er gyldig.</strong> Den er ikke lagret.</p>
+<?php endif; ?>
+
+<form class="melding" method="post" action="<?=htmlspecialchars(BASE_PATH)?>leverandor" novalidate>
 	<input type="hidden" name="csrf" value="<?=$_SESSION['csrf']?>">
 	<label for="fylke">Fylke</label>
-	<select id="fylke" name="fylke" required>
+	<?php if (isset($feil['fylke'])): ?>
+		<p class="feil" id="feil-fylke"><?=$feil['fylke']?></p>
+	<?php endif; ?>
+	<select id="fylke" name="fylke" required
+		<?=isset($feil['fylke']) ? 'aria-invalid="true" aria-describedby="feil-fylke"' : ''?>>
 		<option value="">Velg fylke</option>
-		<option>Buskerud</option>
-		<option>Telemark</option>
-		<option>Vestfold</option>
+		<?php foreach (FYLKER as $fylke): ?>
+			<option<?=($verdier['fylke'] ?? '') === $fylke ? ' selected' : ''?>><?=$fylke?></option>
+		<?php endforeach; ?>
 	</select>
 
 	<p id="datoformat">Skriv dag, måned og år, for eksempel 14/12/2026.</p>
 	<?php foreach (['fra_dato' => 'Fra og med', 'til_dato' => 'Til og med'] as $felt => $etikett): ?>
 		<label for="<?=$felt?>"><?=$etikett?></label>
+		<?php if (isset($feil[$felt])): ?>
+			<p class="feil" id="feil-<?=$felt?>"><?=$feil[$felt]?></p>
+		<?php endif; ?>
 		<div class="dato">
 			<input type="text" id="<?=$felt?>" name="<?=$felt?>" required
-				aria-describedby="datoformat" placeholder="dd/mm/åååå"
+				value="<?=htmlspecialchars($verdier[$felt] ?? '')?>" placeholder="dd/mm/åååå"
+				aria-describedby="datoformat<?=isset($feil[$felt]) ? ' feil-' . $felt : ''?>"
+				<?=isset($feil[$felt]) ? 'aria-invalid="true"' : ''?>
 				pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}">
 		</div>
 	<?php endforeach; ?>
 
 	<fieldset>
 		<legend>Forventet strømforbruk</legend>
-		<label>
-			<input type="radio" name="endring" value="hoyere" required>
-			Høyere enn vanlig
-		</label>
-		<label>
-			<input type="radio" name="endring" value="lavere" required>
-			Lavere enn vanlig
-		</label>
+		<?php if (isset($feil['endring'])): ?>
+			<p class="feil" id="feil-endring"><?=$feil['endring']?></p>
+		<?php endif; ?>
+		<?php foreach (ENDRINGER as $verdi => $etikett): ?>
+			<label>
+				<input type="radio" name="endring" value="<?=$verdi?>" required
+					<?=($verdier['endring'] ?? '') === $verdi ? 'checked' : ''?>
+					<?=isset($feil['endring']) ? 'aria-invalid="true" aria-describedby="feil-endring"' : ''?>>
+				<?=$etikett?>
+			</label>
+		<?php endforeach; ?>
 	</fieldset>
 
-	<p id="skjemastatus">Du kan prøve skjemaet. Innsending er foreløpig slått av, og ingen opplysninger blir lagret.</p>
-	<button type="submit" disabled aria-describedby="skjemastatus">Send inn melding</button>
+	<p id="skjemastatus">Du kan kontrollere meldingen uten å lagre den.</p>
+	<button type="submit" aria-describedby="skjemastatus">Kontroller melding</button>
 </form>
 <script src="<?=htmlspecialchars(BASE_PATH)?>dato.js" defer></script>
 <?php return true;
