@@ -18,7 +18,7 @@ Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de 
 |---|---|---|
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
 | Uvedkommende får se rapporter | Krev leserrolle for kart og tekstoversikt. Hold CSV-filen utenfor webroten. | T09 og egen rolletest når oversikten finnes |
-| Ugyldige datoer eller verdier gir en misvisende oversikt | Kontroller kalenderdatoer, rekkefølge, fylke og endring på serveren. | T01, T02, T05–T07 |
+| Et feiltastet årstall kan være en gyldig dato og likevel gi en misvisende oversikt | Kontroller kalenderdatoer, toårsgrensen, rekkefølge, fylke og endring på serveren. Ignorer grenser oppgitt av nettleseren. | T01, T02, T05–T07 og [grensetestene](testlogg.md#grensetester-for-meldingsdatoer) |
 | Et annet nettsted utløser en handling i en aktiv økt | Kontroller CSRF-token på serveren. | T11 |
 | Neste bruker på samme maskin får tilgang | Avslutt økten og kontroller tilgang på nytt. | T12 |
 | Samtidige innsendinger eller sideoppdatering skader datagrunnlaget | Lås filen mens den skrives og omdiriger etter lagring. | T08 og separat kontroll med samtidige innsendinger |

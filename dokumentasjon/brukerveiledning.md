@@ -13,6 +13,8 @@ Ved feil passord kan du rette brukernavnet eller skrive passordet på nytt. Hvis
 
 ## Prøv skjemaet som strømleverandør
 
+Startdato og sluttdato kan være opptil to år før eller etter dagens dato i Norge. Begge grensedatoene er tillatt. Du ser det gjeldende intervallet over datofeltene. Hvis du får en feilmelding, velg en dato innenfor intervallet og prøv på nytt.
+
 1. Logg inn med testkontoen `leverandor01`.
 2. Velg **Telemark**. Skriv **14/12/2026** i «Fra og med» og **16/12/2026** i «Til og med». Begge dagene er med i perioden. Du kan også taste åtte sifre, for eksempel `14122026`, så setter skjemaet inn skråstrekene. Hvis knappen **Kalender** vises, kan du velge dato der.
 3. Velg **Høyere enn vanlig** når du forventer at egne kunder vil bruke mer strøm.

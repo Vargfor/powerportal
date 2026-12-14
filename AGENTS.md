@@ -2,6 +2,7 @@
 
 ## Planer og arbeidslogg
 
+- Dokumenter automatisk alle endringer brukeren ber om, uten å spørre om dokumentasjon fra gang til gang. Før ønsket, begrunnelsen når den er kjent, gjennomføringen og faktiske testresultater i arbeidsloggen. Oppdater berørte fag- og brukerdokumenter i samme arbeidsøkt. Skill kandidatens ønsker fra valg Codex gjorde underveis.
 - Lagre hver ferdige plan fra Plan Mode i sin helhet som Markdown i `dokumentasjon/planer/`. Hvis modusen hindrer filendringer, lagre alle ventende planer så snart filendringer er tillatt. Ta også med planer som senere er revidert.
 - Bruk `ÅÅÅÅ-MM-DD-dag-NN-kort-tittel.md` i fagprøven og `ÅÅÅÅ-MM-DD-kort-tittel.md` ellers. Gi nye revisjoner en egen fil med suffiks `-v2`, `-v3` osv. Bevar originalen og knytt revisjoner til forrige versjon.
 - Legg en relativ lenke til riktig arbeidslogg over den opprinnelige planteksten. Lenk tilbake fra loggen. Bevar planen slik den ble lagt frem, også etter gjennomføring. Registrer resultatene i loggen.

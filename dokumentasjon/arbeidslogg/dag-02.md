@@ -74,3 +74,17 @@ Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-e
 **Gjenstår.** Kandidaten prøver valideringen. CSV-lagring er neste del. Kandidatens tre kontroller av lagrede data, avvist periode og lesertilgang står fortsatt åpne.
 
 **Git.** Servervalidering og PHP-test ligger i `b441ee8`. Codex kjørte `php tester/melding.php` med godkjent resultat.
+
+## Forbedring under testing – toårsgrense
+
+**Kandidatens initiativ.** Under gjennomgangen av del 4 påpekte kandidaten at datoer kan ha riktig format og likevel ligge for langt tilbake eller frem i tid. Kandidaten foreslo en grense på to år i begge retninger og ba om at den ble innført. Dette reduserer risikoen for at et feiltastet årstall gir en misvisende rapport.
+
+**Prioritering.** Endringen ble lagt inn i servervalideringen før CSV-lagring. Begge feltene skal kontrolleres mot dagens dato i Norge, og begge grensedatoer skal godtas. Endringen påvirker skjema, validering og tester. Den endrer verken CSV-format eller kandidatens oppgave med datofilteret.
+
+**Codex-bidrag.** Codex endret `lib/melding.php`, `public/index.php`, `template/melding.php` og `public/dato.js` slik at serveren og begge kalenderne bruker samme intervall. Codex valgte 28. februar som grense i begge retninger når dagens dato er 29. februar. Brukerveiledning, systemdokumentasjon og sikkerhetsvurdering ble oppdatert.
+
+**Kontroller.** Codex utvidet `tester/melding.php` med faste testdatoer og kontrollerte grensedatoer, skuddår, norsk midnatt og begge feltene hver for seg. Chromium og direkte HTTPS-kall bekreftet at grensedatoene godtas og datoer utenfor avvises. Se [testresultatene](../testlogg.md#grensetester-for-meldingsdatoer). Kandidatens egen test av den nye regelen og del 5 med CSV-lagring gjenstår.
+
+**Dokumentasjonsrutine.** Kandidaten ba om at alle etterspurte endringer dokumenteres fortløpende uten spørsmål om dokumentasjon hver gang. Codex la dette inn i [prosjektinstruksene](../../AGENTS.md).
+
+**Git.** Implementeringen og grensetestene ligger i `26733a6`.

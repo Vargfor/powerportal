@@ -51,6 +51,19 @@ Kandidaten bekreftet at datotesten fungerte etter formatendringen. Codex gjennom
 
 Ingen CSV-fil fantes før eller etter testene. Kjør `php tester/melding.php` for å gjenta PHP-kontrollene av felt og avsender.
 
+## Grensetester for meldingsdatoer
+
+Codex kjørte testene 14. desember 2026. Kjør `php tester/melding.php` fra prosjektroten for å gjenta PHP-testene. De bruker faste tidspunkter slik at resultatene kan gjentas etter at kalenderen har gått videre. Ved manuell test i portalen brukes intervallet som står over datofeltene.
+
+| Kontroll | Forventet resultat | Faktisk resultat |
+|---|---|---|
+| Start 14/12/2024 og slutt 14/12/2028 | Begge grenser er tillatt | HTTP 200. Begge kalenderne hadde riktige grenser. |
+| Start 13/12/2024 og slutt 15/12/2028 | Feil ved begge feltene med tillatt intervall | HTTP 422 og to feltfeil i Chromium ved 320 pikslers bredde |
+| Direkte POST uten JavaScript med start etter øvre grense og slutt før nedre grense | Serveren bruker egne grenser | HTTP 422 og to grensefeil selv med andre grenser i POST |
+| Éndagsperioder på begge grensene og 29/02/2028 | Alle tre godtas | Bestått i PHP |
+| Referansedato 29/02/2028 | Grenser 28/02/2026 og 28/02/2030 | Bestått i PHP |
+| Norsk midnatt ved årsskifte og om sommeren | Datoen skifter etter norsk vintertid og sommertid | Bestått i PHP, også med Honolulu som standardtidssone |
+
 ## Tester av meldingsflyten med lagring
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
