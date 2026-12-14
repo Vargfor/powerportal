@@ -28,7 +28,9 @@ Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved fei
 
 Gimle viser `template/melding.php` etter rollekontrollen. Skjemaet har fire obligatoriske felt og et skjult CSRF-token. Kontoen vises som tekst. Fylke, periode og endring er tomme ved første visning, slik at leverandøren velger verdiene selv.
 
-Sendeknappen er deaktivert. Ruten behandler foreløpig ingen innsendinger. Servervalidering, CSV-lagring og kart gjenstår.
+Begge datofeltene bruker `dd/mm/åååå` uavhengig av nettleserens språk. Med JavaScript setter `public/dato.js` inn skråstreker ved inntasting av sifre og viser en kalenderknapp i nettlesere som støtter det. Uten JavaScript kan brukeren skrive datoen med skråstreker selv.
+
+Sendeknappen er deaktivert. Ruten behandler foreløpig ingen innsendinger. Når lagring kobles til, må serveren kontrollere at datoene er gyldige i formatet `d/m/Y` og gjøre dem om til `Y-m-d` før skriving til CSV. Kartet gjenstår.
 
 ## Avtalt dataflyt
 

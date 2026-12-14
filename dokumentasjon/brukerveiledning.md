@@ -14,7 +14,7 @@ Ved feil passord kan du rette brukernavnet eller skrive passordet på nytt. Hvis
 ## Prøv skjemaet som strømleverandør
 
 1. Logg inn med testkontoen `leverandor01`.
-2. Velg **Telemark**. Angi **14. desember 2026** som første dag og **16. desember 2026** som siste dag. Begge dagene er med i perioden.
+2. Velg **Telemark**. Skriv **14/12/2026** i «Fra og med» og **16/12/2026** i «Til og med». Begge dagene er med i perioden. Du kan også taste åtte sifre, for eksempel `14122026`, så setter skjemaet inn skråstrekene. Hvis knappen **Kalender** vises, kan du velge dato der.
 3. Velg **Høyere enn vanlig** når du forventer at egne kunder vil bruke mer strøm.
 4. Bruk Tab for å gå mellom feltene og piltastene for å skifte mellom høyere og lavere forbruk. Kontroller at du ser hvilket felt som har fokus.
 5. Logg ut når du er ferdig. **Send inn melding** er foreløpig deaktivert. Ingen melding blir lagret.

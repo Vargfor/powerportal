@@ -30,6 +30,12 @@ Codex åpnet `leverandor` over HTTPS. Leverandøren fikk HTTP 200 og skjemaet. B
 
 Codex brukte Playwright og Chromium. Tab flyttet fokus til fylke, begge datofelt og radiogruppen. Tastaturvalget av Telemark og bytte mellom høyere og lavere med piltastene fungerte. Fokusmarkøren på radioknappen var synlig. Playwright fylte inn datoene automatisk. Nettleseren viste måned først, mens skjemaverdiene var `2026-12-14` og `2026-12-16`. Skjemaet hadde ingen vannrett rulling ved 320 eller 1100 pikslers bredde.
 
+## Ny kontroll etter endring av datoformat – 14. desember 2026
+
+Codex testet i Chromium med norsk og amerikansk språk ved 320 og 1100 pikslers bredde. Tastaturinntasting av `14/12/2026` og `16122026` ga henholdsvis `14/12/2026` og `16/12/2026`. En simulert endring i kalenderfeltet ga `03/02/2026` for 3. februar. Selve kalendervinduet ble ikke testet manuelt.
+
+Nettleseren godtok 29/02/2024 og avviste 29/02/2025, 31/02/2026, 12/14/2026, 2026-12-14 og tomt felt. Etter justering av bredden fikk både datoer og knappetekst plass. Serverkontrollen i T06 gjenstår.
+
 ## Tester av meldingsflyten
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
@@ -43,6 +49,6 @@ Codex brukte Playwright og Chromium. Tab flyttet fokus til fylke, begge datofelt
 | T07 | Bruk samme start- og sluttdato | Godkjent | — | Ikke kjørt | — |
 | T08 | Oppdater siden etter innsending | Ingen duplikat | — | Ikke kjørt | — |
 | T09 | Forsøk å åpne CSV-filen direkte via nettleseren | Ingen tilgang til innholdet | — | Ikke kjørt | — |
-| T10 | Gjennomfør skjemaet med tastatur | Alle kontroller er tilgjengelige | Navigasjon og valg fungerte i Chromium | Delvis testet av Codex | Gjenstår å taste datoer og sende inn med tastatur når knappen er aktiv. |
+| T10 | Gjennomfør skjemaet med tastatur | Alle kontroller er tilgjengelige | Navigasjon og valg fungerte i Chromium | Delvis testet av Codex | Datofeltene ble også prøvd med tastatur etter endringen. Innsending gjenstår. |
 | T11 | Send inn uten gyldig CSRF-token | Avvist | — | Ikke kjørt | — |
 | T12 | Logg ut og forsøk å åpne skjemaet igjen | Krever innlogging | Etter utlogging førte direkte åpning av leverandørsiden til innlogging uten skjema for alle tre kontoer. | Bestått av Codex | Kontrollert via HTTPS og i Chromium. |

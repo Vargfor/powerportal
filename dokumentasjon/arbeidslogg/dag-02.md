@@ -52,3 +52,13 @@ Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-e
 **Dokumentasjon.** Codex oppdaterte brukerveiledningen, systemdokumentasjonen, kildene og testloggen. Kandidaten gjennomgår skjemaet før neste del med servervalidering og CSV-lagring.
 
 **Git.** Meldingsskjemaet til gjennomgang ligger i `2579199`.
+
+## Tilpasning av datoformat i del 3
+
+**Kandidatens valg.** Begge datofelt skal vise dag før måned med skråstreker, som i 14/12/2026. Nettleserens standardfelt hadde vist måned først.
+
+**Codex** endret `template/melding.php`, opprettet `public/dato.js` og tilpasset `public/portal.css`. Tekstfeltene bruker fast datoformat. Kalenderen er tilgjengelig der nettleseren støtter den. Brukerveiledningen og systemdokumentasjonen beskriver endringen. I neste del skal serveren tolke dag først og konvertere gyldige datoer til det avtalte CSV-formatet før lagring.
+
+**Kontroll.** PHP og JavaScript besto syntakskontroll. Første skjermbilde ved 320 piksler viste avkortet knappetekst. Codex justerte bredden og gjentok kontrollen i Chromium. Begge språkinnstillingene ga samme datoformat. Se [testloggen](../testlogg.md). Ingen innsending eller lagring ble aktivert.
+
+**Git.** Datoendringen ligger i `d88fc13`.
