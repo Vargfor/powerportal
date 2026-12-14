@@ -40,3 +40,15 @@ Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-e
 **Gjenstår.** Kandidaten gjennomgår innloggingen. Neste del er meldingsskjemaet. Det skal gjennomgås før validering og CSV-lagring kobles på. T01–T12 er fortsatt åpne.
 
 **Git.** Implementeringen av innlogging og rollesider ligger i `4abb4e7`.
+
+**Kandidatens gjennomgang.** Kandidaten bekreftet at gjennomgang og testing av del 2 var gjennomført uten merknader. Enkeltkontroller ble ikke spesifisert. Resultatene fra Codex står separat i testloggen.
+
+## Del 3 – meldingsskjema til gjennomgang
+
+**Codex** koblet leverandørsiden i `public/index.php` til `template/melding.php`. Skjemaet viser fire obligatoriske felt. Kontoen vises som tekst slik at leverandøren ser hvem meldingen gjelder. Sendeknappen er deaktivert med en forklaring frem til gjennomgangen. `public/portal.css` gir synlig fokus og markerer valget med radioknapp, skriftvekt og bakgrunn.
+
+**Kontroller.** Begge endrede PHP-filer besto syntakskontroll. Den første Chromium-pakken var for x86-64. Codex hentet ARM64-utgaven av nettleseren i en midlertidig mappe utenfor prosjektet. Skjemaet ble kontrollert med tastatur, to skjermbredder og alle tre testkontoene. [Testloggen](../testlogg.md) beskriver T10 og T12, hva som fungerte og hva som gjenstår. Ingen melding ble sendt eller lagret.
+
+**Dokumentasjon.** Codex oppdaterte brukerveiledningen, systemdokumentasjonen, kildene og testloggen. Kandidaten gjennomgår skjemaet før neste del med servervalidering og CSV-lagring.
+
+**Git.** Meldingsskjemaet til gjennomgang ligger i `2579199`.

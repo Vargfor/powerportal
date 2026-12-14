@@ -10,4 +10,4 @@
 
 ## Bidrag
 
-OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.
+OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. Codex har også laget meldingsskjemaet til gjennomgang. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.

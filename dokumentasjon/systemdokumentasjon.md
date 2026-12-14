@@ -18,11 +18,17 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 | Rute | Metode | Resultat |
 |---|---|---|
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
-| `leverandor` | GET | Startside for `leverandor01` |
+| `leverandor` | GET | Meldingsskjema for `leverandor01` |
 | `oversikt` | GET | Startside for `fornybar01` og `statlig01` |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
-Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Startsidene viser foreløpig rollen og hva som er under utvikling. Skjema, CSV-lagring og kart gjenstår.
+Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Leverandøren kan prøve meldingsskjemaet. Leserne ser en midlertidig startside.
+
+## Meldingsskjema til gjennomgang
+
+Gimle viser `template/melding.php` etter rollekontrollen. Skjemaet har fire obligatoriske felt og et skjult CSRF-token. Kontoen vises som tekst. Fylke, periode og endring er tomme ved første visning, slik at leverandøren velger verdiene selv.
+
+Sendeknappen er deaktivert. Ruten behandler foreløpig ingen innsendinger. Servervalidering, CSV-lagring og kart gjenstår.
 
 ## Avtalt dataflyt
 

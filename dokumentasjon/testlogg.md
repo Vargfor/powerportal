@@ -12,7 +12,7 @@ Ved avvist innsending skal filen være uendret. Hvis den manglet på forhånd, s
 
 ## Innlogging og roller – 14. desember 2026
 
-Codex testet PHP 8.4.27 i en isolert kopi og gjennomførte deretter en HTTPS-kontroll på prosjektets adresse. Git-referansen står i [arbeidsloggen](arbeidslogg/dag-02.md). Kandidatens egen gjennomgang gjenstår.
+Codex testet PHP 8.4.27 i en isolert kopi og gjennomførte deretter en HTTPS-kontroll på prosjektets adresse. Git-referansen står i [arbeidsloggen](arbeidslogg/dag-02.md). Kandidaten bekreftet i etterkant egen gjennomgang og testing av del 2 uten merknader. Tabellen viser kontrollene Codex utførte.
 
 | Test | Forventet | Faktisk resultat | Status |
 |---|---|---|---|
@@ -24,9 +24,13 @@ Codex testet PHP 8.4.27 i en isolert kopi og gjennomførte deretter en HTTPS-kon
 | Logg ut og åpne rollesiden igjen | Ny innlogging kreves | Alle tre ble sendt til innlogging. | Bestått i kopi og via HTTPS |
 | Sjekk webtilgang til stilark og private kontofiler med HEAD | Stilarket tilgjengelig, begge private filer utilgjengelige | HTTP 200 for CSS og 404 for begge private filer. | Bestått via HTTPS |
 
-## Planlagte tester av meldingsflyten
+## Meldingsskjema – 14. desember 2026
 
-T12 gjelder selve meldingsskjemaet. Kontrollen av rollesiden ovenfor dekker bare innloggingen.
+Codex åpnet `leverandor` over HTTPS. Leverandøren fikk HTTP 200 og skjemaet. Begge lesere fikk HTTP 403 uten skjemafeltene. Kontrollen omfatter visning. Innsending med leserrolle må fortsatt prøves i T03.
+
+Codex brukte Playwright og Chromium. Tab flyttet fokus til fylke, begge datofelt og radiogruppen. Tastaturvalget av Telemark og bytte mellom høyere og lavere med piltastene fungerte. Fokusmarkøren på radioknappen var synlig. Playwright fylte inn datoene automatisk. Nettleseren viste måned først, mens skjemaverdiene var `2026-12-14` og `2026-12-16`. Skjemaet hadde ingen vannrett rulling ved 320 eller 1100 pikslers bredde.
+
+## Tester av meldingsflyten
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
 |---|---|---|---|---|---|
@@ -39,6 +43,6 @@ T12 gjelder selve meldingsskjemaet. Kontrollen av rollesiden ovenfor dekker bare
 | T07 | Bruk samme start- og sluttdato | Godkjent | — | Ikke kjørt | — |
 | T08 | Oppdater siden etter innsending | Ingen duplikat | — | Ikke kjørt | — |
 | T09 | Forsøk å åpne CSV-filen direkte via nettleseren | Ingen tilgang til innholdet | — | Ikke kjørt | — |
-| T10 | Gjennomfør skjemaet med tastatur | Alle kontroller er tilgjengelige | — | Ikke kjørt | — |
+| T10 | Gjennomfør skjemaet med tastatur | Alle kontroller er tilgjengelige | Navigasjon og valg fungerte i Chromium | Delvis testet av Codex | Gjenstår å taste datoer og sende inn med tastatur når knappen er aktiv. |
 | T11 | Send inn uten gyldig CSRF-token | Avvist | — | Ikke kjørt | — |
-| T12 | Logg ut og forsøk å åpne skjemaet igjen | Krever innlogging | — | Ikke kjørt | — |
+| T12 | Logg ut og forsøk å åpne skjemaet igjen | Krever innlogging | Etter utlogging førte direkte åpning av leverandørsiden til innlogging uten skjema for alle tre kontoer. | Bestått av Codex | Kontrollert via HTTPS og i Chromium. |
