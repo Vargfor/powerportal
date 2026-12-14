@@ -62,3 +62,15 @@ Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-e
 **Kontroll.** PHP og JavaScript besto syntakskontroll. Første skjermbilde ved 320 piksler viste avkortet knappetekst. Codex justerte bredden og gjentok kontrollen i Chromium. Begge språkinnstillingene ga samme datoformat. Se [testloggen](../testlogg.md). Ingen innsending eller lagring ble aktivert.
 
 **Git.** Datoendringen ligger i `d88fc13`.
+
+**Kandidatens tilbakemelding.** Kandidaten bekreftet at datotesten nå fungerte. Dette gjelder datoformatet i skjemaet.
+
+## Del 4 – servervalidering
+
+**Codex** la til en egen POST-behandling for leverandører i `public/index.php`. Etter rolle- og CSRF-kontroll sjekker `lib/melding.php` feltverdier, kalenderdatoer og rekkefølge. Gyldige datoer gjøres om til CSV-format. Avsenderen kommer fra økten. `template/melding.php` beholder utfylte verdier og viser feil ved riktig felt. Knappen heter «Kontroller melding» mens lagring gjenstår.
+
+**Kontroll og dokumentasjon.** Codex testet PHP-koden, alle tre kontoene over HTTPS, tastaturnavigasjon og retting av sluttdato i Chromium. Resultatene står i [testloggen](../testlogg.md). `tester/melding.php` gjør feltkontrollene repeterbare. Systemdokumentasjon, brukerveiledning, sikkerhetsvurdering og kilder er oppdatert.
+
+**Gjenstår.** Kandidaten prøver valideringen. CSV-lagring er neste del. Kandidatens tre kontroller av lagrede data, avvist periode og lesertilgang står fortsatt åpne.
+
+**Git.** Servervalidering og PHP-test ligger i `b441ee8`. Codex kjørte `php tester/melding.php` med godkjent resultat.

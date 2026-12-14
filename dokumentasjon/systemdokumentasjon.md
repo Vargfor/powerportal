@@ -18,7 +18,7 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 | Rute | Metode | Resultat |
 |---|---|---|
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
-| `leverandor` | GET | Meldingsskjema for `leverandor01` |
+| `leverandor` | GET og POST | Vis skjema eller kontroller en melding for `leverandor01` |
 | `oversikt` | GET | Startside for `fornybar01` og `statlig01` |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
@@ -30,7 +30,9 @@ Gimle viser `template/melding.php` etter rollekontrollen. Skjemaet har fire obli
 
 Begge datofeltene bruker `dd/mm/åååå` uavhengig av nettleserens språk. Med JavaScript setter `public/dato.js` inn skråstreker ved inntasting av sifre og viser en kalenderknapp i nettlesere som støtter det. Uten JavaScript kan brukeren skrive datoen med skråstreker selv.
 
-Sendeknappen er deaktivert. Ruten behandler foreløpig ingen innsendinger. Når lagring kobles til, må serveren kontrollere at datoene er gyldige i formatet `d/m/Y` og gjøre dem om til `Y-m-d` før skriving til CSV. Kartet gjenstår.
+Ved **Kontroller melding** sjekker serveren rolle og CSRF-token før `lib/melding.php` kontrollerer feltene. Skjemaet bruker `novalidate` slik at serveren kan vise alle feil på norsk samlet. PHP kontrollerer datoformat, kalenderdatoer og rekkefølge. Ugyldige felt gir HTTP 422. Ved gyldige felt får brukeren en bekreftelse og PHP bygger en rad med datoene i formatet `Y-m-d`. Raden lagres foreløpig ikke.
+
+Kjør `php tester/melding.php` fra prosjektroten for å gjenta feltkontrollene uten nettleser eller skriving til fil. Rolle og CSRF må testes separat via HTTPS.
 
 ## Avtalt dataflyt
 

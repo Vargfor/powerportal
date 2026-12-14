@@ -17,7 +17,8 @@ Ved feil passord kan du rette brukernavnet eller skrive passordet på nytt. Hvis
 2. Velg **Telemark**. Skriv **14/12/2026** i «Fra og med» og **16/12/2026** i «Til og med». Begge dagene er med i perioden. Du kan også taste åtte sifre, for eksempel `14122026`, så setter skjemaet inn skråstrekene. Hvis knappen **Kalender** vises, kan du velge dato der.
 3. Velg **Høyere enn vanlig** når du forventer at egne kunder vil bruke mer strøm.
 4. Bruk Tab for å gå mellom feltene og piltastene for å skifte mellom høyere og lavere forbruk. Kontroller at du ser hvilket felt som har fokus.
-5. Logg ut når du er ferdig. **Send inn melding** er foreløpig deaktivert. Ingen melding blir lagret.
+5. Velg **Kontroller melding**. Hvis en dato er feil, les beskjeden ved feltet og rett datoen. Sluttdatoen kan være samme dag som startdatoen eller senere.
+6. Kontroller på nytt. «Meldingen er gyldig» betyr at feltene er godkjent. Ingen melding blir lagret i denne versjonen. Logg ut når du er ferdig.
 
 ## Planlagt oversikt for lesere
 

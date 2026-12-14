@@ -36,7 +36,22 @@ Codex testet i Chromium med norsk og amerikansk språk ved 320 og 1100 pikslers 
 
 Nettleseren godtok 29/02/2024 og avviste 29/02/2025, 31/02/2026, 12/14/2026, 2026-12-14 og tomt felt. Etter justering av bredden fikk både datoer og knappetekst plass. Serverkontrollen i T06 gjenstår.
 
-## Tester av meldingsflyten
+## Servervalidering før lagring – 14. desember 2026
+
+Kandidaten bekreftet at datotesten fungerte etter formatendringen. Codex gjennomførte kontrollene nedenfor separat. De gjelder validering uten lagring. T01–T11 må gjentas med CSV-lagring aktivert før hele flyten kan godkjennes.
+
+| Kontroll | Forventet | Faktisk resultat |
+|---|---|---|
+| Telemark 14.–16. desember og periode på én dag | Gyldig melding | HTTP 200 for begge. PHP ga forventet rad med ID fra økten. |
+| Omvendt periode og 31. februar | Datofeil ved riktig felt | HTTP 422. I Chromium ble fylke, datoer og endring beholdt. Retting ga godkjent melding. |
+| Ukjent fylke, ukjent endring og alle feltene tomme | Feltfeil | HTTP 422 og fire feltfeil ved tomt skjema |
+| POST med gyldig token fra hver leser og POST uten innlogging | Ingen tilgang | HTTP 403 for begge lesere. Utlogget bruker ble sendt til innlogging. |
+| Manglende eller feil token hos leverandør | Avvist | HTTP 403 for begge |
+| Tastatur og mobilbredde | Kontroller med Enter og les feilen uten vannrett rulling | Bekreftet i Chromium med feilvisning ved 320 piksler |
+
+Ingen CSV-fil fantes før eller etter testene. Kjør `php tester/melding.php` for å gjenta PHP-kontrollene av felt og avsender.
+
+## Tester av meldingsflyten med lagring
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
 |---|---|---|---|---|---|

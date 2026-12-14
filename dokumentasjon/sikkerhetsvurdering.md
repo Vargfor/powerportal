@@ -12,6 +12,8 @@ Tilgang til kontofilen avhenger også av hvem som er medlem av filens gruppe. F�
 
 ## Risiko og planlagte kontroller for meldinger
 
+Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de fire avtalte feltene som meldingsdata. Feltverdier må være tekst. Fylke og endring må finnes i de samme listene som brukes i skjemaet. Datoer må finnes i kalenderen. Datoene kodes med `htmlspecialchars()` når de vises igjen. Kontrollen kan fange feil format og omvendte perioder, men kan ikke avgjøre om en leverandørs anslag er riktig.
+
 | Risiko og konsekvens | Tiltak | Kontroll |
 |---|---|---|
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
