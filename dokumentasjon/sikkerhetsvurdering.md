@@ -1,0 +1,20 @@
+# Sikkerhetsvurdering for prototypen
+
+Prototypen bruker fiktive kontoer og meldinger. Hver melding trenger én leverandør-ID, fylke, to datoer og en forventet endring. Navn på privatkunder, målernummer, adresser og målte forbruksverdier er unødvendige.
+
+## Risiko og planlagte kontroller
+
+| Risiko og konsekvens | Tiltak | Kontroll |
+|---|---|---|
+| En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
+| Uvedkommende får se rapporter | Krev leserrolle for kart og tekstoversikt. Hold CSV-filen utenfor webroten. | T09 og egen rolletest når oversikten finnes |
+| Ugyldige datoer eller verdier gir en misvisende oversikt | Kontroller kalenderdatoer, rekkefølge, fylke og endring på serveren. | T01, T02, T05–T07 |
+| Et annet nettsted utløser en handling i en aktiv økt | Kontroller CSRF-token på serveren. | T11 |
+| Neste bruker på samme maskin får tilgang | Avslutt økten og kontroller tilgang på nytt. | T12 |
+| Samtidige innsendinger eller sideoppdatering skader datagrunnlaget | Lås filen mens den skrives og omdiriger etter lagring. | T08 og separat kontroll med samtidige innsendinger |
+
+Se [testloggen](testlogg.md) for faktisk resultat. At Git ignorerer en fil, sier ikke om webserveren kan levere filen.
+
+## Før bruk av reelle data
+
+Avklar hvem som tildeler og fjerner tilgang, hvor lenge rapporter lagres, hvordan feil rettes og hvordan data gjenopprettes ved tap. Undersøk om en rapport kan avsløre forhold hos enkeltkunder i små områder. Vurder behovet for database ved flere samtidige brukere.

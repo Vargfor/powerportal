@@ -1,0 +1,13 @@
+# Kilder og bidrag
+
+## Grunnlag for dag 2
+
+- Kandidatens prosjektbeskrivelse og [dagsplan](planer/2026-12-14-dag-02-innsending-og-csv.md) gir avgrensning, testkontoer, datafelt og arbeidsdeling.
+- [Gimles oppsett](../module/gimle/doc/setupsite.md), [ruter](../module/gimle/lib/gimle/router/routerbase.php) og [øktfunksjoner](../module/gimle/autoload/functions.php) viser hvordan prosjektets rammeverk er bygget opp.
+- PHP-manualen beskriver [skriving av CSV-rader](https://www.php.net/manual/en/function.fputcsv.php), [fillås](https://www.php.net/manual/en/function.flock.php) og [kontroll av passord mot en hash](https://www.php.net/manual/en/function.password-verify.php).
+- OWASP gir faglig støtte til planlagt [tilgangskontroll](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) og [CSRF-beskyttelse](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+- W3C WAI beskriver [tilgjengelige feilmeldinger og bekreftelser i skjemaer](https://www.w3.org/WAI/tutorials/forms/notifications/).
+
+## Bidrag
+
+OpenAI Codex har undersøkt prosjektet og laget utkast til planer og dokumentasjon. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.
