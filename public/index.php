@@ -14,15 +14,79 @@ define('gimle\\SITE_DIR', substr(__DIR__, 0, strrpos(__DIR__, DIRECTORY_SEPARATO
 
 require SITE_DIR . 'module/gimle/init.php';
 
-Canvas::title(null, 'template');
-Canvas::title('Site name', 'sitename');
+require SITE_DIR . 'lib/tilgang.php';
+
+ini_set('session.use_strict_mode', '1');
+session_start();
+header('Cache-Control: no-store');
+$_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+$kontoer = kontoer();
+$rolle = $kontoer[$_SESSION['konto'] ?? '']['rolle'] ?? null;
+if ($rolle === null) {
+	unset($_SESSION['konto']);
+}
+
 $router = Router::getInstance();
+$router->setCanvas('portal');
 
-$router->setCanvas(BASE_PATH_KEY);
+$visSide = static function (string $tittel, string $beskjed, int $status = 200) use ($router): void {
+	http_response_code($status);
+	Canvas::title($tittel . ' – Powerportal');
+	$router->setTemplate('start', $tittel, $beskjed);
+};
 
-$router->bind('pc', '', function () use ($router) {
-	return $router->setTemplate('welcome');
-});
+$router->bind('pc', '', static function () use ($router, $rolle, $kontoer, $visSide): void {
+	if (!$kontoer) {
+		$visSide('Innlogging er utilgjengelig', 'Kontakt den som har satt opp testkontoene.', 503);
+		return;
+	}
+	$feil = '';
+	$id = '';
+	if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+		if (!gyldigToken()) {
+			$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
+			return;
+		}
+		$id = is_string($_POST['brukernavn'] ?? null) ? trim($_POST['brukernavn']) : '';
+		$passord = $_POST['passord'] ?? null;
+		if ($rolle === null && is_string($passord) && loggInn($kontoer, $id, $passord)) {
+			$rolle = $kontoer[$id]['rolle'];
+		} else {
+			$feil = 'Feil brukernavn eller passord. Prøv igjen.';
+		}
+	}
+	if ($rolle !== null) {
+		omdiriger($rolle === 'leverandor' ? 'leverandor' : 'oversikt');
+	}
+	Canvas::title('Logg inn – Powerportal');
+	$router->setTemplate('innlogging', $feil, $id);
+}, [], Router::R_GET | Router::R_HEAD | Router::R_POST);
+
+$router->bind('pc', 'logg-ut', static function () use ($visSide): void {
+	if (!gyldigToken()) {
+		$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
+		return;
+	}
+	loggUt();
+	omdiriger();
+}, [], Router::R_POST);
+
+foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav) {
+	$router->bind('pc', $sti, static function () use ($rolle, $krav, $visSide): void {
+		if ($rolle === null) {
+			omdiriger();
+		}
+		if ($rolle !== $krav) {
+			$visSide('Ingen tilgang', 'Kontoen din har ikke tilgang til denne siden.', 403);
+			return;
+		}
+		if ($rolle === 'leverandor') {
+			$visSide('Strømleverandør', 'Skjemaet for å melde inn forventet strømforbruk er under utvikling.');
+		} else {
+			$visSide('Meldingsoversikt', 'Kartet og tekstoversikten er under utvikling.');
+		}
+	});
+}
 
 $router->dispatch();
 
