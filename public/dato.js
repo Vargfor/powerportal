@@ -2,14 +2,20 @@
 for (const felt of document.querySelectorAll('.dato input[type="text"]')) {
 	const kalender = document.createElement('input');
 	kalender.type = 'date';
+	kalender.min = felt.dataset.min;
+	kalender.max = felt.dataset.max;
 	felt.inputMode = 'numeric';
 
 	function oppdaterDato() {
 		const [dag, måned, år] = felt.value.split('/');
 		kalender.value = felt.value && !felt.validity.patternMismatch ? `${år}-${måned}-${dag}` : '';
-		felt.setCustomValidity(felt.value && !kalender.value
-			? 'Skriv en gyldig dato med dag først, for eksempel 14/12/2026.'
-			: '');
+		let feil = '';
+		if (felt.value && !kalender.value) {
+			feil = 'Skriv en gyldig dato i formatet dd/mm/åååå.';
+		} else if (kalender.validity.rangeUnderflow || kalender.validity.rangeOverflow) {
+			feil = document.getElementById('datoformat').textContent;
+		}
+		felt.setCustomValidity(feil);
 	}
 
 	felt.addEventListener('input', () => {

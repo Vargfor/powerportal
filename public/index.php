@@ -92,18 +92,19 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 
 		$verdier = $feil = [];
 		$melding = null;
+		$grenser = datogrenser();
 		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			if (!gyldigToken()) {
 				$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
 				return;
 			}
-			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto']);
+			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto'], $grenser);
 			if ($feil) {
 				http_response_code(422);
 			}
 		}
 		Canvas::title(($feil ? 'Rett feil – ' : '') . 'Meld inn forventet strømforbruk – Powerportal');
-		$router->setTemplate('melding', $verdier, $feil, $melding !== null);
+		$router->setTemplate('melding', $verdier, $feil, $melding !== null, $grenser);
 	}, [], $metoder);
 }
 

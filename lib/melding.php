@@ -5,6 +5,22 @@ namespace gimle;
 const FYLKER = ['Buskerud', 'Telemark', 'Vestfold'];
 const ENDRINGER = ['hoyere' => 'Høyere enn vanlig', 'lavere' => 'Lavere enn vanlig'];
 
+function datogrenser(?\DateTimeImmutable $naa = null): array
+{
+	$oslo = new \DateTimeZone('Europe/Oslo');
+	$idag = ($naa ?? new \DateTimeImmutable())->setTimezone($oslo);
+
+	// To år fra en skuddag bruker vi siste dag i februar i begge retninger.
+	$grunnlag = $idag->format('m-d') === '02-29' ? $idag->modify('-1 day') : $idag;
+	$min = $grunnlag->modify('-2 years');
+	$maks = $grunnlag->modify('+2 years');
+	return [
+		'min' => $min->format('Y-m-d'),
+		'maks' => $maks->format('Y-m-d'),
+		'intervall' => 'fra og med ' . $min->format('d/m/Y') . ' til og med ' . $maks->format('d/m/Y'),
+	];
+}
+
 function lesDato(string $dato): ?string
 {
 	if (!preg_match('~^([0-9]{2})/([0-9]{2})/([0-9]{4})$~D', $dato, $deler)) {
@@ -17,7 +33,7 @@ function lesDato(string $dato): ?string
 	return "$aar-$maaned-$dag";
 }
 
-function validerMelding(array $data, string $leverandorId): array
+function validerMelding(array $data, string $leverandorId, array $grenser): array
 {
 	$verdier = [];
 	foreach (['fylke', 'fra_dato', 'til_dato', 'endring'] as $felt) {
@@ -30,12 +46,14 @@ function validerMelding(array $data, string $leverandorId): array
 	}
 	$fra = lesDato($verdier['fra_dato']);
 	$til = lesDato($verdier['til_dato']);
-	if ($fra === null) {
-		$feil['fra_dato'] = 'Oppgi en gyldig startdato, for eksempel 14/12/2026.';
+	foreach (['fra_dato' => $fra, 'til_dato' => $til] as $felt => $dato) {
+		if ($dato === null) {
+			$feil[$felt] = 'Skriv en gyldig dato i formatet dd/mm/åååå.';
+		} elseif ($dato < $grenser['min'] || $dato > $grenser['maks']) {
+			$feil[$felt] = 'Velg en dato ' . $grenser['intervall'] . '.';
+		}
 	}
-	if ($til === null) {
-		$feil['til_dato'] = 'Oppgi en gyldig sluttdato, for eksempel 16/12/2026.';
-	} elseif ($fra !== null && $til < $fra) {
+	if (!isset($feil['fra_dato']) && !isset($feil['til_dato']) && $til < $fra) {
 		$feil['til_dato'] = 'Sluttdatoen kan ikke være før startdatoen.';
 	}
 	if (!isset(ENDRINGER[$verdier['endring']])) {

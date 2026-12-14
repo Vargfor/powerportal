@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace gimle;
-[$verdier, $feil, $gyldig] = inc_get_args();
+[$verdier, $feil, $gyldig, $grenser] = inc_get_args();
 ?>
 <h1>Meld inn forventet strømforbruk</h1>
 <p>Innlogget som <strong><?=htmlspecialchars($_SESSION['konto'])?></strong></p>
@@ -27,7 +27,7 @@ namespace gimle;
 		<?php endforeach; ?>
 	</select>
 
-	<p id="datoformat">Skriv dag, måned og år, for eksempel 14/12/2026.</p>
+	<p id="datoformat">Velg datoer <?=$grenser['intervall']?>. Skriv dag, måned og år (dd/mm/åååå).</p>
 	<?php foreach (['fra_dato' => 'Fra og med', 'til_dato' => 'Til og med'] as $felt => $etikett): ?>
 		<label for="<?=$felt?>"><?=$etikett?></label>
 		<?php if (isset($feil[$felt])): ?>
@@ -35,6 +35,7 @@ namespace gimle;
 		<?php endif; ?>
 		<div class="dato">
 			<input type="text" id="<?=$felt?>" name="<?=$felt?>" required
+				data-min="<?=$grenser['min']?>" data-max="<?=$grenser['maks']?>"
 				value="<?=htmlspecialchars($verdier[$felt] ?? '')?>" placeholder="dd/mm/åååå"
 				aria-describedby="datoformat<?=isset($feil[$felt]) ? ' feil-' . $felt : ''?>"
 				<?=isset($feil[$felt]) ? 'aria-invalid="true"' : ''?>
