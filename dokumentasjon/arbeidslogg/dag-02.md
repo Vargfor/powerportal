@@ -116,3 +116,9 @@ Bare arbeidsloggen og testloggen ble oppdatert. Datofilteret er kandidatens nest
 **Codex-bidrag.** Codex la regelen i [AGENTS.md](../../AGENTS.md), gjennomgikk `lib/lagring.php` fra `1770f5f` og oppdaterte [kilder](../kilder.md#fillås-og-minnemangel), [systemdokumentasjon](../systemdokumentasjon.md#dataflyt-og-lagring) og [sikkerhetsvurdering](../sikkerhetsvurdering.md). Kontrollen av del 5 ble prioritert før videre arbeid. Dagsplanen, PHP-koden og CSV-formatet er uendret.
 
 **Kontroll.** Codex forventet at lagringen ventet uten å skrive og fortsatte etter frigivelse. Filen var tom etter ett sekund og fikk deretter én korrekt rad og overskrift. [Testloggen](../testlogg.md#opptatt-fillås) beskriver forsøket og den beståtte lagringstesten. Minnefeilen i Apache er ikke gjenskapt. Codex anbefaler å begrense ventetiden på låsen. Kandidaten har ikke tatt stilling til dette tiltaket.
+
+## Avslutning av dag 2
+
+Kandidaten avsluttet dag 2 den 14. desember 2026 etter å ha bekreftet at T01–T03 fungerte som forventet. Dagsmålet er nådd. Leverandøren kan logge inn, fylle ut skjemaet og lagre en gyldig melding i CSV.
+
+Codex registrerte avslutningen i arbeidsloggen. Ingen nye tester ble kjørt ved avslutningen. Kildekontrollen og testen med opptatt fillås ligger i `eb352b4`. En tidsgrense for låsen står som en åpen anbefaling. Kandidaten bestemmer rapportflyten og skriver datofilteret selv.
