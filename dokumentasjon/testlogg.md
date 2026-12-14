@@ -10,7 +10,23 @@ Bruk isolerte testdata. Noter dato, hvem som testet og Git-versjon ved hver gjen
 
 Ved avvist innsending skal filen være uendret. Hvis den manglet på forhånd, skal den fortsatt mangle. Kontroller ugyldige felt på serveren selv når nettleseren stopper vanlig innsending.
 
-## Resultater
+## Innlogging og roller – 14. desember 2026
+
+Codex testet PHP 8.4.27 i en isolert kopi og gjennomførte deretter en HTTPS-kontroll på prosjektets adresse. Git-referansen står i [arbeidsloggen](arbeidslogg/dag-02.md). Kandidatens egen gjennomgang gjenstår.
+
+| Test | Forventet | Faktisk resultat | Status |
+|---|---|---|---|
+| Oppstart uten kontofil og forsøk på å opprette kontoer to ganger | Tjenesten gir beskjed ved manglende fil og bevarer eksisterende kontoer | HTTP 503 uten fil. Ny kjøring avbrutt ved eksisterende fil. | Bestått i isolert kopi |
+| Ukjent konto, feil passord og HTML i brukernavnet | Samme feilbeskjed og trygg tekstvisning | Feilbeskjed ved begge feil. HTML-tegn ble kodet. | Bestått i isolert kopi |
+| Innlogging uten token og utlogging med gammelt token | Begge avvises | HTTP 403 i begge tilfeller. Aktiv økt fortsatt gyldig etter avvist utlogging. | Bestått i isolert kopi |
+| Økt og informasjonskapsel | Ny økt-ID og nytt token ved innlogging. Gammel økt skal være ugyldig etter utlogging. | Første kjøring avdekket manglende SameSite ved sletting. Etter retting besto kontroll av informasjonskapsel, fornyelse og avvist gammel økt. | Rettet og testet på nytt |
+| Logg inn med hver konto og åpne begge rollesidene | Egen side tillatt, annen rolle avvist | Alle tre fikk HTTP 303 etter innlogging, 200 på egen side og 403 på motsatt rolle. | Bestått i kopi og via HTTPS |
+| Logg ut og åpne rollesiden igjen | Ny innlogging kreves | Alle tre ble sendt til innlogging. | Bestått i kopi og via HTTPS |
+| Sjekk webtilgang til stilark og private kontofiler med HEAD | Stilarket tilgjengelig, begge private filer utilgjengelige | HTTP 200 for CSS og 404 for begge private filer. | Bestått via HTTPS |
+
+## Planlagte tester av meldingsflyten
+
+T12 gjelder selve meldingsskjemaet. Kontrollen av rollesiden ovenfor dekker bare innloggingen.
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
 |---|---|---|---|---|---|

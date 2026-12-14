@@ -2,7 +2,15 @@
 
 Prototypen bruker fiktive kontoer og meldinger. Hver melding trenger én leverandør-ID, fylke, to datoer og en forventet endring. Navn på privatkunder, målernummer, adresser og målte forbruksverdier er unødvendige.
 
-## Risiko og planlagte kontroller
+## Innlogging i prototypen
+
+Serveren kontrollerer passord med `password_verify()`. Ukjent konto og feil passord gir samme beskjed. Økt-ID og CSRF-token fornyes ved innlogging. Serveren krever riktig token ved innlogging og utlogging. Utlogging fjerner både økten på serveren og informasjonskapselen i nettleseren. Se [gjennomførte kontroller](testlogg.md).
+
+På utviklingsmaskinen har den midlertidige passordfilen bare lesing og skriving for eieren (0600). Flytt testpassordene til en passordbehandler og fjern den midlertidige kopien før deling. Ta verken passordfil eller kontofil med i leveransen. Opprett heller nye kontoer etter [oppsettsveiledningen](systemdokumentasjon.md).
+
+Tilgang til kontofilen avhenger også av hvem som er medlem av filens gruppe. Før større bruk må teamet vurdere egen gruppe for PHP, begrensning av gjentatte innloggingsforsøk og tidsgrense for inaktive økter.
+
+## Risiko og planlagte kontroller for meldinger
 
 | Risiko og konsekvens | Tiltak | Kontroll |
 |---|---|---|

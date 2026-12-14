@@ -20,3 +20,23 @@
 **Kontroll utført av Codex.** Alle sju lokale lenker i de fire dokumentene peker til eksisterende filer. Dagsplanen inneholder T01–T12. CSV-eksemplet har fem kolonner i både overskriften og dataraden. Git fant ingen formateringsfeil med `git diff --cached --check` for planene og prosjektinstruksene.
 
 **Git.** Commit `03f0a3e` inneholder begge planene og prosjektinstruksene. Arbeidsloggen følger i en egen commit.
+
+## Del 1 – datastruktur og dokumentasjon
+
+**Codex** opprettet [systemdokumentasjon](../systemdokumentasjon.md), [brukerveiledning](../brukerveiledning.md), [sikkerhetsvurdering](../sikkerhetsvurdering.md), [testlogg](../testlogg.md), [kilder](../kilder.md) og [notater til oppgave 1](../oppgave-1-notater.md) i commit `a03e4ee`. Forrige logg er lagret i `199d61c`.
+
+Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-eksemplet med dagsplanen og kontrollerte alle fem felt i begge rader, 18 lokale dokumentlenker og 12 planlagte tester. Ingen CSV-fil ble opprettet. Kandidatens egne eksempler fra læretiden gjenstår.
+
+## Del 2 – innlogging og tilgangsstyring
+
+**Kandidatens valg** var én leverandør og to lesere, med kontroll av tilgang på serveren. Kandidatens gjennomgang og egen testing er ikke registrert ennå.
+
+**Codex** la til rutene i `public/index.php`, økt- og passordkontroll i `lib/tilgang.php` og opprettelse av fiktive kontoer i `cli/opprett-testkontoer.php`. Egne maler i `canvas/portal.php`, `template/innlogging.php` og `template/start.php` bruker norsk tekst, synlige etiketter og enkel utforming fra `public/portal.css`. Gimle ble ikke endret. Codex oppdaterte de fem fag- og testdokumentene for å skille fungerende innlogging fra planlagt meldingsflyt.
+
+**Feil og retting.** Den første isolerte testen stoppet fordi sletting av øktkapselen manglet SameSite. Codex brukte de samme innstillingene som ved opprettelse og gjentok testen. Direkte HTTPS på lokal port 443 avviste tilkoblingen. Prosjektets konfigurerte HTTPS-adresse fungerte.
+
+**Kontroller.** Seks PHP-filer besto syntakskontroll. Codex opprettet tre lokale testkontoer, kontrollerte passordhashene og prøvde begge rollesidene med hver konto. Resultater og avgrensning står i [testloggen](../testlogg.md). De private filene er utelatt fra Git.
+
+**Gjenstår.** Kandidaten gjennomgår innloggingen. Neste del er meldingsskjemaet. Det skal gjennomgås før validering og CSV-lagring kobles på. T01–T12 er fortsatt åpne.
+
+**Git.** Implementeringen av innlogging og rollesider ligger i `4abb4e7`.

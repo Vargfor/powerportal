@@ -7,7 +7,22 @@ Prosjektet bruker PHP 8.4 og Gimle. PHP i kommandolinjen er kontrollert med vers
 1. Kjør `git submodule update --init --recursive` fra prosjektroten for å hente Gimle i versjonen som prosjektet bruker.
 2. Følg [Gimles oppsettsveiledning](../module/gimle/doc/setupsite.md). Opprett `cache/`, `temp/` og `storage/` med skrivetilgang for PHP-prosessen. Hold mappene utenfor webroten.
 3. Opprett lokal `config.ini` med prosjektmappen som `jail` og riktig HTTPS-adresse i `[base.pc]`. Ta med eventuell undermappe i både adresse og rutemønster. Filen er utelatt fra Git.
-4. La webserveren vise bare `public/` og sende ruter til `public/index.php` med riktig `PATH_INFO`. Kontroller at startsiden åpner uten PHP-feil.
+4. La webserveren vise bare `public/` og sende ruter til `public/index.php` med riktig `PATH_INFO`. Bruk HTTPS. Gimle setter en sikker øktkapsel.
+5. Ved nytt oppsett kjører du `php cli/opprett-testkontoer.php` én gang i en privat terminal. Programmet lager tre tilfeldige testpassord og viser dem én gang. Ta vare på dem i en passordbehandler. Programmet nekter å overskrive eksisterende kontoer.
+6. Sjekk at PHP kan lese `storage/testkontoer.json`. Den inneholder rolle og passordhash per brukernavn. Manglende kontofil gir HTTP 503. Prøv deretter [innlogging og utlogging](brukerveiledning.md).
+
+## Innlogging og tilgang
+
+Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.php` bruker funksjonene i `lib/tilgang.php`. PHP henter rollen fra kontofilen for hver forespørsel. Økten inneholder bruker-ID og CSRF-token.
+
+| Rute | Metode | Resultat |
+|---|---|---|
+| Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
+| `leverandor` | GET | Startside for `leverandor01` |
+| `oversikt` | GET | Startside for `fornybar01` og `statlig01` |
+| `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
+
+Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Startsidene viser foreløpig rollen og hva som er under utvikling. Skjema, CSV-lagring og kart gjenstår.
 
 ## Avtalt dataflyt
 
