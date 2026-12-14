@@ -16,11 +16,15 @@ namespace gimle;
 		<option>Vestfold</option>
 	</select>
 
-	<label for="fra_dato">Fra og med</label>
-	<input type="date" id="fra_dato" name="fra_dato" required>
-
-	<label for="til_dato">Til og med</label>
-	<input type="date" id="til_dato" name="til_dato" required>
+	<p id="datoformat">Skriv dag, måned og år, for eksempel 14/12/2026.</p>
+	<?php foreach (['fra_dato' => 'Fra og med', 'til_dato' => 'Til og med'] as $felt => $etikett): ?>
+		<label for="<?=$felt?>"><?=$etikett?></label>
+		<div class="dato">
+			<input type="text" id="<?=$felt?>" name="<?=$felt?>" required
+				aria-describedby="datoformat" placeholder="dd/mm/åååå"
+				pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])/[0-9]{4}">
+		</div>
+	<?php endforeach; ?>
 
 	<fieldset>
 		<legend>Forventet strømforbruk</legend>
@@ -37,4 +41,5 @@ namespace gimle;
 	<p id="skjemastatus">Du kan prøve skjemaet. Innsending er foreløpig slått av, og ingen opplysninger blir lagret.</p>
 	<button type="submit" disabled aria-describedby="skjemastatus">Send inn melding</button>
 </form>
+<script src="<?=htmlspecialchars(BASE_PATH)?>dato.js" defer></script>
 <?php return true;

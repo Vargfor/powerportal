@@ -70,6 +70,26 @@ input[type="radio"] {
 	accent-color: #181818;
 }
 .melding p { margin: .5rem 0; }
+.dato {
+	display: flex;
+	flex-wrap: wrap;
+	position: relative;
+	gap: .5rem;
+	margin-bottom: .75rem;
+}
+.dato input[type="text"] {
+	flex: 1 1 9rem;
+	margin: 0;
+}
+.dato button { flex: 0 0 auto; }
+.dato input[type="date"] {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
 button {
 	background: #292929;
 	color: #fff;
