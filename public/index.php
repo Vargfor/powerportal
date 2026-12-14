@@ -72,7 +72,7 @@ $router->bind('pc', 'logg-ut', static function () use ($visSide): void {
 }, [], Router::R_POST);
 
 foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav) {
-	$router->bind('pc', $sti, static function () use ($rolle, $krav, $visSide): void {
+	$router->bind('pc', $sti, static function () use ($router, $rolle, $krav, $visSide): void {
 		if ($rolle === null) {
 			omdiriger();
 		}
@@ -81,7 +81,8 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 			return;
 		}
 		if ($rolle === 'leverandor') {
-			$visSide('Strømleverandør', 'Skjemaet for å melde inn forventet strømforbruk er under utvikling.');
+			Canvas::title('Meld inn forventet strømforbruk – Powerportal');
+			$router->setTemplate('melding');
 		} else {
 			$visSide('Meldingsoversikt', 'Kartet og tekstoversikten er under utvikling.');
 		}
