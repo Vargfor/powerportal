@@ -16,6 +16,7 @@ require SITE_DIR . 'module/gimle/init.php';
 
 require SITE_DIR . 'lib/tilgang.php';
 require SITE_DIR . 'lib/melding.php';
+require SITE_DIR . 'lib/lagring.php';
 
 ini_set('session.use_strict_mode', '1');
 session_start();
@@ -91,8 +92,10 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 		}
 
 		$verdier = $feil = [];
-		$melding = null;
+		$lagret = false;
+		$lagringsfeil = '';
 		$grenser = datogrenser();
+		$_SESSION['innsending'] ??= bin2hex(random_bytes(16));
 		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			if (!gyldigToken()) {
 				$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
@@ -101,10 +104,30 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto'], $grenser);
 			if ($feil) {
 				http_response_code(422);
+			} elseif (($_POST['innsending'] ?? null) !== $_SESSION['innsending']) {
+				http_response_code(409);
+				$lagringsfeil = 'Skjemaet er utdatert eller allerede brukt. Sjekk om meldingen er sendt før du prøver igjen.';
+			} else {
+				try {
+					$lagret = lagreMelding($melding);
+				} catch (\ErrorException | \RuntimeException $e) {
+					$lagret = false;
+				}
+				if ($lagret) {
+					unset($_SESSION['innsending']);
+					$_SESSION['melding_lagret'] = true;
+					omdiriger('leverandor');
+				}
+				error_log('Powerportal kunne ikke lagre en melding i CSV-filen.');
+				http_response_code(503);
+				$lagringsfeil = 'Meldingen kunne ikke lagres. Prøv igjen senere. Kontakt systemansvarlig hvis feilen fortsetter.';
 			}
+		} elseif ($_SERVER['REQUEST_METHOD'] === 'GET') {
+			$lagret = $_SESSION['melding_lagret'] ?? false;
+			unset($_SESSION['melding_lagret']);
 		}
-		Canvas::title(($feil ? 'Rett feil – ' : '') . 'Meld inn forventet strømforbruk – Powerportal');
-		$router->setTemplate('melding', $verdier, $feil, $melding !== null, $grenser);
+		Canvas::title(($feil || $lagringsfeil ? 'Feil – ' : '') . 'Meld inn forventet strømforbruk – Powerportal');
+		$router->setTemplate('melding', $verdier, $feil, $lagret, $grenser, $lagringsfeil);
 	}, [], $metoder);
 }
 
