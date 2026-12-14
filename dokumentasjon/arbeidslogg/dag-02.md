@@ -100,3 +100,11 @@ Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-e
 **Dokumentasjon og videre arbeid.** Systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder og testlogg er oppdatert. Codex skrev ingen meldinger i portalens egen CSV-fil. Kandidatens gjennomgang, egne kontroller T01–T03 og kontroll av direkte filtilgang etter første lagring gjenstår. Datofilteret er fortsatt kandidatens egen oppgave.
 
 **Git.** CSV-lagringen og PHP-testen ligger i `1770f5f`.
+
+## Oppfølging etter kandidatens test av del 5
+
+Kandidaten bekreftet at testene fungerte som forventet. Dagens tekniske mål om lagring av en gyldig melding er nå bekreftet i portalen.
+
+Codex kontrollerte CSV-filen uten å endre den. Den avtalte eksempelraden for Telemark forekom én gang. Direkte tilgang til den eksisterende filen uten innlogging ga HTTP 404. [Testloggen](../testlogg.md#etterkontroll-i-portalen) skiller kandidatens tilbakemelding fra denne kontrollen og beskriver hvordan Vestfold-meldingen påvirker testen av tomt treff neste dag.
+
+Bare arbeidsloggen og testloggen ble oppdatert. Datofilteret er kandidatens neste kodeoppgave. Eksemplene fra læretiden til oppgave 1 er fortsatt kandidatens egne.

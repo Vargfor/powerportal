@@ -66,7 +66,7 @@ Codex kjørte testene 14. desember 2026. Kjør `php tester/melding.php` fra pros
 
 ## Tester av meldingsflyten med lagring
 
-Codex testet 14. desember 2026 i en midlertidig prosjektkopi med fiktive kontoer og egen CSV-fil. Testene ovenfor beskriver tidligere versjoner. Kandidatens egen gjennomføring av T01–T03 med lagring gjenstår. Kontroller CSV-stien på nytt i portalens eget miljø når filen finnes.
+Codex testet 14. desember 2026 i en midlertidig prosjektkopi med fiktive kontoer og egen CSV-fil. Testene ovenfor beskriver tidligere versjoner. Kandidatens tilbakemelding og etterkontrollen i portalen står nedenfor.
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
 |---|---|---|---|---|---|
@@ -88,3 +88,13 @@ Codex testet 14. desember 2026 i en midlertidig prosjektkopi med fiktive kontoer
 - Skrivebeskyttet fil skulle gi avslag. HTTP 503 ble vist med utfylte felt, uten intern filsti eller falsk bekreftelse. Filen var uendret. Ny innsending fungerte etter at skrivetilgangen ble gjenopprettet.
 - Tolv meldinger fra parallelle PHP-prosesser skulle gi én overskrift og tolv unike rader. Alle radene var med én gang.
 - Kjør `php tester/lagring.php` fra prosjektroten. Testen bekreftet korrekt første og neste rad. Filer med feil overskrift eller manglende avsluttende linjeskift ble avvist uten endring.
+
+### Etterkontroll i portalen
+
+14. desember 2026
+
+**Kandidatens egen testing.** Kandidaten meldte at testene fungerte som forventet etter gjennomgangen av T01–T03 (gyldig innsending, omvendt periode og leserrolle). Tilbakemeldingen var samlet. HTTP-kodene i tabellen over kommer fra testene Codex utførte.
+
+**Codex, T01 og T09.** Forventningen var at eksempelmeldingen finnes én gang, og at besøkende ikke kan hente CSV-filen. Filen hadde én overskrift og tre meldinger med fem felt hver. Telemark 14.–16. desember 2026 med høyere forbruk forekom én gang. En anonym GET til CSV-stien over HTTPS ga HTTP 404 uten CSV-innhold. Filen var uendret etter kontrollen.
+
+**Testgrunnlag for dag 3.** Bruk Telemark som valgt fylke når du tester tomt treff 17. desember. Vestfold har en melding for hele desember 2026. En oversikt for alle fylker skal derfor fortsatt vise en melding denne dagen.
