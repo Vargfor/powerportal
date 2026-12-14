@@ -14,6 +14,7 @@
 
 - Gjør én avgrenset deloppgave om gangen. Vis endringene for kandidaten før neste del. Stopp etter skjemaet for kandidatens gjennomgang før lagring kobles til. Kandidaten bestemmer rapportflyten og skriver datofilteret selv.
 - Bruk PHP og eksisterende mønstre i Gimle. Hold prosjektets endringer utenfor rammeverkets undermodul.
+- Før du velger eller tar i bruk en PHP-funksjon, les både funksjonsbeskrivelsen og «User Contributed Notes» i [PHP-manualen](https://www.php.net/manual/en/). Sjekk om rapporterte problemer gjelder prosjektets PHP-versjon, kjøremiljø og bruksmåte. Skill brukerobservasjoner fra dokumentert virkemåte. Test relevante feiltilfeller når det er mulig, og dokumenter kilder, funn og usikkerhet.
 - Oppdater systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, testlogg og kilder når arbeidet berører dem. Oppgi kilder og lisenser for kartdata før bruk. Bruk norsk bokmål.
 
 ## Design og universell utforming

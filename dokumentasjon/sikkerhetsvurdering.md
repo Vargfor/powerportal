@@ -27,6 +27,8 @@ Se [testloggen](testlogg.md) for faktisk resultat. At Git ignorerer en fil, sier
 
 Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POST i samme økt. En ny, bevisst innsending med de samme verdiene er fortsatt mulig. Fillås beskytter mot samtidige skrivere som respekterer låsen. Fremtidige lesere bør bruke delt lås. Ved strømbrudd under skriving kan filen fortsatt bli skadet.
 
+**Tilgjengelighet ved langvarig fillås.** Dersom en prosess beholder låsen, kan nye innsendinger bli stående i kø og binde opp PHP-prosesser. En [brukerkommentar om minnemangel i Apache](kilder.md#fillås-og-minnemangel) beskriver én mulig årsak. Det er uavklart om den gjelder her. Et mulig tiltak er å bruke `LOCK_EX | LOCK_NB`, prøve igjen kortvarig bare når låsen er opptatt og returnere lagringsfeil uten å skrive når fristen utløper. Dette er ikke implementert.
+
 CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker PHP en filmaske som normalt gir eieren lese- og skrivetilgang og gruppen lesetilgang (0640). Begrens gruppen til dem som trenger tilgang. CSRF-token og engangskode lagres ikke i CSV.
 
 ## Før bruk av reelle data

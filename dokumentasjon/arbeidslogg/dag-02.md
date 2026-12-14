@@ -108,3 +108,11 @@ Kandidaten bekreftet at testene fungerte som forventet. Dagens tekniske mål om 
 Codex kontrollerte CSV-filen uten å endre den. Den avtalte eksempelraden for Telemark forekom én gang. Direkte tilgang til den eksisterende filen uten innlogging ga HTTP 404. [Testloggen](../testlogg.md#etterkontroll-i-portalen) skiller kandidatens tilbakemelding fra denne kontrollen og beskriver hvordan Vestfold-meldingen påvirker testen av tomt treff neste dag.
 
 Bare arbeidsloggen og testloggen ble oppdatert. Datofilteret er kandidatens neste kodeoppgave. Eksemplene fra læretiden til oppgave 1 er fortsatt kandidatens egne.
+
+## Kildekontroll ved valg av PHP-funksjoner
+
+**Kandidatens ønske.** Les «User Contributed Notes» ved valg av PHP-funksjoner. Kandidaten viste til en rapport om en fillås som ble stående etter minnemangel i Apache.
+
+**Codex-bidrag.** Codex la regelen i [AGENTS.md](../../AGENTS.md), gjennomgikk `lib/lagring.php` fra `1770f5f` og oppdaterte [kilder](../kilder.md#fillås-og-minnemangel), [systemdokumentasjon](../systemdokumentasjon.md#dataflyt-og-lagring) og [sikkerhetsvurdering](../sikkerhetsvurdering.md). Kontrollen av del 5 ble prioritert før videre arbeid. Dagsplanen, PHP-koden og CSV-formatet er uendret.
+
+**Kontroll.** Codex forventet at lagringen ventet uten å skrive og fortsatte etter frigivelse. Filen var tom etter ett sekund og fikk deretter én korrekt rad og overskrift. [Testloggen](../testlogg.md#opptatt-fillås) beskriver forsøket og den beståtte lagringstesten. Minnefeilen i Apache er ikke gjenskapt. Codex anbefaler å begrense ventetiden på låsen. Kandidaten har ikke tatt stilling til dette tiltaket.

@@ -50,6 +50,8 @@ CSV passer her fordi prototypen har få meldinger med faste felt. Filen bruker U
 
 PHP-prosessen må kunne opprette filer i `storage/` og lese og skrive den eksisterende filen. `lib/lagring.php` åpner uten å tømme filen, tar en eksklusiv lås med `flock()` og skriver overskrift bare når filen er tom. En eksisterende fil må ha riktig overskrift og avsluttende linjeskift. Radene bygges med `fputcsv()`. Ved skrivefeil forsøker koden å gjenopprette tidligere fillengde før låsen frigis.
 
+`lagreMelding()` venter på låsen uten egen tidsgrense. Så lenge kallet venter, får brukeren ingen feilmelding fra lagringskoden. Ved vanlig retur eller unntak lukker `finally` filen med `fclose()`, slik at låsen frigis. Se [testen med opptatt lås](testlogg.md#opptatt-fillås).
+
 Etter vellykket skriving bruker serveren opp innsendingens engangskode og sender HTTP 303 til skjemasiden. Bekreftelsen vises én gang. Oppdatering av siden gjentar bare GET. Gamle skjemaer eller gjenbruk av koden gir HTTP 409. Lagringsfeil gir HTTP 503 og en generell feilmelding. Kontroller filrettigheter, ledig plass, overskrift og siste linje før ny innsending.
 
 Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og avvisning ved feil filformat. Testen oppretter og rydder bort en egen midlertidig mappe. Den bruker ingen data fra portalen.

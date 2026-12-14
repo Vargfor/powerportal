@@ -98,3 +98,14 @@ Codex testet 14. desember 2026 i en midlertidig prosjektkopi med fiktive kontoer
 **Codex, T01 og T09.** Forventningen var at eksempelmeldingen finnes én gang, og at besøkende ikke kan hente CSV-filen. Filen hadde én overskrift og tre meldinger med fem felt hver. Telemark 14.–16. desember 2026 med høyere forbruk forekom én gang. En anonym GET til CSV-stien over HTTPS ga HTTP 404 uten CSV-innhold. Filen var uendret etter kontrollen.
 
 **Testgrunnlag for dag 3.** Bruk Telemark som valgt fylke når du tester tomt treff 17. desember. Vestfold har en melding for hele desember 2026. En oversikt for alle fylker skal derfor fortsatt vise en melding denne dagen.
+
+### Opptatt fillås
+
+14. desember 2026 kjørte Codex `php tester/lagring.php` på nytt med PHP 8.4.27 CLI. Alle kontrollene besto. I en separat test holdt en Python-prosess en eksklusiv lås på en tom, midlertidig CSV-fil mens en PHP-prosess kalte `lagreMelding()` med fiktive data.
+
+| Forventet resultat | Faktisk resultat |
+|---|---|
+| Lagringen venter uten å skrive mens låsen er opptatt. | Etter ett sekund kjørte PHP fortsatt og filen var tom. |
+| Lagringen fullføres når den andre prosessen lukker filen. | PHP returnerte suksess. Filen hadde én overskrift og én korrekt rad. En ny eksklusiv lås lyktes uten venting. |
+
+Testen dekker vanlig venting og frigivelse. Minnefeil i en gjenbrukt Apache-prosess er ikke testet.
