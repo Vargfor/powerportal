@@ -66,17 +66,25 @@ Codex kjørte testene 14. desember 2026. Kjør `php tester/melding.php` fra pros
 
 ## Tester av meldingsflyten med lagring
 
+Codex testet 14. desember 2026 i en midlertidig prosjektkopi med fiktive kontoer og egen CSV-fil. Testene ovenfor beskriver tidligere versjoner. Kandidatens egen gjennomføring av T01–T03 med lagring gjenstår. Kontroller CSV-stien på nytt i portalens eget miljø når filen finnes.
+
 | ID | Test | Forventet resultat | Faktisk resultat | Status | Retting eller merknad |
 |---|---|---|---|---|---|
-| T01 | Send inn Telemark-meldingen som leverandør | Én korrekt CSV-rad | — | Ikke kjørt | — |
-| T02 | Velg sluttdato før startdato | Feilmelding og uendret CSV | — | Ikke kjørt | — |
-| T03 | Forsøk direkte innsending som leser | HTTP 403 og uendret CSV | — | Ikke kjørt | — |
-| T04 | Forsøk innsending uten innlogging | Ingen lagring | — | Ikke kjørt | — |
-| T05 | Send inn ugyldig fylke | Avvist | — | Ikke kjørt | — |
-| T06 | Oppgi 31. februar | Avvist | — | Ikke kjørt | — |
-| T07 | Bruk samme start- og sluttdato | Godkjent | — | Ikke kjørt | — |
-| T08 | Oppdater siden etter innsending | Ingen duplikat | — | Ikke kjørt | — |
-| T09 | Forsøk å åpne CSV-filen direkte via nettleseren | Ingen tilgang til innholdet | — | Ikke kjørt | — |
-| T10 | Gjennomfør skjemaet med tastatur | Alle kontroller er tilgjengelige | Navigasjon og valg fungerte i Chromium | Delvis testet av Codex | Datofeltene ble også prøvd med tastatur etter endringen. Innsending gjenstår. |
-| T11 | Send inn uten gyldig CSRF-token | Avvist | — | Ikke kjørt | — |
-| T12 | Logg ut og forsøk å åpne skjemaet igjen | Krever innlogging | Etter utlogging førte direkte åpning av leverandørsiden til innlogging uten skjema for alle tre kontoer. | Bestått av Codex | Kontrollert via HTTPS og i Chromium. |
+| T01 | Send inn Telemark-meldingen som leverandør | Én korrekt CSV-rad | Én overskrift og nøyaktig forventet rad | Bestått av Codex | ID fra innloggingen ble brukt selv med annen ID i POST. |
+| T02 | Velg sluttdato før startdato | Feilmelding og uendret CSV | HTTP 422 og uendret fil | Bestått av Codex | Ingen fil ble opprettet ved forsøk før første gyldige melding. |
+| T03 | Forsøk direkte innsending som leser | HTTP 403 og uendret CSV | HTTP 403 for begge lesere og uendret fil | Bestått av Codex | Gyldig CSRF-token for hver leserøkt. |
+| T04 | Forsøk innsending uten innlogging | Ingen lagring | HTTP 303 til innlogging uten fil | Bestått av Codex | Direkte POST uten innlogging. |
+| T05 | Send inn ugyldig fylke | Avvist | HTTP 422 og uendret fil | Bestått av Codex | Ukjent endring ble også avvist. |
+| T06 | Oppgi 31. februar | Avvist | HTTP 422 og uendret fil | Bestått av Codex | Dato utenfor toårsgrensen ble også avvist. |
+| T07 | Bruk samme start- og sluttdato | Godkjent | Én ny rad med samme fra- og til-dato | Bestått av Codex | Første rad bevart, ingen ny overskrift. |
+| T08 | Oppdater siden etter innsending | Ingen duplikat | Kun én rad etter oppdatering | Bestått av Codex | Gjentatt POST med samme kode ga HTTP 409. |
+| T09 | Forsøk å åpne CSV-filen direkte via nettleseren | Ingen tilgang til innholdet | HTTP 404 for anonym forespørsel til en eksisterende CSV i testkopien | Bestått i testkopi | Portalens HTTPS-adresse ga også 404 før filen var opprettet der. |
+| T10 | Gjennomfør skjemaet med tastatur | Alle kontroller er tilgjengelige | Sendte inn med Tab, piltaster og Enter. Bekreftelsen var synlig ved 320 piksler. | Bestått av Codex | Chromium. CSV kontrollert etterpå. |
+| T11 | Send inn uten gyldig CSRF-token | Avvist | HTTP 403 og uendret fil | Bestått av Codex | Testet både manglende og feil token. |
+| T12 | Logg ut og forsøk å åpne skjemaet igjen | Krever innlogging | Direkte åpning etter utlogging førte til innlogging | Bestått av Codex | Gjentatt etter lagring i Chromium. |
+
+### Feilsituasjoner og samtidige innsendinger
+
+- Skrivebeskyttet fil skulle gi avslag. HTTP 503 ble vist med utfylte felt, uten intern filsti eller falsk bekreftelse. Filen var uendret. Ny innsending fungerte etter at skrivetilgangen ble gjenopprettet.
+- Tolv meldinger fra parallelle PHP-prosesser skulle gi én overskrift og tolv unike rader. Alle radene var med én gang.
+- Kjør `php tester/lagring.php` fra prosjektroten. Testen bekreftet korrekt første og neste rad. Filer med feil overskrift eller manglende avsluttende linjeskift ble avvist uten endring.

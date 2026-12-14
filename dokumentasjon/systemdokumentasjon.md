@@ -18,19 +18,19 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 | Rute | Metode | Resultat |
 |---|---|---|
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
-| `leverandor` | GET og POST | Vis skjema eller kontroller en melding for `leverandor01` |
+| `leverandor` | GET og POST | Vis skjema eller valider og lagre en melding for innlogget leverandør |
 | `oversikt` | GET | Startside for `fornybar01` og `statlig01` |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
 Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Leverandøren kan prøve meldingsskjemaet. Leserne ser en midlertidig startside.
 
-## Meldingsskjema til gjennomgang
+## Meldingsskjema og validering
 
 Gimle viser `template/melding.php` etter rollekontrollen. Skjemaet har fire obligatoriske felt og et skjult CSRF-token. Kontoen vises som tekst. Fylke, periode og endring er tomme ved første visning, slik at leverandøren velger verdiene selv.
 
 Begge datofeltene bruker `dd/mm/åååå` uavhengig av nettleserens språk. Med JavaScript setter `public/dato.js` inn skråstreker ved inntasting av sifre og viser en kalenderknapp i nettlesere som støtter det. Uten JavaScript kan brukeren skrive datoen med skråstreker selv.
 
-Ved **Kontroller melding** sjekker serveren rolle og CSRF-token før `lib/melding.php` kontrollerer feltene. Skjemaet bruker `novalidate` slik at serveren kan vise alle feil på norsk samlet. PHP kontrollerer datoformat, kalenderdatoer og rekkefølge. Ugyldige felt gir HTTP 422. Ved gyldige felt får brukeren en bekreftelse og PHP bygger en rad med datoene i formatet `Y-m-d`. Raden lagres foreløpig ikke.
+Ved **Send inn melding** sjekker serveren rolle og CSRF-token før `lib/melding.php` kontrollerer feltene. Skjemaet bruker `novalidate` slik at serveren kan vise alle feil på norsk samlet. PHP kontrollerer datoformat, kalenderdatoer og rekkefølge. Ugyldige felt gir HTTP 422. Ved gyldige felt bygger PHP en rad med datoene i formatet `Y-m-d`.
 
 Kjør `php tester/melding.php` fra prosjektroten for å gjenta feltkontrollene uten nettleser eller skriving til fil. Rolle og CSRF må testes separat via HTTPS.
 
@@ -42,11 +42,17 @@ På 29. februar brukes 28. februar i begge grenseårene. Vanlige skuddager innen
 
 `datogrenser()` i `lib/melding.php` leverer de samme datoene til serverkontrollen, hjelpeteksten og kalendernes `min` og `max`. Først sjekkes datoformat og kalenderdato, deretter intervallet og til slutt rekkefølgen. En feil ved en grense vises ved det aktuelle feltet uten en ekstra feil om rekkefølgen. CSV-formatet er uendret.
 
-## Avtalt dataflyt
+## Dataflyt og lagring
 
 Leverandøren fyller ut fire felt. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Først da kan serveren legge til én rad i `storage/meldinger.csv`. Leseren skal senere kunne finne meldingen på fylke og dato.
 
 CSV passer her fordi prototypen har få meldinger med faste felt. Filen bruker UTF-8, komma og én overskriftsrad. En rad beskriver hele perioden for leverandørens egne kunder. En tom oversikt sier ingenting om det faktiske forbruket.
+
+PHP-prosessen må kunne opprette filer i `storage/` og lese og skrive den eksisterende filen. `lib/lagring.php` åpner uten å tømme filen, tar en eksklusiv lås med `flock()` og skriver overskrift bare når filen er tom. En eksisterende fil må ha riktig overskrift og avsluttende linjeskift. Radene bygges med `fputcsv()`. Ved skrivefeil forsøker koden å gjenopprette tidligere fillengde før låsen frigis.
+
+Etter vellykket skriving bruker serveren opp innsendingens engangskode og sender HTTP 303 til skjemasiden. Bekreftelsen vises én gang. Oppdatering av siden gjentar bare GET. Gamle skjemaer eller gjenbruk av koden gir HTTP 409. Lagringsfeil gir HTTP 503 og en generell feilmelding. Kontroller filrettigheter, ledig plass, overskrift og siste linje før ny innsending.
+
+Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og avvisning ved feil filformat. Testen oppretter og rydder bort en egen midlertidig mappe. Den bruker ingen data fra portalen.
 
 | Kolonne | Kilde og regel |
 |---|---|

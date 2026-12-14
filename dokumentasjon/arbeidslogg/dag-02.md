@@ -88,3 +88,15 @@ Målet var å ha en fasit klar før første innsending. Codex sammenlignet CSV-e
 **Dokumentasjonsrutine.** Kandidaten ba om at alle etterspurte endringer dokumenteres fortløpende uten spørsmål om dokumentasjon hver gang. Codex la dette inn i [prosjektinstruksene](../../AGENTS.md).
 
 **Git.** Implementeringen og grensetestene ligger i `26733a6`.
+
+## Del 5 – lagring av meldinger
+
+**Kandidatens bestilling.** Kandidaten ba om neste del av dagsplanen. Målet var å lagre én gyldig melding med de fem avtalte feltene og bevare eksisterende data ved avslag.
+
+**Codex-bidrag.** Codex koblet «Send inn melding» i `template/melding.php` og `public/index.php` til `lib/lagring.php`. CSV-filen opprettes ved første gyldige innsending. Eksklusiv fillås beskytter skrivingen. Etter lagring får brukeren en bekreftelse via omdirigering. Codex la til en engangskode slik at dobbeltklikk eller et gammelt kontrollskjema ikke gir en ekstra rad. Ved lagringsfeil beholdes feltene.
+
+**Kontroller.** Codex laget `tester/lagring.php` og kjørte begge PHP-testene. I en midlertidig prosjektkopi ble innholdet i CSV-filen sammenlignet før og etter gyldige og avviste innsendinger. Samtidige skrivere og manglende skrivetilgang ble prøvd. Første nettlesertest tok med engangskoden i sammenligningen av meldingsfelt. Testen ble rettet. Etter et tidsavbrudd ved utlogging ble filkontrollen isolert i en anonym nettleserøkt. Hele flyten besto ved ny kjøring. Se [testloggen](../testlogg.md#tester-av-meldingsflyten-med-lagring).
+
+**Dokumentasjon og videre arbeid.** Systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder og testlogg er oppdatert. Codex skrev ingen meldinger i portalens egen CSV-fil. Kandidatens gjennomgang, egne kontroller T01–T03 og kontroll av direkte filtilgang etter første lagring gjenstår. Datofilteret er fortsatt kandidatens egen oppgave.
+
+**Git.** CSV-lagringen og PHP-testen ligger i `1770f5f`.

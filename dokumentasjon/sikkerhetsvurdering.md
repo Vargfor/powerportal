@@ -10,7 +10,7 @@ På utviklingsmaskinen har den midlertidige passordfilen bare lesing og skriving
 
 Tilgang til kontofilen avhenger også av hvem som er medlem av filens gruppe. Før større bruk må teamet vurdere egen gruppe for PHP, begrensning av gjentatte innloggingsforsøk og tidsgrense for inaktive økter.
 
-## Risiko og planlagte kontroller for meldinger
+## Risiko og kontroller for meldinger
 
 Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de fire avtalte feltene som meldingsdata. Feltverdier må være tekst. Fylke og endring må finnes i de samme listene som brukes i skjemaet. Datoer må finnes i kalenderen. Datoene kodes med `htmlspecialchars()` når de vises igjen. Kontrollen kan fange feil format og omvendte perioder, men kan ikke avgjøre om en leverandørs anslag er riktig.
 
@@ -24,6 +24,10 @@ Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de 
 | Samtidige innsendinger eller sideoppdatering skader datagrunnlaget | Lås filen mens den skrives og omdiriger etter lagring. | T08 og separat kontroll med samtidige innsendinger |
 
 Se [testloggen](testlogg.md) for faktisk resultat. At Git ignorerer en fil, sier ikke om webserveren kan levere filen.
+
+Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POST i samme økt. En ny, bevisst innsending med de samme verdiene er fortsatt mulig. Fillås beskytter mot samtidige skrivere som respekterer låsen. Fremtidige lesere bør bruke delt lås. Ved strømbrudd under skriving kan filen fortsatt bli skadet.
+
+CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker PHP en filmaske som normalt gir eieren lese- og skrivetilgang og gruppen lesetilgang (0640). Begrens gruppen til dem som trenger tilgang. CSRF-token og engangskode lagres ikke i CSV.
 
 ## Før bruk av reelle data
 
