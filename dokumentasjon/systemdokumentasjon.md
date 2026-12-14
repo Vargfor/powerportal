@@ -38,8 +38,6 @@ Kjør `php tester/melding.php` fra prosjektroten for å gjenta feltkontrollene u
 
 Serveren beregner tidligste og seneste dato på nytt ved visning og kontroll av skjemaet. Begge datoene må ligge innenfor to kalenderår før og etter dagens dato i `Europe/Oslo`. Begge grenser er inkludert. Regelen gjelder hvert felt. En periode kan derfor strekke seg fra den tidligste til den seneste datoen.
 
-På 29. februar brukes 28. februar i begge grenseårene. Vanlige skuddager innenfor intervallet kan velges. Hvis et skjema står åpent over midnatt, gjelder grensene ved kontroll. Last inn siden på nytt for å oppdatere kalenderne før utfylling.
-
 `datogrenser()` i `lib/melding.php` leverer de samme datoene til serverkontrollen, hjelpeteksten og kalendernes `min` og `max`. Først sjekkes datoformat og kalenderdato, deretter intervallet og til slutt rekkefølgen. En feil ved en grense vises ved det aktuelle feltet uten en ekstra feil om rekkefølgen. CSV-formatet er uendret.
 
 ## Dataflyt og lagring
