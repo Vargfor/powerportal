@@ -14,7 +14,7 @@ namespace gimle;
 
 <form class="melding" method="get" action="<?=htmlspecialchars(BASE_PATH)?>oversikt" novalidate>
 	<label for="dato">Dato</label>
-	<span id="datoformat">Skriv dag, måned og år (dd/mm/åååå).</span>
+	<span id="datoformat">Bruk formatet dd/mm/åååå.</span>
 	<?php if (isset($feil['dato'])): ?>
 		<p class="feil" id="feil-dato"><?=$feil['dato']?></p>
 	<?php endif; ?>

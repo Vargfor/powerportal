@@ -106,20 +106,20 @@ a { color: #181818; }
 a:hover, a:active { text-decoration-thickness: .18em; }
 :focus-visible { outline: 3px solid #151515; outline-offset: 3px; }
 .feil { color: #891b1b; font-weight: 600; }
-.treff { margin-top: 2rem; overflow-wrap: anywhere; }
+.treff { margin-top: 2rem; overflow-wrap: anywhere; container-type: inline-size; }
 .treff h2 { font-size: 1.35rem; }
 .treff h3 { margin-bottom: .25rem; }
 .treff dl {
 	display: grid;
-	grid-template-columns: 11rem minmax(0, 1fr);
-	gap: .25rem 1rem;
+	grid-template-columns: minmax(0, 1fr);
 	border-top: 1px solid #767676;
 	margin: 0;
 	padding: .75rem 0;
 }
 .treff dt { font-weight: 600; }
 .treff dd { margin: 0; }
-@media (max-width: 34rem) {
-	.treff dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
-	.treff dd + dt { margin-top: .5rem; }
+.treff dd + dt { margin-top: .5rem; }
+@container (min-width: 30rem) {
+	.treff dl { grid-template-columns: 11rem minmax(0, 1fr); gap: .25rem 1rem; }
+	.treff dd + dt { margin-top: 0; }
 }
