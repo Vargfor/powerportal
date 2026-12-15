@@ -144,3 +144,9 @@ Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendin
 Codex kjørte `php tester/melding.php` og `php tester/lagring.php` med PHP 8.4.27 CLI. Begge besto. Git-referansen føres i arbeidsloggen. En éndagsperiode på skudddagen i 2000 ble lest korrekt. T28 omfattet feil overskrift, UTF-8-signatur, blank rad, manglende linjeskift, feil antall felt, tom ID, ukjent fylke, ugyldig dato, feil datoformat, omvendt periode og ukjent endring. Ingen av de skadede filene ble endret.
 
 I en separat T32 med midlertidig fil holdt en Python-prosess låsen mens nye PHP-prosesser leste. Forventet én rad med delt lås, avslag under skriving og to rader etter lukking. Fikk én rad, avslag både midt i og etter skriving mens låsen var holdt, deretter to rader. Fjerning av lesetilgang til testfilen ga også forventet avslag.
+
+### Datofilter 15. desember 2026
+
+Kjør `php tester/oversikt.php` fra prosjektroten. De elleve eksemplene tester bare dato og bevaring av meldingene. Den 17. desember forventes Vestfold ved datofiltrering. T20 krever i tillegg at leseren velger Telemark i oversikten.
+
+Codex forventet at testen skulle stoppe før eksemplene når funksjonen manglet. PHP 8.4.27 CLI ga beskjed om å skrive funksjonen og avsluttet med kode 2 som forventet. Selve datofilteret og T16–T25 i portalen gjenstår.

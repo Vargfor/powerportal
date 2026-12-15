@@ -23,3 +23,13 @@
 **Kontroller.** Forventet tre uendrede meldinger og ingen delvis oversikt ved feil. T13 og T32 besto. T28 besto i PHP, mens feilmeldingen i portalen gjenstår. Begge endrede PHP-filer besto syntakskontroll. Begge testprogrammene og `git diff --check` besto. Se [testloggen](../testlogg.md#dag-3--meldingsoversikt). Sandkassen feilet ved oppstart også for testene. De ble kjørt med godkjent tilgang utenfor sandkassen.
 
 **Gjenstår.** Kandidatens gjennomgang og datofilteret, deretter tilkobling og nettlesertester.
+
+**Git.** `d6dc010` inneholder CSV-lesingen, testene og dokumentasjonen for del 2.
+
+## Del 3 – Testgrunnlag for kandidatens datofilter
+
+**Codex.** Beskrev grensesnittet i `lib/oversikt.php` og la elleve faste eksempler i `tester/oversikt.php`. Oppdaterte testlogg, kilder og brukerveiledning. Testen bruker bare fiktive meldinger i minnet. Den kontrollerer datoer på tvers av fylkene, slik at kandidaten kan teste funksjonen uavhengig av nettsiden.
+
+**Kontroll.** Forventet gyldig PHP og en tydelig beskjed om manglende funksjon. Begge filer besto syntakskontroll. Testprogrammet ga forventet beskjed og avslutningskode 2. Ingen filtertester er kjørt. Sandkassen feilet ved oppstart og kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Stoppunkt.** Kandidaten skriver og tester `filtrerDato`. Egen gjennomgang og testing er ikke registrert. Oversikten er fortsatt en midlertidig side. Del 4 og 5 gjenstår.

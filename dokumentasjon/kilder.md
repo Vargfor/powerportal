@@ -14,6 +14,10 @@
 
 [Linux-manualen for `flock(2)`](https://man7.org/linux/man-pages/man2/flock.2.html) forklarer at en lås kan frigis eksplisitt eller når siste filbeskriver for samme åpning lukkes. En avsluttet HTTP-forespørsel betyr i seg selv ikke at serverprosessen er avsluttet.
 
+## Testgrunnlag for datofilteret 15. desember 2026
+
+Codex leste funksjonsbeskrivelsene og brukerkommentarene for [function_exists](https://www.php.net/manual/en/function.function-exists.php), [array_values](https://www.php.net/manual/en/function.array-values.php) og [exit](https://www.php.net/manual/en/function.exit.php). Testen sjekker funksjonens fulle navn i Gimle. Som påpekt i en brukerkommentar nummererer `array_values` listen på nytt. Det lar testen godta beholdte radnumre og kontrollere innhold og rekkefølge. Avslutning med kode 2 skjer før datotestene og krever ingen opprydding i filer.
+
 ## Bidrag
 
 OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. Codex har også laget skjemaet, servervalideringen, CSV-lagringen og PHP-tester av felt og lagring. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.

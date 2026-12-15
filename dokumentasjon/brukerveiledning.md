@@ -26,4 +26,8 @@ Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om a
 
 ## Planlagt oversikt for lesere
 
-Når oversikten er klar, logg inn med en leserkonto. Velg 15. desember 2026 og Telemark på kartet eller i tekstoversikten. Se etter meldingen for 14.–16. desember. Beskjeden «Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige.
+Begge leserkontoene får foreløpig en midlertidig side. Tekstoversikten kommer først. Kartet kommer senere.
+
+Når tekstoversikten er klar, vil den åpne med dagens dato og alle fylker. Velg **15/12/2026** og **Telemark**, og trykk på **Vis meldinger**. Se etter meldingen for 14.–16. desember. Du kan også søke på eldre datoer. Toårsgrensen gjelder bare når leverandøren sender inn en melding.
+
+«Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige.
