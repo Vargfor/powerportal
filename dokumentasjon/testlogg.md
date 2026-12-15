@@ -1,4 +1,4 @@
-# Testlogg for dag 2
+# Testlogg for Powerportal
 
 Bruk isolerte testdata. Noter dato, hvem som testet og Git-versjon ved hver gjennomføring. Ta vare på tidligere resultater ved ny test. Hold passord, økt-ID og CSRF-token utenfor loggen.
 
@@ -109,3 +109,32 @@ Codex testet 14. desember 2026 i en midlertidig prosjektkopi med fiktive kontoer
 | Lagringen fullføres når den andre prosessen lukker filen. | PHP returnerte suksess. Filen hadde én overskrift og én korrekt rad. En ny eksklusiv lås lyktes uten venting. |
 
 Testen dekker vanlig venting og frigivelse. Minnefeil i en gjenbrukt Apache-prosess er ikke testet.
+
+## Dag 3 – Meldingsoversikt
+
+15. desember 2026 · [Arbeidslogg](arbeidslogg/dag-03.md) · [Plan og testgrunnlag](planer/2026-12-15-dag-03-meldingsoversikt.md)
+
+Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendinger og feil i CSV-filen. Kandidatens egne kontroller T17–T21 og T31 gjenstår og føres separat fra Codex sine resultater.
+
+| ID | Test | Forventet resultat | Faktisk resultat | Status |
+|---|---|---|---|---|
+| T13 | Les eksisterende CSV | Tre korrekte meldinger | — | Gjenstår |
+| T14 | Logg inn som `fornybar01` | Oversikt med dagens dato og alle fylker | — | Gjenstår |
+| T15 | Logg inn som `statlig01` | Samme meldinger og søkemuligheter | — | Gjenstår |
+| T16 | Telemark 13. desember | Bare den eldre Telemark-meldingen | — | Gjenstår |
+| T17 | Telemark 14. desember | Eksempelmeldingen vises på startdatoen | — | Gjenstår |
+| T18 | Telemark 15. desember | Eksempelmeldingen vises | — | Gjenstår |
+| T19 | Telemark 16. desember | Eksempelmeldingen vises på sluttdatoen | — | Gjenstår |
+| T20 | Telemark 17. desember | Ingen meldinger for valgt dato | — | Gjenstår |
+| T21 | Alle fylker 17. desember | Vestfold-meldingen vises | — | Gjenstår |
+| T22 | Buskerud 15. desember | Tydelig beskjed om tomt treff | — | Gjenstår |
+| T23 | Melding som varer én dag | Vises bare den aktuelle dagen | — | Gjenstår |
+| T24 | Ugyldig dato eller fylke | Feltfeil og HTTP 422 | — | Gjenstår |
+| T25 | Gyldig dato utenfor toårsgrensen | Søket godtas | — | Gjenstår |
+| T26 | Åpne oversikten som leverandør | HTTP 403 | — | Gjenstår |
+| T27 | Åpne oversikten uten innlogging | Omdirigering til innlogging | — | Gjenstår |
+| T28 | Manglende, tom eller skadet CSV | Tom oversikt eller korrekt teknisk feilmelding | — | Gjenstår |
+| T29 | Flere meldinger i samme fylke | Alle relevante meldinger vises separat | — | Gjenstår |
+| T30 | Tastatur, liten skjerm og forstørring | Hele oversikten kan brukes | — | Gjenstår |
+| T31 | Ny innsending og oppslag med begge lesere | Begge finner den nye meldingen | — | Gjenstår |
+| T32 | Samtidig lesing og skriving | Ingen ufullstendige meldinger vises | — | Gjenstår |
