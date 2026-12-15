@@ -118,7 +118,7 @@ Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendin
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status |
 |---|---|---|---|---|
-| T13 | Les eksisterende CSV | Tre korrekte meldinger | — | Gjenstår |
+| T13 | Les eksisterende CSV | Tre korrekte meldinger | To perioder i Telemark og én i Vestfold. Alle fem felt stemte med planen. Filen var identisk før og etter. | Bestått av Codex |
 | T14 | Logg inn som `fornybar01` | Oversikt med dagens dato og alle fylker | — | Gjenstår |
 | T15 | Logg inn som `statlig01` | Samme meldinger og søkemuligheter | — | Gjenstår |
 | T16 | Telemark 13. desember | Bare den eldre Telemark-meldingen | — | Gjenstår |
@@ -133,8 +133,14 @@ Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendin
 | T25 | Gyldig dato utenfor toårsgrensen | Søket godtas | — | Gjenstår |
 | T26 | Åpne oversikten som leverandør | HTTP 403 | — | Gjenstår |
 | T27 | Åpne oversikten uten innlogging | Omdirigering til innlogging | — | Gjenstår |
-| T28 | Manglende, tom eller skadet CSV | Tom oversikt eller korrekt teknisk feilmelding | — | Gjenstår |
+| T28 | Manglende, tom eller skadet CSV | Tom oversikt eller korrekt teknisk feilmelding | Tom liste før første melding, ved tom fil og bare overskrift. Tolv skadede filer og én uten lesetilgang ble avvist. | Bestått i PHP av Codex. Visning gjenstår |
 | T29 | Flere meldinger i samme fylke | Alle relevante meldinger vises separat | — | Gjenstår |
 | T30 | Tastatur, liten skjerm og forstørring | Hele oversikten kan brukes | — | Gjenstår |
 | T31 | Ny innsending og oppslag med begge lesere | Begge finner den nye meldingen | — | Gjenstår |
-| T32 | Samtidig lesing og skriving | Ingen ufullstendige meldinger vises | — | Gjenstår |
+| T32 | Samtidig lesing og skriving | Ingen ufullstendige meldinger vises | Delt lås tillot en annen leser. Eksklusiv lås ga avslag. Begge meldingene kunne leses etterpå. | Bestått i PHP av Codex |
+
+### CSV-lesing 15. desember 2026
+
+Codex kjørte `php tester/melding.php` og `php tester/lagring.php` med PHP 8.4.27 CLI. Begge besto. Git-referansen føres i arbeidsloggen. En éndagsperiode på skudddagen i 2000 ble lest korrekt. T28 omfattet feil overskrift, UTF-8-signatur, blank rad, manglende linjeskift, feil antall felt, tom ID, ukjent fylke, ugyldig dato, feil datoformat, omvendt periode og ukjent endring. Ingen av de skadede filene ble endret.
+
+I en separat T32 med midlertidig fil holdt en Python-prosess låsen mens nye PHP-prosesser leste. Forventet én rad med delt lås, avslag under skriving og to rader etter lukking. Fikk én rad, avslag både midt i og etter skriving mens låsen var holdt, deretter to rader. Fjerning av lesetilgang til testfilen ga også forventet avslag.

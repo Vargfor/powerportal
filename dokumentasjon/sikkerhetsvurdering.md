@@ -25,7 +25,9 @@ Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de 
 
 Se [testloggen](testlogg.md) for faktisk resultat. At Git ignorerer en fil, sier ikke om webserveren kan levere filen.
 
-Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POST i samme økt. En ny, bevisst innsending med de samme verdiene er fortsatt mulig. Fillås beskytter mot samtidige skrivere som respekterer låsen. Fremtidige lesere bør bruke delt lås. Ved strømbrudd under skriving kan filen fortsatt bli skadet.
+Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POST i samme økt. En ny, bevisst innsending med de samme verdiene er fortsatt mulig. Fillås beskytter mot samtidige skrivere som respekterer låsen. Ved strømbrudd under skriving kan filen fortsatt bli skadet.
+
+**Lesing av meldinger.** En delt lås uten venting gir raskt avslag mens skriving pågår. Dette kan kreve et nytt søk. Lesefunksjonen avviser hele filen ved ugyldige rader for å unngå misvisende rapporter. Før første innsending må mappen kunne listes for å bekrefte at filen mangler. En slettet fil kan ikke skilles fra en fil som aldri er opprettet. Se [T28 og T32](testlogg.md#dag-3--meldingsoversikt).
 
 **Tilgjengelighet ved langvarig fillås.** Dersom en prosess beholder låsen, kan nye innsendinger bli stående i kø og binde opp PHP-prosesser. En [brukerkommentar om minnemangel i Apache](kilder.md#fillås-og-minnemangel) beskriver én mulig årsak. Det er uavklart om den gjelder her. Et mulig tiltak er å bruke `LOCK_EX | LOCK_NB`, prøve igjen kortvarig bare når låsen er opptatt og returnere lagringsfeil uten å skrive når fristen utløper. Dette er ikke implementert.
 

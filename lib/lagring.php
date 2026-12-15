@@ -4,6 +4,74 @@ namespace gimle;
 
 const MELDINGSFELT = ['leverandor_id', 'fylke', 'fra_dato', 'til_dato', 'endring'];
 
+function gyldigLagretMelding(array $melding): bool
+{
+	if (!preg_match('/\A[^\x00-\x1F]+\z/u', $melding['leverandor_id'])
+		|| !in_array($melding['fylke'], FYLKER, true)
+		|| !isset(ENDRINGER[$melding['endring']])) {
+		return false;
+	}
+
+	// Toårsgrensen gjelder ved innsending. Historiske perioder er fortsatt gyldige.
+	foreach (['fra_dato', 'til_dato'] as $felt) {
+		if (!preg_match('/\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/', $melding[$felt], $deler)
+			|| !checkdate((int) $deler[2], (int) $deler[3], (int) $deler[1])) {
+			return false;
+		}
+	}
+	return $melding['fra_dato'] <= $melding['til_dato'];
+}
+
+function lesMeldinger(): array
+{
+	$sti = STORAGE_DIR . 'meldinger.csv';
+	$feil = 'Meldingene kunne ikke leses. Prøv igjen senere.';
+	if (!is_file($sti)) {
+		// Bare en bekreftet manglende fil betyr at ingen har sendt inn ennå.
+		$filer = scandir(STORAGE_DIR);
+		if ($filer !== false && !in_array('meldinger.csv', $filer, true)) {
+			return [];
+		}
+		throw new \RuntimeException($feil);
+	}
+	if (!is_readable($sti) || !($fil = fopen($sti, 'rb'))) {
+		throw new \RuntimeException($feil);
+	}
+
+	try {
+		if (!flock($fil, LOCK_SH | LOCK_NB) || fseek($fil, 0, SEEK_END) !== 0) {
+			throw new \RuntimeException($feil);
+		}
+		$lengde = ftell($fil);
+		if ($lengde === 0) {
+			return [];
+		}
+		if ($lengde === false || fseek($fil, -1, SEEK_END) !== 0 || fgetc($fil) !== "\n"
+			|| !rewind($fil) || fgetcsv($fil, 0, ',', '"', '') !== MELDINGSFELT) {
+			throw new \RuntimeException($feil);
+		}
+
+		$meldinger = [];
+		while (($rad = fgetcsv($fil, 0, ',', '"', '')) !== false) {
+			if (count($rad) !== count(MELDINGSFELT)) {
+				throw new \RuntimeException($feil);
+			}
+			$melding = array_combine(MELDINGSFELT, $rad);
+			if (!gyldigLagretMelding($melding)) {
+				throw new \RuntimeException($feil);
+			}
+			$meldinger[] = $melding;
+		}
+		// En avbrutt lesing skal aldri gi en delvis oversikt.
+		if (ftell($fil) !== $lengde) {
+			throw new \RuntimeException($feil);
+		}
+		return $meldinger;
+	} finally {
+		fclose($fil);
+	}
+}
+
 // Bygg raden i minnet slik at vi kan sjekke antall byte skrevet til filen.
 function csvLinje(array $felt): string
 {

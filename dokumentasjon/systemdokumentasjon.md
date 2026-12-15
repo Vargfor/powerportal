@@ -1,6 +1,6 @@
 # Powerportal – systemdokumentasjon
 
-Prosjektet bruker PHP 8.4 og Gimle. PHP i kommandolinjen er kontrollert med versjon 8.4.27. Denne versjonen av dokumentet beskriver oppsettet og den avtalte datastrukturen. Følg [arbeidsloggen](arbeidslogg/dag-02.md) for status på implementeringen.
+Prosjektet bruker PHP 8.4 og Gimle. PHP i kommandolinjen er kontrollert med versjon 8.4.27. Se arbeidsloggen for [dag 2](arbeidslogg/dag-02.md) og [dag 3](arbeidslogg/dag-03.md) for status.
 
 ## Utviklingsmiljø
 
@@ -61,6 +61,14 @@ Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og a
 | `fra_dato` | Første gyldige kalenderdato i formatet ÅÅÅÅ-MM-DD |
 | `til_dato` | Siste dato, tidligst samme dag som startdatoen |
 | `endring` | `hoyere` eller `lavere`, sammenlignet med vanlig forbruk |
+
+## Lesing av meldinger
+
+`lesMeldinger()` i `lib/lagring.php` bruker fylkene og endringene fra `lib/melding.php`. Funksjonen returnerer én liste i filrekkefølge. Hver rad har de fem kolonnenavnene som nøkler. Periodene beholder CSV-formatet. Toårsgrensen gjelder kun for nye innsendinger.
+
+Før første innsending, ved tom fil eller ved bare korrekt overskrift er listen tom. Funksjonen åpner en eksisterende fil i lesemodus og tar delt lås uten venting. Den kontrollerer overskrift, avsluttende linjeskift, felter og at lesingen nådde hele filens lengde. Ved feil forkastes alle radene. Låsen frigis når filen lukkes.
+
+Ved tilkobling til lesersiden skal ruten kontrollere rollen før lesing og håndtere både `RuntimeException` og Gimles `ErrorException` med HTTP 503 og en generell beskjed. Ved gjentatte feil kontrolleres lås, lesetilgang og filformat. Kjør `php tester/lagring.php` for å prøve lesing og skriving i en isolert mappe.
 
 ## Forventet fil etter første gyldige innsending
 

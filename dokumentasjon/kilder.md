@@ -17,3 +17,13 @@
 ## Bidrag
 
 OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. Codex har også laget skjemaet, servervalideringen, CSV-lagringen og PHP-tester av felt og lagring. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.
+
+## CSV-lesing 15. desember 2026
+
+Codex sammenholdt PHP-manualen og «User Contributed Notes» med PHP 8.4.27 CLI på Linux. Se [arbeidsloggen](arbeidslogg/dag-03.md) og [testene](testlogg.md#dag-3--meldingsoversikt).
+
+- [fgetcsv](https://www.php.net/manual/en/function.fgetcsv.php) beskriver blanke rader og UTF-8-signatur i første felt. En brukerkommentar foreslår å hoppe over signaturen. Portalen krever samme overskrift som ved skriving og avviser begge tilfeller. Escape-parameteren er eksplisitt tom.
+- [fopen](https://www.php.net/manual/en/function.fopen.php), [flock](https://www.php.net/manual/en/function.flock.php) og [fclose](https://www.php.net/manual/en/function.fclose.php) beskriver åpning, låsing og lukking. Brukeradvarsler om tømming ved skrivemodus og dobbel lukking er ivaretatt ved lesemodus og ett lukkepunkt. T32 gjelder vanlige lokale filer. Minnefeilen fra dag 2 er fortsatt uavklart.
+- [is_file](https://www.php.net/manual/en/function.is-file.php), [is_readable](https://www.php.net/manual/en/function.is-readable.php) og [scandir](https://www.php.net/manual/en/function.scandir.php) brukes til å skille fravær fra feil. En bruker påpeker at manglende tilgang til mappen kan skjule en eksisterende fil. Derfor kontrolleres mappens innhold ved negativ filtest.
+- [fseek](https://www.php.net/manual/en/function.fseek.php), [ftell](https://www.php.net/manual/en/function.ftell.php), [fgetc](https://www.php.net/manual/en/function.fgetc.php) og [rewind](https://www.php.net/manual/en/function.rewind.php) gjelder her en søkbar fil i lesemodus. Kommentarer om posisjon i tilføyningsmodus gjelder andre åpnemåter.
+- [count](https://www.php.net/manual/en/function.count.php) og [array_combine](https://www.php.net/manual/en/function.array-combine.php) brukes med fem faste, unike nøkler. Feil antall felt avvises før kobling. [preg_match](https://www.php.net/manual/en/function.preg-match.php), [checkdate](https://www.php.net/manual/en/function.checkdate.php) og [in_array](https://www.php.net/manual/en/function.in-array.php) kontrollerer format, kalender og fylke. Brukerkommentarer om løs sammenligning er relevante ved fylkeskontrollen, som bruker streng sammenligning.
