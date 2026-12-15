@@ -33,3 +33,11 @@
 **Kontroll.** Forventet gyldig PHP og en tydelig beskjed om manglende funksjon. Begge filer besto syntakskontroll. Testprogrammet ga forventet beskjed og avslutningskode 2. Ingen filtertester er kjørt. Sandkassen feilet ved oppstart og kontrollene ble kjørt med godkjent tilgang utenfor den.
 
 **Stoppunkt.** Kandidaten skriver og tester `filtrerDato`. Egen gjennomgang og testing er ikke registrert. Oversikten er fortsatt en midlertidig side. Del 4 og 5 gjenstår.
+
+### Gjennomgang av kandidatens datofilter
+
+Kandidaten skrev `filtrerDato` i `lib/oversikt.php` og ba om en vurdering. Codex gjennomgikk funksjonen uten å endre den. Testgrunnlaget ligger i `898f261`. Kandidatens kode var en lokal endring ved kontrollen.
+
+**Forventet.** Alle elleve eksempler skal gi riktige meldinger i opprinnelig rekkefølge, inkludert begge grensedagene.
+
+**Faktisk.** Syntakskontrollen og alle elleve eksempler besto. `git diff --check` meldte om ekstra tomlinjer på slutten av filen. Codex oppdaterte denne loggen og `dokumentasjon/testlogg.md`. Kandidatens egen test er ikke bekreftet. Tilkobling til oversikten og testene i portalen gjenstår.

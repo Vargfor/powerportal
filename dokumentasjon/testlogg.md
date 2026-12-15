@@ -150,3 +150,5 @@ I en separat T32 med midlertidig fil holdt en Python-prosess låsen mens nye PHP
 Kjør `php tester/oversikt.php` fra prosjektroten. De elleve eksemplene tester bare dato og bevaring av meldingene. Den 17. desember forventes Vestfold ved datofiltrering. T20 krever i tillegg at leseren velger Telemark i oversikten.
 
 Codex forventet at testen skulle stoppe før eksemplene når funksjonen manglet. PHP 8.4.27 CLI ga beskjed om å skrive funksjonen og avsluttet med kode 2 som forventet. Selve datofilteret og T16–T25 i portalen gjenstår.
+
+**Ny kontroll etter at kandidaten skrev funksjonen.** Codex kjørte `php -l lib/oversikt.php` og `php tester/oversikt.php` på kandidatens lokale endring etter `898f261`. Forventet gyldig syntaks og elleve korrekte utvalg. Begge kontrollene besto. Blant annet ga 14.–16. desember både eksempelmeldingen og Vestfold, mens 17. desember bare ga Vestfold. Testen dekker datofilteret alene. Fylkesvalg og visning i portalen gjenstår.
