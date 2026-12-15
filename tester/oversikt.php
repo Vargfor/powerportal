@@ -2,12 +2,8 @@
 declare(strict_types=1);
 namespace gimle;
 
+require dirname(__DIR__) . '/lib/melding.php';
 require dirname(__DIR__) . '/lib/oversikt.php';
-
-if (!function_exists(__NAMESPACE__ . '\\filtrerDato')) {
-	echo "Gjenstår: Skriv filtrerDato i lib/oversikt.php før du kjører testen.\n";
-	exit(2);
-}
 
 // Faste eksempler gjør at testen kan kjøres uten portalens CSV-fil.
 $eldre = [
@@ -54,3 +50,37 @@ if ($feil) {
 	exit(1);
 }
 echo "Alle kontrollene av datofilteret besto.\n";
+
+foreach ([
+	['2026-12-14 22:59:59 UTC', '2026-12-14'],
+	['2026-12-14 23:00:00 UTC', '2026-12-15'],
+	['2026-06-30 22:00:00 UTC', '2026-07-01'],
+] as [$tid, $forventetDato]) {
+	[$verdier, $feil, $dato] = validerSok([], new \DateTimeImmutable($tid));
+	if ($feil || $dato !== $forventetDato || $verdier !== ['dato' => norskDato($dato), 'fylke' => '']) {
+		throw new \RuntimeException("Feil startvisning for $tid.");
+	}
+}
+foreach (['', '31/02/2026', '01/01/0000', '2026-12-15', []] as $ugyldig) {
+	[, $feil] = validerSok(['dato' => $ugyldig, 'fylke' => 'Telemark']);
+	if (!isset($feil['dato']) || isset($feil['fylke'])) {
+		throw new \RuntimeException('Ugyldig søkedato må gi feltfeil.');
+	}
+}
+foreach (['Ukjent', ['Telemark']] as $ugyldig) {
+	[, $feil] = validerSok(['dato' => '15/12/2026', 'fylke' => $ugyldig]);
+	if (!isset($feil['fylke']) || isset($feil['dato'])) {
+		throw new \RuntimeException('Ugyldig fylke må gi feltfeil.');
+	}
+}
+[, $feil, $dato] = validerSok(['dato' => '29/02/2000', 'fylke' => '']);
+if ($feil || $dato !== '2000-02-29' || norskDato($dato) !== '29/02/2000') {
+	throw new \RuntimeException('Historisk søk eller datoformat feilet.');
+}
+$treff = filtrerDato($meldinger, '2026-12-17');
+if (grupperEtterFylke($treff, 'Telemark') !== []
+	|| grupperEtterFylke($treff, '') !== ['Vestfold' => [$vestfold]]
+	|| grupperEtterFylke([$eksempel, $vestfold, $enDag], 'Telemark') !== ['Telemark' => [$eksempel, $enDag]]) {
+	throw new \RuntimeException('Feil i fylkesutvalg eller rekkefølge.');
+}
+echo "Alle kontrollene av søk og fylkesutvalg besto.\n";

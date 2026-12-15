@@ -2,8 +2,8 @@
 for (const felt of document.querySelectorAll('.dato input[type="text"]')) {
 	const kalender = document.createElement('input');
 	kalender.type = 'date';
-	kalender.min = felt.dataset.min;
-	kalender.max = felt.dataset.max;
+	if (felt.dataset.min) kalender.min = felt.dataset.min;
+	if (felt.dataset.max) kalender.max = felt.dataset.max;
 	felt.inputMode = 'numeric';
 
 	function oppdaterDato() {

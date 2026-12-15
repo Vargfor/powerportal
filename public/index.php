@@ -17,6 +17,7 @@ require SITE_DIR . 'module/gimle/init.php';
 require SITE_DIR . 'lib/tilgang.php';
 require SITE_DIR . 'lib/melding.php';
 require SITE_DIR . 'lib/lagring.php';
+require SITE_DIR . 'lib/oversikt.php';
 
 ini_set('session.use_strict_mode', '1');
 session_start();
@@ -87,7 +88,23 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 			return;
 		}
 		if ($rolle === 'leser') {
-			$visSide('Meldingsoversikt', 'Kartet og tekstoversikten er under utvikling.');
+			[$verdier, $feil, $dato] = validerSok($_GET);
+			$grupper = [];
+			$lesefeil = false;
+			if ($feil) {
+				http_response_code(422);
+			} else {
+				try {
+					$treff = filtrerDato(lesMeldinger(), $dato);
+					$grupper = grupperEtterFylke($treff, $verdier['fylke']);
+				} catch (\ErrorException | \RuntimeException $e) {
+					error_log('Powerportal kunne ikke lese meldingene.');
+					http_response_code(503);
+					$lesefeil = true;
+				}
+			}
+			Canvas::title(($feil || $lesefeil ? 'Feil – ' : '') . 'Meldingsoversikt – Powerportal');
+			$router->setTemplate('oversikt', $verdier, $feil, $grupper, $lesefeil);
 			return;
 		}
 

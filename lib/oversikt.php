@@ -2,12 +2,54 @@
 declare(strict_types=1);
 namespace gimle;
 
-// Kandidatens oppgave
-// function filtrerDato(array $meldinger, string $dato): array
-//
-// $meldinger er listen fra lesMeldinger(). Hver melding har fem felt:
-// leverandor_id, fylke, fra_dato, til_dato og endring.
-// $dato, fra_dato og til_dato er gyldige datoer i formatet YYYY-MM-DD.
-// Returner alle meldinger som gjelder denne dagen, i opprinnelig rekkefølge.
-// Ta med begge grensedagene og behold alle feltene. Fylke velges etterpå.
-// Kjør php tester/oversikt.php fra prosjektroten for å kontrollere resultatet.
+// Alle datoene er validert og har formatet YYYY-MM-DD.
+function filtrerDato(array $meldinger, string $dato): array
+{
+	$resultat = [];
+
+	foreach ($meldinger as $melding) {
+		if ($dato >= $melding['fra_dato'] && $dato <= $melding['til_dato']) {
+			$resultat[] = $melding;
+		}
+	}
+
+	return $resultat;
+}
+
+function validerSok(array $data, ?\DateTimeImmutable $naa = null): array
+{
+	$idag = ($naa ?? new \DateTimeImmutable())->setTimezone(new \DateTimeZone('Europe/Oslo'));
+	$dato = $data['dato'] ?? $idag->format('d/m/Y');
+	$fylke = $data['fylke'] ?? '';
+	$verdier = [
+		'dato' => is_string($dato) ? $dato : '',
+		'fylke' => is_string($fylke) ? $fylke : '',
+	];
+	$feil = [];
+	$sokedato = lesDato($verdier['dato']);
+	if ($sokedato === null) {
+		$feil['dato'] = 'Skriv en gyldig dato i formatet dd/mm/åååå.';
+	}
+	if ($fylke !== '' && !in_array($fylke, FYLKER, true)) {
+		$feil['fylke'] = 'Velg et fylke fra listen eller alle fylker.';
+	}
+	return [$verdier, $feil, $sokedato];
+}
+
+function grupperEtterFylke(array $meldinger, string $valgtFylke): array
+{
+	$grupper = [];
+	foreach ($meldinger as $melding) {
+		$fylke = $melding['fylke'];
+		if ($valgtFylke === '' || $fylke === $valgtFylke) {
+			$grupper[$fylke][] = $melding;
+		}
+	}
+	return $grupper;
+}
+
+function norskDato(string $dato): string
+{
+	[$aar, $maaned, $dag] = explode('-', $dato);
+	return "$dag/$maaned/$aar";
+}
