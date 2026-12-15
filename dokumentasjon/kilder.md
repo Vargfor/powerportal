@@ -18,6 +18,14 @@
 
 Codex leste funksjonsbeskrivelsene og brukerkommentarene for [function_exists](https://www.php.net/manual/en/function.function-exists.php), [array_values](https://www.php.net/manual/en/function.array-values.php) og [exit](https://www.php.net/manual/en/function.exit.php). Testen sjekker funksjonens fulle navn i Gimle. Som påpekt i en brukerkommentar nummererer `array_values` listen på nytt. Det lar testen godta beholdte radnumre og kontrollere innhold og rekkefølge. Avslutning med kode 2 skjer før datotestene og krever ingen opprydding i filer.
 
+## Meldingsoversikten 15. desember 2026
+
+Kandidaten skrev datofilteret og bestemte søkeflyten. Codex koblet filteret til lesersiden, laget fylkesvalget og testet i PHP 8.4.27 og Chromium. Se [arbeidsloggen](arbeidslogg/dag-03.md).
+
+- [DateTimeImmutable](https://www.php.net/manual/en/datetimeimmutable.construct.php), [DateTimeZone](https://www.php.net/manual/en/datetimezone.construct.php), [setTimezone](https://www.php.net/manual/en/datetimeimmutable.settimezone.php) og [format](https://www.php.net/manual/en/datetime.format.php) beskriver håndteringen av tidssoner og kalenderår. En brukerkommentar påpeker at en fast tidsforskjell ikke følger endringer i lokal tid. Testene dekker norsk vinter- og sommertid.
+- [is_string](https://www.php.net/manual/en/function.is-string.php), [explode](https://www.php.net/manual/en/function.explode.php) og [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php) brukes for å kontrollere felttyper, dele validerte datoer og kode tekst for HTML. En kommentar om tom streng ved oppdeling er relevant før validering. Her deles bare gyldige CSV-datoer. T24 og T29 dekker listeverdier og spesialtegn.
+- [http_response_code](https://www.php.net/manual/en/function.http-response-code.php) og [error_log](https://www.php.net/manual/en/function.error-log.php) ble kontrollert med brukerkommentarer. Eldre forslag om egne erstatninger for statuskoder trengs ikke her. HTTP 422 og 503 ble kontrollert over HTTPS. Lesefeil logges med fast tekst.
+
 ## Bidrag
 
 OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. Codex har også laget skjemaet, servervalideringen, CSV-lagringen og PHP-tester av felt og lagring. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.

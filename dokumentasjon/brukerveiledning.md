@@ -24,10 +24,12 @@ Startdato og sluttdato kan være opptil to år før eller etter dagens dato i No
 
 Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om at skjemaet er utdatert eller brukt, sjekk om du allerede har sendt meldingen fra en annen fane før du prøver på nytt.
 
-## Planlagt oversikt for lesere
+## Finn meldinger som leser
 
-Begge leserkontoene får foreløpig en midlertidig side. Tekstoversikten kommer først. Kartet kommer senere.
+1. Logg inn med `fornybar01` eller `statlig01`. Oversikten viser dagens dato i Norge og alle fylker.
+2. Skriv **15/12/2026** i feltet **Dato**. Du kan også bruke **Kalender** når knappen vises. Uten JavaScript skriver du skråstrekene selv. Du kan søke på eldre datoer. Toårsgrensen gjelder bare ved innsending.
+3. Velg **Telemark** i **Fylke**, og trykk **Vis meldinger**. Med tastatur bruker du Tab mellom feltene, piltaster i listen og Enter på knappen.
+4. Se etter meldingen fra `leverandor01` for 14.–16. desember med høyere forbruk enn vanlig. Både første og siste dag er med. Hver melding vises separat under fylkesnavnet.
+5. Endre dato til **17/12/2026** og søk på nytt. I eksemplet er Telemark tomt. Velg **Alle fylker** og søk igjen for å finne Vestfold.
 
-Når tekstoversikten er klar, vil den åpne med dagens dato og alle fylker. Velg **15/12/2026** og **Telemark**, og trykk på **Vis meldinger**. Se etter meldingen for 14.–16. desember. Du kan også søke på eldre datoer. Toårsgrensen gjelder bare når leverandøren sender inn en melding.
-
-«Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige.
+«Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige. Hvis datoen er ugyldig, rett feltet og søk igjen. Hvis meldingene ikke kan leses, prøv igjen senere. Logg ut før du bytter konto.

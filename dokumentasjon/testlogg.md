@@ -119,24 +119,24 @@ Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendin
 | ID | Test | Forventet resultat | Faktisk resultat | Status |
 |---|---|---|---|---|
 | T13 | Les eksisterende CSV | Tre korrekte meldinger | To perioder i Telemark og én i Vestfold. Alle fem felt stemte med planen. Filen var identisk før og etter. | Bestått av Codex |
-| T14 | Logg inn som `fornybar01` | Oversikt med dagens dato og alle fylker | — | Gjenstår |
-| T15 | Logg inn som `statlig01` | Samme meldinger og søkemuligheter | — | Gjenstår |
-| T16 | Telemark 13. desember | Bare den eldre Telemark-meldingen | — | Gjenstår |
-| T17 | Telemark 14. desember | Eksempelmeldingen vises på startdatoen | — | Gjenstår |
-| T18 | Telemark 15. desember | Eksempelmeldingen vises | — | Gjenstår |
-| T19 | Telemark 16. desember | Eksempelmeldingen vises på sluttdatoen | — | Gjenstår |
-| T20 | Telemark 17. desember | Ingen meldinger for valgt dato | — | Gjenstår |
-| T21 | Alle fylker 17. desember | Vestfold-meldingen vises | — | Gjenstår |
-| T22 | Buskerud 15. desember | Tydelig beskjed om tomt treff | — | Gjenstår |
-| T23 | Melding som varer én dag | Vises bare den aktuelle dagen | — | Gjenstår |
-| T24 | Ugyldig dato eller fylke | Feltfeil og HTTP 422 | — | Gjenstår |
-| T25 | Gyldig dato utenfor toårsgrensen | Søket godtas | — | Gjenstår |
-| T26 | Åpne oversikten som leverandør | HTTP 403 | — | Gjenstår |
-| T27 | Åpne oversikten uten innlogging | Omdirigering til innlogging | — | Gjenstår |
-| T28 | Manglende, tom eller skadet CSV | Tom oversikt eller korrekt teknisk feilmelding | Tom liste før første melding, ved tom fil og bare overskrift. Tolv skadede filer og én uten lesetilgang ble avvist. | Bestått i PHP av Codex. Visning gjenstår |
-| T29 | Flere meldinger i samme fylke | Alle relevante meldinger vises separat | — | Gjenstår |
-| T30 | Tastatur, liten skjerm og forstørring | Hele oversikten kan brukes | — | Gjenstår |
-| T31 | Ny innsending og oppslag med begge lesere | Begge finner den nye meldingen | — | Gjenstår |
+| T14 | Logg inn som `fornybar01` | Oversikt med dagens dato og alle fylker | Startet 15/12/2026 med alle fylker | Bestått av Codex i testkopi |
+| T15 | Logg inn som `statlig01` | Samme meldinger og søkemuligheter | Samme start og treff uten JavaScript | Bestått av Codex i testkopi |
+| T16 | Telemark 13. desember | Bare den eldre Telemark-meldingen | Kun perioden som slutter 13/12/2026 | Bestått av Codex i testkopi |
+| T17 | Telemark 14. desember | Eksempelmeldingen vises på startdatoen | Én melding, 14.–16. desember | Bestått av Codex i testkopi |
+| T18 | Telemark 15. desember | Eksempelmeldingen vises | Én melding om høyere forbruk | Bestått av Codex i testkopi |
+| T19 | Telemark 16. desember | Eksempelmeldingen vises på sluttdatoen | Fortsatt én melding om høyere forbruk | Bestått av Codex i testkopi |
+| T20 | Telemark 17. desember | Ingen meldinger for valgt dato | Tomt treff med Telemark og valgt dato | Bestått av Codex i testkopi |
+| T21 | Alle fylker 17. desember | Vestfold-meldingen vises | Bare Vestfold ble vist | Bestått av Codex i testkopi |
+| T22 | Buskerud 15. desember | Tydelig beskjed om tomt treff | Tomt treff med Buskerud og dato | Bestått av Codex i testkopi |
+| T23 | Melding som varer én dag | Vises bare den aktuelle dagen | Éndagsmeldingen ble vist 15. desember og uteble 14. og 16. desember. | Bestått av Codex i testkopi |
+| T24 | Ugyldig dato eller fylke | Feltfeil og HTTP 422 | HTTP 422 og feltfeil ved 31. februar, ukjent fylke og listeverdier | Bestått av Codex i testkopi |
+| T25 | Gyldig dato utenfor toårsgrensen | Søket godtas | 29/02/2000 ga HTTP 200 med tomt treff | Bestått av Codex i testkopi |
+| T26 | Åpne oversikten som leverandør | HTTP 403 | HTTP 403 ved GET og HEAD | Bestått av Codex i testkopi |
+| T27 | Åpne oversikten uten innlogging | Omdirigering til innlogging | HTTP 303 før innlogging og etter utlogging | Bestått av Codex i testkopi |
+| T28 | Manglende, tom eller skadet CSV | Tom oversikt eller korrekt teknisk feilmelding | Manglende, tom og kun overskrift ga tomt treff. Feil overskrift ga HTTP 503 uten filsti eller treff. | Bestått av Codex i testkopi |
+| T29 | Flere meldinger i samme fylke | Alle relevante meldinger vises separat | Begge meldingene sto i filrekkefølge. Spesialtegn i ID ble vist som tekst. | Bestått av Codex i testkopi |
+| T30 | Tastatur, liten skjerm og forstørring | Hele oversikten kan brukes | Tastatur, 320 og 1100 piksler samt 200 % CSS-forstørring ved 640 piksler fungerte etter justering | Bestått av Codex i testkopi |
+| T31 | Ny innsending og oppslag med begge lesere | Begge finner den nye meldingen | Én ny CSV-rad. Begge fant samme periode, leverandør og endring. | Bestått av Codex i testkopi |
 | T32 | Samtidig lesing og skriving | Ingen ufullstendige meldinger vises | Delt lås tillot en annen leser. Eksklusiv lås ga avslag. Begge meldingene kunne leses etterpå. | Bestått i PHP av Codex |
 
 ### CSV-lesing 15. desember 2026
@@ -152,3 +152,13 @@ Kjør `php tester/oversikt.php` fra prosjektroten. De elleve eksemplene tester b
 Codex forventet at testen skulle stoppe før eksemplene når funksjonen manglet. PHP 8.4.27 CLI ga beskjed om å skrive funksjonen og avsluttet med kode 2 som forventet. Selve datofilteret og T16–T25 i portalen gjenstår.
 
 **Ny kontroll etter at kandidaten skrev funksjonen.** Codex kjørte `php -l lib/oversikt.php` og `php tester/oversikt.php` på kandidatens lokale endring etter `898f261`. Forventet gyldig syntaks og elleve korrekte utvalg. Begge kontrollene besto. Blant annet ga 14.–16. desember både eksempelmeldingen og Vestfold, mens 17. desember bare ga Vestfold. Testen dekker datofilteret alene. Fylkesvalg og visning i portalen gjenstår.
+
+### Sammenhengende kontroll i Chromium 15. desember 2026
+
+Codex testet `afa8629` og gjentok hele nettlesertesten med endringene i `ac275e3`. En midlertidig prosjektkopi med lokal HTTPS, PHP 8.4.27, Gimle og nye testkontoer fikk først Vestfold og den eldre Telemark-perioden. Leverandøren sendte deretter inn eksemplet for 14.–16. desember. Begge lesere gjennomførte T16–T22, den ene med og den andre uten JavaScript. Begge fikk HTTP 403 ved forsøk på innsending. Søking lot CSV-filen stå uendret.
+
+T23 og T29 brukte i tillegg en fiktiv éndagsmelding for Telemark 15. desember. Forventet én, to og én melding 14., 15. og 16. desember. Antallet stemte alle tre dager.
+
+Første T30 med bokstavtasten T beholdt «Alle fylker». Med piltaster valgte testen Telemark og bekreftet synlig fokus og innsending med Enter. Første skjermbilde ved 200 % CSS-forstørring viste delte årstall selv om siden ikke rullet vannrett. Etter endringen brukte resultatet én kolonne ved liten plass og to ved 1100 piksler. Ny kontroll viste hele datoer uten vannrett rulling. Nettleserens egen zoom og skjermleser ble ikke testet.
+
+**Kandidatens kontroller.** T17–T21 og T31 gjenstår som egne tester. Bruk [veiledningen](brukerveiledning.md#finn-meldinger-som-leser) for oppslagene. For T31 kan en ny melding for Buskerud på én dag i en separat kopi skilles fra de tre eksisterende meldingene. Kontroller samme melding med begge leserkontoene.

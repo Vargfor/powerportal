@@ -41,3 +41,25 @@ Kandidaten skrev `filtrerDato` i `lib/oversikt.php` og ba om en vurdering. Codex
 **Forventet.** Alle elleve eksempler skal gi riktige meldinger i opprinnelig rekkefølge, inkludert begge grensedagene.
 
 **Faktisk.** Syntakskontrollen og alle elleve eksempler besto. `git diff --check` meldte om ekstra tomlinjer på slutten av filen. Codex oppdaterte denne loggen og `dokumentasjon/testlogg.md`. Kandidatens egen test er ikke bekreftet. Tilkobling til oversikten og testene i portalen gjenstår.
+
+Gjennomgangen er dokumentert i `7b72298`.
+
+## Del 4 – Tekstoversikt med dato og fylke
+
+**Kandidatens valg.** Kandidaten ba om å gå videre etter å ha skrevet datofilteret. Målet var å finne igjen hver enkelt melding, også på første og siste dag i perioden.
+
+**Codex.** I `afa8629` koblet Codex kandidatens filter til leserruten i `public/index.php`. I `lib/oversikt.php` er filterlogikken bevart med tilpasset innrykk og kortere kommentar. Codex la til søkevalidering, fylkesgruppering og norsk datovisning. `template/oversikt.php` og `public/portal.css` viser valgene, meldingene og feilene. `public/dato.js` bruker grenser bare der de er angitt. Leverandørens toårsgrense er beholdt.
+
+**Kontroller.** Forventet at de elleve opprinnelige eksemplene fortsatt skulle bestå. De besto sammen med nye tester i `tester/oversikt.php` for norsk midnatt, eldre søk, feltfeil og fylkesvalg. Syntakskontrollene, testene for validering og lagring og Git-kontrollen besto.
+
+## Del 5 – Tilgang og hele meldingsflyten
+
+**Codex.** Kjørte en lokal HTTPS-test i en isolert kopi med egne kontoer og CSV-fil. Ingen innsending ble gjort i portalens egen fil. Sandkassen feilet ved oppstart. Kontrollene ble kjørt med godkjent tilgang utenfor sandkassen.
+
+**Forventet.** Én innsending skulle gi én ny rad som begge leserne finner for Telemark 14.–16. desember. Den 17. skulle bare Vestfold ha treff. Feil rolle skulle gi avslag.
+
+**Faktisk.** Begge leserne fikk forventede treff. Leverandøren fikk HTTP 403 på oversikten og begge lesere fikk HTTP 403 ved innsending. Detaljene står i [testloggen](../testlogg.md#dag-3--meldingsoversikt).
+
+**Problem og løsning.** Tastaturtesten ble gjentatt med piltaster etter at bokstavvalg ikke endret fylket. Ved forstørring delte nettleseren årstall over flere linjer. I `ac275e3` endret Codex `public/portal.css` slik at bredden på resultatet avgjør antallet kolonner og forkortet datohjelpen i `template/oversikt.php`. Hele nettlesertesten besto etter ny kjøring.
+
+**Dokumentasjon og gjenstående arbeid.** Codex oppdaterte systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder, testlogg og arbeidslogg. Kandidatens egen gjennomgang og T17–T21 og T31 er ikke bekreftet. Kartet er utsatt som avtalt.

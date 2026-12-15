@@ -19,10 +19,10 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 |---|---|---|
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
 | `leverandor` | GET og POST | Vis skjema eller valider og lagre en melding for innlogget leverandør |
-| `oversikt` | GET | Startside for `fornybar01` og `statlig01` |
+| `oversikt` | GET og HEAD | Meldingsoversikt for `fornybar01` og `statlig01` |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
-Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Leverandøren kan prøve meldingsskjemaet. Leserne ser en midlertidig startside.
+Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Bare leverandøren får sende inn meldinger. Begge leserkontoene har samme søkemuligheter.
 
 ## Meldingsskjema og validering
 
@@ -42,7 +42,7 @@ Serveren beregner tidligste og seneste dato på nytt ved visning og kontroll av 
 
 ## Dataflyt og lagring
 
-Leverandøren fyller ut fire felt. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Først da kan serveren legge til én rad i `storage/meldinger.csv`. Leseren skal senere kunne finne meldingen på fylke og dato.
+Leverandøren fyller ut fire felt. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Først da kan serveren legge til én rad i `storage/meldinger.csv`. Leseren kan finne meldingen på fylke og dato.
 
 CSV passer her fordi prototypen har få meldinger med faste felt. Filen bruker UTF-8, komma og én overskriftsrad. En rad beskriver hele perioden for leverandørens egne kunder. En tom oversikt sier ingenting om det faktiske forbruket.
 
@@ -68,7 +68,15 @@ Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og a
 
 Før første innsending, ved tom fil eller ved bare korrekt overskrift er listen tom. Funksjonen åpner en eksisterende fil i lesemodus og tar delt lås uten venting. Den kontrollerer overskrift, avsluttende linjeskift, felter og at lesingen nådde hele filens lengde. Ved feil forkastes alle radene. Låsen frigis når filen lukkes.
 
-Ved tilkobling til lesersiden skal ruten kontrollere rollen før lesing og håndtere både `RuntimeException` og Gimles `ErrorException` med HTTP 503 og en generell beskjed. Ved gjentatte feil kontrolleres lås, lesetilgang og filformat. Kjør `php tester/lagring.php` for å prøve lesing og skriving i en isolert mappe.
+Ruten kontrollerer rollen før lesing. Den håndterer både `RuntimeException` og `ErrorException` med HTTP 503 og en generell beskjed. Ved gjentatte feil kontrolleres lås, lesetilgang og filformat. Kjør `php tester/lagring.php` for å prøve lesing og skriving i en isolert mappe.
+
+## Søke etter meldinger
+
+GET-skjemaet sender `dato` i formatet `dd/mm/åååå` og `fylke` til `oversikt`. Manglende dato gir dagens dato i `Europe/Oslo`. Manglende eller tomt fylke velger alle. Tom dato, ugyldig kalenderdato, ukjent fylke eller listeverdier gir HTTP 422 med feltfeil før lesing.
+
+`validerSok()` bruker `lesDato()` til å konvertere søkedatoen til CSV-format. Kandidatens `filtrerDato()` beholder alle perioder som dekker dagen, inkludert begge grensedatoene. `grupperEtterFylke()` avgrenser deretter til valgt fylke og beholder filrekkefølgen innad i hver gruppe.
+
+`template/oversikt.php` viser gruppene i alfabetisk rekkefølge fra `FYLKER`. Et gyldig søk uten treff viser dato, fylkesvalg og en tommelding med HTTP 200. Kjør `php tester/oversikt.php` for å kontrollere datofilter, norsk midnatt, feltkontroll og fylkesutvalg.
 
 ## Forventet fil etter første gyldige innsending
 

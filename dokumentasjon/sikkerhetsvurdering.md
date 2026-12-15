@@ -17,7 +17,8 @@ Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de 
 | Risiko og konsekvens | Tiltak | Kontroll |
 |---|---|---|
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
-| Uvedkommende får se rapporter | Krev leserrolle for kart og tekstoversikt. Hold CSV-filen utenfor webroten. | T09 og egen rolletest når oversikten finnes |
+| Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27 |
+| Ugyldige søkeverdier gir misvisende resultater eller tolkes som HTML | Kontroller dato, fylke og datatype før lesing. Kod fritekst, også leverandør-ID, ved visning. | T24, T29 |
 | Et feiltastet årstall kan være en gyldig dato og likevel gi en misvisende oversikt | Kontroller kalenderdatoer, toårsgrensen, rekkefølge, fylke og endring på serveren. Ignorer grenser oppgitt av nettleseren. | T01, T02, T05–T07 og [grensetestene](testlogg.md#grensetester-for-meldingsdatoer) |
 | Et annet nettsted utløser en handling i en aktiv økt | Kontroller CSRF-token på serveren. | T11 |
 | Neste bruker på samme maskin får tilgang | Avslutt økten og kontroller tilgang på nytt. | T12 |
@@ -32,6 +33,8 @@ Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POS
 **Tilgjengelighet ved langvarig fillås.** Dersom en prosess beholder låsen, kan nye innsendinger bli stående i kø og binde opp PHP-prosesser. En [brukerkommentar om minnemangel i Apache](kilder.md#fillås-og-minnemangel) beskriver én mulig årsak. Det er uavklart om den gjelder her. Et mulig tiltak er å bruke `LOCK_EX | LOCK_NB`, prøve igjen kortvarig bare når låsen er opptatt og returnere lagringsfeil uten å skrive når fristen utløper. Dette er ikke implementert.
 
 CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker PHP en filmaske som normalt gir eieren lese- og skrivetilgang og gruppen lesetilgang (0640). Begrens gruppen til dem som trenger tilgang. CSRF-token og engangskode lagres ikke i CSV.
+
+**Søk.** Søk endrer ingen meldinger. Dato og fylke inngår i nettadressen og kan bli stående i nettleserhistorikken. Opplysninger om konto og økt sendes ikke som søkefelt. Leverandør-ID vises bare i resultatene etter rollekontroll. Portalen sender `Cache-Control: no-store`.
 
 ## Før bruk av reelle data
 
