@@ -114,7 +114,7 @@ Testen dekker vanlig venting og frigivelse. Minnefeil i en gjenbrukt Apache-pros
 
 15. desember 2026 · [Arbeidslogg](arbeidslogg/dag-03.md) · [Plan og testgrunnlag](planer/2026-12-15-dag-03-meldingsoversikt.md)
 
-Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendinger og feil i CSV-filen. Kandidatens egne kontroller T17–T21 og T31 gjenstår og føres separat fra Codex sine resultater.
+Datoene i tabellen gjelder desember 2026. Bruk en isolert kopi for nye innsendinger og feil i CSV-filen. Tabellen viser resultatene fra Codex. [Kandidatens egne kontroller](#kandidatens-kontroller-15-desember-2026) er ført separat.
 
 | ID | Test | Forventet resultat | Faktisk resultat | Status |
 |---|---|---|---|---|
@@ -161,4 +161,10 @@ T23 og T29 brukte i tillegg en fiktiv éndagsmelding for Telemark 15. desember. 
 
 Første T30 med bokstavtasten T beholdt «Alle fylker». Med piltaster valgte testen Telemark og bekreftet synlig fokus og innsending med Enter. Første skjermbilde ved 200 % CSS-forstørring viste delte årstall selv om siden ikke rullet vannrett. Etter endringen brukte resultatet én kolonne ved liten plass og to ved 1100 piksler. Ny kontroll viste hele datoer uten vannrett rulling. Nettleserens egen zoom og skjermleser ble ikke testet.
 
-**Kandidatens kontroller.** T17–T21 og T31 gjenstår som egne tester. Bruk [veiledningen](brukerveiledning.md#finn-meldinger-som-leser) for oppslagene. For T31 kan en ny melding for Buskerud på én dag i en separat kopi skilles fra de tre eksisterende meldingene. Kontroller samme melding med begge leserkontoene.
+### Kandidatens kontroller 15. desember 2026
+
+**Forventet resultat for T17–T21 og T31.** Telemark-meldingen vises 14.–16. desember. Den 17. desember gir Telemark tomt treff, mens alle fylker viser Vestfold. Begge leserne finner en ny innsending på riktig dato og i riktig fylke.
+
+**Faktisk resultat og status.** Kandidaten bekreftet samlet at alle testene besto. Tilbakemeldingen inneholdt ingen separate målinger per test. HTTP-kodene og nettleserobservasjonene i tabellen kommer fra Codex.
+
+Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-leser) for oppslagene. For T31 kan du sende inn en éndagsmelding for Buskerud i en separat kopi og kontrollere samme melding med begge leserkontoene.

@@ -62,4 +62,12 @@ Gjennomgangen er dokumentert i `7b72298`.
 
 **Problem og løsning.** Tastaturtesten ble gjentatt med piltaster etter at bokstavvalg ikke endret fylket. Ved forstørring delte nettleseren årstall over flere linjer. I `ac275e3` endret Codex `public/portal.css` slik at bredden på resultatet avgjør antallet kolonner og forkortet datohjelpen i `template/oversikt.php`. Hele nettlesertesten besto etter ny kjøring.
 
-**Dokumentasjon og gjenstående arbeid.** Codex oppdaterte systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder, testlogg og arbeidslogg. Kandidatens egen gjennomgang og T17–T21 og T31 er ikke bekreftet. Kartet er utsatt som avtalt.
+**Dokumentasjon.** Codex oppdaterte systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder, testlogg og arbeidslogg i `8fce4f9`. På dette tidspunktet ventet Codex på kandidatens tilbakemelding.
+
+## Kandidatens bekreftelse 15. desember 2026
+
+**Forventet resultat.** Begge leserkontoene skal finne den innsendte meldingen i riktig fylke på alle datoene i perioden. Etter sluttdatoen skal meldingen være borte fra utvalget.
+
+**Faktisk resultat.** Kandidaten meldte at alle testene besto. [T17–T21 og T31](../testlogg.md#kandidatens-kontroller-15-desember-2026) er dermed bekreftet samlet. Dagsmålet er nådd.
+
+**Codex.** Oppdaterte denne arbeidsloggen og `dokumentasjon/testlogg.md`. Ingen nye tester ble kjørt ved registreringen. Kartet er fortsatt utsatt som avtalt.
