@@ -24,7 +24,17 @@ main { container-type: inline-size; }
 	.sok { grid-template-columns: minmax(18rem, 22rem) minmax(12rem, 18rem) auto; justify-content: start; }
 	.oversikt { grid-template-columns: minmax(0, 1fr) 42%; gap: 2rem; }
 }
-#kartstatus:empty { margin: 0; }
+#kartstatus:empty, #grensestatus:empty { margin: 0; }
+#kartkilde { margin: .4rem 0 0; font-size: .875rem; }
+#kartkilde a { white-space: nowrap; }
+#kart.utzoomet .fylkesnavn { display: none; }
+#kart .fylkesnavn {
+	padding: 0 .2rem;
+	border: 0;
+	box-shadow: none;
+	color: #181818;
+	font: 600 .8125rem/1.4 system-ui, sans-serif;
+}
 #kart {
 	height: clamp(18rem, 38cqi, 25rem);
 	border: 1px solid #555;
