@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace gimle;
 [$verdier, $feil, $grupper, $lesefeil] = inc_get_args();
+$aktivSide = 'oversikt';
+require SITE_DIR . 'template/lesermeny.php';
 ?>
 <link rel="stylesheet" href="<?=htmlspecialchars(BASE_PATH)?>leserkart.css">
 <div class="overskrift">

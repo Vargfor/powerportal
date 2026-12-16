@@ -9,6 +9,7 @@ if (!is_file(__DIR__ . '/../lib/statistikk.php')) {
 	exit(2);
 }
 require __DIR__ . '/../lib/statistikk.php';
+require __DIR__ . '/../lib/statistikkside.php';
 
 // Sammenligner de oppgitte feltene, også når forventet verdi er null.
 function sjekkStatistikk(string $test, array $rad, array $forventet): void
@@ -20,7 +21,7 @@ function sjekkStatistikk(string $test, array $rad, array $forventet): void
 	}
 }
 
-// Fiktive meldinger i registreringsrekkefølge. De fem første feltene er dagens CSV-format.
+// Fiktive meldinger i registreringsrekkefølge. De fem første feltene er det opprinnelige CSV-formatet.
 $fra = '2026-12-14';
 $midt = '2026-12-15';
 $til = '2026-12-16';
@@ -134,5 +135,49 @@ foreach ([[$til, $fra], ['2026-02-29', $til]] as [$start, $slutt]) {
 		continue;
 	}
 	throw new \RuntimeException('Ugyldig periode ble godtatt.');
+}
+// Valgt periode skal beholde alle tall når bare uketabellen skifter side.
+$lang = ['fra_dato' => '2026-10-18', 'til_dato' => '2027-01-13'] + $medTall;
+$rader = [$lang, $rettelse, $b, $c, $vestfold];
+$hele = beregnStatistikk($rader, '2026-10-18', '2027-01-13');
+$en = beregnStatistikk($rader, '2026-10-18', '2027-01-13', 1);
+$to = beregnStatistikk($rader, '2026-10-18', '2027-01-13', 2);
+if ($en['sider'] !== 2 || count($en['uker']) !== 12 || $en['uker'] + $to['uker'] !== $hele['uker']
+	|| $en['totalt'] !== $hele['totalt'] || $to['fylker'] !== $hele['fylker']) {
+	throw new \RuntimeException('Feil ved oppdeling av uketabellen.');
+}
+sjekkStatistikk('Høst og årsskifte', $to['fylker']['Telemark'], [
+	'hoyere' => 88, 'lavere' => 3, 'meldinger' => 4, 'dager_med_kwh' => 88,
+	'normal_kwh' => 900000, 'forventet_kwh' => 1074000,
+]);
+$lang = ['fra_dato' => '0001-01-01', 'til_dato' => '9999-12-31'] + $a;
+$stor = beregnStatistikk([$lang], '0001-01-01', '9999-12-31', 1);
+$siste = beregnStatistikk([$lang], '0001-01-01', '9999-12-31', $stor['sider']);
+if ($stor['dager'] !== 3652059 || $siste['totalt']['hoyere'] !== 3652059
+	|| $siste['uker']['9999-52']['til_dato'] !== '9999-12-31') {
+	throw new \RuntimeException('Feil ved yttergrensene for firesifrede år.');
+}
+[$valg, $feil, $start, $slutt, $side] = validerStatistikkSok([], new \DateTimeImmutable('2026-12-13 23:30 UTC'));
+if ($feil || $start !== '2026-12-14' || $slutt !== '2026-12-20' || $valg['fylke'] !== '' || $side !== 1) {
+	throw new \RuntimeException('Første visning skal bruke inneværende norske uke.');
+}
+$sok = ['fra_dato' => '16/12/2026', 'til_dato' => '16/12/2026', 'fylke' => 'Telemark'];
+[, $feil, $start, $slutt] = validerStatistikkSok($sok);
+if ($feil || $start !== $til || $slutt !== $til) {
+	throw new \RuntimeException('Statistikksøk på én dag feilet.');
+}
+foreach (['fra_dato' => ['29/02/2026', '', []], 'til_dato' => ['15/12/2026', []],
+	'fylke' => ['Oslo', []], 'side' => ['0', '-1', '1.2', []]] as $felt => $verdier) {
+	foreach ($verdier as $verdi) {
+		[, $feil] = validerStatistikkSok([$felt => $verdi] + $sok);
+		if (!isset($feil[$felt])) {
+			throw new \RuntimeException("Ugyldig $felt i statistikken ble godtatt.");
+		}
+	}
+}
+if (visTall(10000.125, 'kWh') !== '10 000,125 kWh' || visTall(0, 'kWh') !== '0 kWh'
+	|| visTall(null, 'kWh') !== '–' || visProsent(['normal_kwh' => 0, 'prosent' => null]) !== 'Kan ikke beregnes'
+	|| visProsent(['normal_kwh' => 500, 'prosent' => 10.0]) !== '+10 %') {
+	throw new \RuntimeException('Feil ved visning av kWh eller prosent.');
 }
 echo "Alle kontrollene av statistikken besto.\n";

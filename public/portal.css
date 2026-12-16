@@ -107,6 +107,35 @@ button:disabled {
 }
 a { color: #181818; }
 a:hover, a:active { text-decoration-thickness: .18em; }
+.lesermeny {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .25rem 1.5rem;
+	border-bottom: 1px solid #aaa;
+}
+.lesermeny a {
+	display: flex;
+	align-items: center;
+	min-height: 2.75rem;
+	border-bottom: 3px solid transparent;
+	text-underline-offset: .2em;
+}
+.lesermeny [aria-current] {
+	border-bottom-color: currentColor;
+	text-decoration: none;
+	font-weight: 700;
+}
+.lesermeny a:hover, .ukesider a:hover { background: #eee; }
+.lesermeny a:active, .ukesider a:active { background: #ccc; }
+.overskrift {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin: 1rem 0;
+}
+.overskrift h1, .overskrift p { margin: 0; }
 :focus-visible { outline: 3px solid #151515; outline-offset: 3px; }
 .feil { color: #891b1b; font-weight: 600; }
 .treff { margin-top: 2rem; overflow-wrap: anywhere; container-type: inline-size; }

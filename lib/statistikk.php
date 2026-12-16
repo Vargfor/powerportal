@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace gimle;
 
+require_once __DIR__ . '/leverandorer.php';
+
 // Samler én dags meldinger i ett fylke. Filrekkefølgen avgjør hvilken melding som kom sist.
 function forbrukPerLeverandor(array $meldinger): array
 {
@@ -29,24 +31,27 @@ function forbrukPerLeverandor(array $meldinger): array
 	return $leverandorer;
 }
 
-// Legger til dagens bidrag. Nøklene gjør at hver rad, leverandør og dato bare telles én gang.
-function leggTilStatistikk(array &$sum, string $dato, array $meldinger, array $leverandorer): void
+// Teller like dager samlet. Første dato er nøkkelen, så flere leverandører kan melde samme nivå uten dobbelttelling.
+function leggTilStatistikk(array &$sum, string $dato, array $meldinger, array $leverandorer, int $dager): void
 {
 	foreach ($meldinger as $melding) {
 		$sum['meldinger'][$melding['rad']] = true;
+		if (isset(DEMOLEVERANDORER[$melding['leverandor_id']])) {
+			$sum['demomeldinger'][$melding['rad']] = true;
+		}
 	}
 	foreach ($leverandorer as $id => $bidrag) {
 		$sum['leverandorer'][$id] = true;
 		foreach (ENDRINGER as $retning => $tekst) {
 			if (isset($bidrag[$retning])) {
-				$sum[$retning][$dato] = true;
+				$sum[$retning][$dato] = $dager;
 			}
 		}
 		if (isset($bidrag['normal_wh'])) {
 			$sum['leverandorer_med_kwh'][$id] = true;
-			$sum['dager_med_kwh'][$dato] = true;
-			$sum['normal_wh'] = ($sum['normal_wh'] ?? 0) + $bidrag['normal_wh'];
-			$sum['forventet_wh'] = ($sum['forventet_wh'] ?? 0) + $bidrag['forventet_wh'];
+			$sum['dager_med_kwh'][$dato] = $dager;
+			$sum['normal_wh'] = ($sum['normal_wh'] ?? 0) + $bidrag['normal_wh'] * $dager;
+			$sum['forventet_wh'] = ($sum['forventet_wh'] ?? 0) + $bidrag['forventet_wh'] * $dager;
 		}
 	}
 }
@@ -55,11 +60,12 @@ function leggTilStatistikk(array &$sum, string $dato, array $meldinger, array $l
 function oppsummerStatistikk(array $sum): array
 {
 	$resultat = [];
-	foreach (['meldinger', 'leverandorer', 'leverandorer_med_kwh', 'dager_med_kwh'] as $felt) {
+	foreach (['meldinger', 'demomeldinger', 'leverandorer', 'leverandorer_med_kwh'] as $felt) {
 		$resultat[$felt] = count($sum[$felt] ?? []);
 	}
+	$resultat['dager_med_kwh'] = array_sum($sum['dager_med_kwh'] ?? []);
 	foreach (ENDRINGER as $nivaa => $tekst) {
-		$resultat[$nivaa] = count($sum[$nivaa] ?? []);
+		$resultat[$nivaa] = array_sum($sum[$nivaa] ?? []);
 	}
 	$normal = $sum['normal_wh'] ?? null;
 	$forventet = $sum['forventet_wh'] ?? null;
@@ -71,12 +77,61 @@ function oppsummerStatistikk(array $sum): array
 	return $resultat;
 }
 
-// Beregner hele perioden og hver ISO-uke per fylke for validerte datoer i formatet åååå-mm-dd.
-function beregnStatistikk(array $meldinger, string $fra, string $til): array
+const UKER_PER_SIDE = 12;
+
+// Finner starten på hver delperiode der de samme meldingene gjelder, samt grensene for ukene vi viser.
+function delperioder(array $meldinger, \DateTimeImmutable $start, \DateTimeImmutable $slutt, array $uker): array
 {
-	$dag = new \DateTimeImmutable($fra . ' Europe/Oslo');
-	$slutt = new \DateTimeImmutable($til . ' Europe/Oslo');
-	if ($dag > $slutt || $dag->format('Y-m-d') !== $fra || $slutt->format('Y-m-d') !== $til) {
+	$fra = $start->format('Y-m-d');
+	$til = $slutt->format('Y-m-d');
+	$grenser = [$fra => $start];
+	foreach ([$meldinger, $uker] as $perioder) {
+		foreach ($perioder as $periode) {
+			$forste = $periode['fra_dato'];
+			$siste = $periode['til_dato'];
+			if ($forste > $fra && $forste <= $til) {
+				$grenser[$forste] = new \DateTimeImmutable($forste . ' UTC');
+			}
+			if ($siste >= $fra && $siste < $til) {
+				$etter = (new \DateTimeImmutable($siste . ' UTC'))->modify('+1 day');
+				$grenser[$etter->format('Y-m-d')] = $etter;
+			}
+		}
+	}
+	ksort($grenser, SORT_STRING);
+	$grenser[] = $slutt->modify('+1 day');
+	return array_values($grenser);
+}
+
+// Lager én radgruppe per synlig ISO-uke og avgrenser første og siste uke til søkeperioden.
+function uketabell(\DateTimeImmutable $start, \DateTimeImmutable $slutt, ?int $side): array
+{
+	$mandag = $start->modify('monday this week');
+	$sider = intdiv($mandag->diff($slutt)->days, 7 * UKER_PER_SIDE) + 1;
+	if ($side !== null && ($side < 1 || $side > $sider)) {
+		throw new \InvalidArgumentException('Ugyldig sidenummer.');
+	}
+	$hopp = (($side ?? 1) - 1) * UKER_PER_SIDE;
+	$mandag = $mandag->modify("+$hopp weeks");
+	$uker = [];
+	while ($mandag <= $slutt && ($side === null || count($uker) < UKER_PER_SIDE)) {
+		$sondag = $mandag->modify('+6 days');
+		$uker[$mandag->format('o-W')] = [
+			'fra_dato' => ($mandag < $start ? $start : $mandag)->format('Y-m-d'),
+			'til_dato' => ($sondag > $slutt ? $slutt : $sondag)->format('Y-m-d'),
+		];
+		$mandag = $mandag->modify('+7 days');
+	}
+	return [$uker, $sider];
+}
+
+// Beregner hele perioden og ønsket side i uketabellen. Uten sidenummer får vi alle ukene.
+function beregnStatistikk(array $meldinger, string $fra, string $til, ?int $side = null): array
+{
+	// Datoene er allerede norske kalenderdager. Bruk samme faste tidssone for å telle hele døgn.
+	$start = new \DateTimeImmutable($fra . ' UTC');
+	$slutt = new \DateTimeImmutable($til . ' UTC');
+	if ($start > $slutt || $start->format('Y-m-d') !== $fra || $slutt->format('Y-m-d') !== $til) {
 		throw new \InvalidArgumentException('Ugyldig periode.');
 	}
 
@@ -86,25 +141,31 @@ function beregnStatistikk(array $meldinger, string $fra, string $til): array
 	}
 	$total = [];
 	$fylker = [];
-	$uker = [];
-	for (; $dag <= $slutt; $dag = $dag->modify('+1 day')) {
+	[$uker, $sider] = uketabell($start, $slutt, $side);
+	$grenser = delperioder($meldinger, $start, $slutt, $uker);
+	for ($i = 0; isset($grenser[$i + 1]); $i++) {
+		$dag = $grenser[$i];
+		$dager = $dag->diff($grenser[$i + 1])->days;
 		$dato = $dag->format('Y-m-d');
 		$uke = $dag->format('o-W');
-		$uker[$uke]['fra_dato'] ??= $dato;
-		$uker[$uke]['til_dato'] = $dato;
 		$grupper = grupperEtterFylke(filtrerDato($meldinger, $dato), '');
 		foreach ($grupper as $fylke => $rader) {
 			$bidrag = forbrukPerLeverandor($rader);
 			$fylker[$fylke] ??= [];
-			$uker[$uke]['fylker'][$fylke] ??= [];
-			leggTilStatistikk($total, $dato, $rader, $bidrag);
-			leggTilStatistikk($fylker[$fylke], $dato, $rader, $bidrag);
-			leggTilStatistikk($uker[$uke]['fylker'][$fylke], $dato, $rader, $bidrag);
+			leggTilStatistikk($total, $dato, $rader, $bidrag, $dager);
+			leggTilStatistikk($fylker[$fylke], $dato, $rader, $bidrag, $dager);
+			if (isset($uker[$uke])) {
+				$uker[$uke]['fylker'][$fylke] ??= [];
+				leggTilStatistikk($uker[$uke]['fylker'][$fylke], $dato, $rader, $bidrag, $dager);
+			}
 		}
 	}
 
 	// Ta med tomme fylker også i uker uten meldinger.
-	$resultat = ['totalt' => oppsummerStatistikk($total)];
+	$resultat = [
+		'totalt' => oppsummerStatistikk($total), 'sider' => $sider,
+		'dager' => $start->diff($slutt)->days + 1,
+	];
 	foreach (FYLKER as $fylke) {
 		$resultat['fylker'][$fylke] = oppsummerStatistikk($fylker[$fylke] ?? []);
 	}

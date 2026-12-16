@@ -1,14 +1,5 @@
 body { max-width: 68rem; }
 main { container-type: inline-size; }
-.overskrift {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: .5rem;
-	margin: 1rem 0;
-}
-.overskrift h1, .overskrift p { margin: 0; }
 .sok, .oversikt {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);

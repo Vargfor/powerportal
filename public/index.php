@@ -18,6 +18,8 @@ require SITE_DIR . 'lib/tilgang.php';
 require SITE_DIR . 'lib/melding.php';
 require SITE_DIR . 'lib/lagring.php';
 require SITE_DIR . 'lib/oversikt.php';
+require SITE_DIR . 'lib/statistikk.php';
+require SITE_DIR . 'lib/statistikkside.php';
 
 ini_set('session.use_strict_mode', '1');
 session_start();
@@ -77,18 +79,40 @@ $router->bind('pc', 'logg-ut', static function () use ($visSide): void {
 	omdiriger();
 }, [], Router::R_POST);
 
-foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'] as $sti => $krav) {
+foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser', 'statistikk' => 'leser'] as $sti => $krav) {
 	$metoder = Router::R_GET | Router::R_HEAD;
 	if ($krav === 'leverandor') {
 		$metoder |= Router::R_POST;
 	}
-	// Sjekker tilgangen før brukeren får se oversikten med kart eller sende inn skjemaet.
-	$router->bind('pc', $sti, static function () use ($router, $rolle, $krav, $visSide): void {
+	// Sjekker tilgangen før brukeren får se lesersidene eller sende inn en melding.
+	$router->bind('pc', $sti, static function () use ($router, $sti, $rolle, $krav, $visSide): void {
 		if ($rolle === null) {
 			omdiriger();
 		}
 		if ($rolle !== $krav) {
 			$visSide('Ingen tilgang', 'Kontoen din har ikke tilgang til denne siden.', 403);
+			return;
+		}
+		if ($sti === 'statistikk') {
+			[$verdier, $feil, $fra, $til, $side] = validerStatistikkSok($_GET);
+			$resultat = null;
+			$lesefeil = false;
+			if (!$feil) {
+				try {
+					$resultat = beregnStatistikk(lesMeldinger(), $fra, $til, $side);
+				} catch (\InvalidArgumentException $e) {
+					$feil['side'] = 'Siden finnes ikke. Velg «Vis statistikk» for å gå til første side.';
+				} catch (\ErrorException | \RuntimeException $e) {
+					error_log('Powerportal kunne ikke hente statistikk.');
+					http_response_code(503);
+					$lesefeil = true;
+				}
+			}
+			if ($feil) {
+				http_response_code(422);
+			}
+			Canvas::title(($feil || $lesefeil ? 'Feil – ' : '') . 'Statistikk for meldt strømforbruk – Powerportal');
+			$router->setTemplate('statistikk', $verdier, $feil, $resultat, $side, $lesefeil);
 			return;
 		}
 		if ($rolle === 'leser') {
