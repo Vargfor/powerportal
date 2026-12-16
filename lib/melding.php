@@ -35,6 +35,15 @@ function lesDato(string $dato): ?string
 	return "$aar-$maaned-$dag";
 }
 
+// Gjør om kWh med komma eller punktum til hele wattimer, slik at summeringen blir nøyaktig.
+function lesWattimer(string $kwh): ?int
+{
+	if (!preg_match('/\A([0-9]{1,10})(?:[,.]([0-9]{1,3}))?\z/', $kwh, $deler)) {
+		return null;
+	}
+	return (int) $deler[1] * 1000 + (int) str_pad($deler[2] ?? '', 3, '0');
+}
+
 // Sjekker fylke, periode og forventet forbruk. Lager meldingen bare hvis alle feltene er gyldige.
 function validerMelding(array $data, string $leverandorId, array $grenser): array
 {
