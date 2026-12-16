@@ -85,3 +85,7 @@ Behold opphavsrettsmerknader, fullstendige lisensvilkår og ansvarsfraskrivelser
 Codex leste PHP-manualen og «User Contributed Notes» for [header](https://www.php.net/manual/en/function.header.php) og [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php). Manualen krever at HTTP-hoder settes før utskrift. Kartsiden setter en fast henvisningsregel før malen vises. En bruker beskriver problemer med en hardkodet HTTP-versjon ved statusendring. Denne regelen endrer ingen statuslinje.
 
 Eldre brukerkommentarer advarer om feil tegnsett og anførselstegn. PHP 8.4.27 her bruker UTF-8 og standardflaggene koder begge typer anførselstegn. Malen bruker doble anførselstegn rundt feltverdiene. T41 kontrollerte norsk tekst, anførselstegn og vinkelparenteser ved ugyldig dato.
+
+### Kart og meldinger på samme side
+
+[Apache HTTP Server om MultiViews](https://httpd.apache.org/docs/2.4/content-negotiation.html#multiviews) beskriver hvordan serveren kan velge en fil med samme grunnnavn som den forespurte adressen. I [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side) bekreftet både `Content-Location` og sjekksummen hvilken fil portalserveren leverte.

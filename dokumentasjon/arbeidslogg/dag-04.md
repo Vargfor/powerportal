@@ -43,3 +43,15 @@
 **Faktisk.** [T41](../testlogg.md#t41--bakgrunnskart) besto etter at kontrollen av manglende stilark ble rettet. Sandkassen startet ikke. Codex kjørte kontrollene med godkjent tilgang utenfor den og brukte en isolert kopi til nettlesertesten.
 
 **Stoppunkt.** Kandidatens vurdering av utsnitt, størrelse og navigasjon gjenstår. Del 3 med egne fylkesgrenser er ikke startet.
+
+## Endring etter del 2 – Kart ved siden av meldingene
+
+**Kandidatens gjennomgang og ønske.** Kandidaten så tekst i stedet for kart og ønsket et mindre kart ved siden av meldingene. Dette erstatter de to sidene i planversjon 3. Retting og felles visning fikk prioritet før del 3. Sidebytte i del 6 utgår. Samme søkeresultat skal senere drive markørene og tekstlisten.
+
+**Codex.** Portalserveren valgte `kart.css` ved forespørsel til `kart`. Testkopien fra T41 manglet denne oppførselen. I `b844127` endret Codex navn på `public/kart.css` og `public/kart.js` til `public/leserkart.css` og `public/leserkart.js`. I `public/index.php` bruker nå begge leserrutene `template/oversikt.php`, som inkluderer `template/kart.php`. Codex beholdt gamle kartlenker, valgte 42 % kartbredde og la kartet under meldingene på smale skjermer. Oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, kilder og testlogg.
+
+**Forventet.** Én side med søkeresultat og kart, uten filkollisjon. Meldingene skal også vises ved bortfall av kartet.
+
+**Faktisk.** [T42](../testlogg.md#t42--kart-og-meldinger-på-samme-side) besto etter justering for forstørring. Syntakskontroller, alle tre PHP-testprogrammene og Git-kontrollen besto. Codex kontrollerte portalserveren uten innlogging og testet innlogget visning i en isolert kopi. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Gjenstår.** Kandidatens vurdering av den samlede visningen før del 3. Kartet viser foreløpig bare bakgrunnen.

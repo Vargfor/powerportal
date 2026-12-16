@@ -38,10 +38,10 @@ CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker P
 
 ## Kartside
 
-Kartsiden kontrollerer leserrollen og søkeverdiene før den laster eksterne ressurser. Dato og fylke sendes tilbake i skjulte felt som kan endres i nettleseren. Serveren validerer dem på nytt. Del 2 leser ingen meldinger på kartsiden.
+Begge leserrutene kontrollerer rolle og søkeverdier før meldinger vises. Kartet lastes automatisk etter vellykket lesing, også ved null treff. Det betyr at eksterne ressurser nå hentes når leseren åpner oversikten. Filnavnene er endret etter at serveren leverte et offentlig stilark ved oppslag på `kart`. Den observerte responsen inneholdt bare CSS. Se [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side).
 
 - UNPKG og flistjenesten kan se nettleserens IP-adresse. Flisene røper også kartutsnittet. `strict-origin-when-cross-origin` begrenser henvisningen til nettstedets opprinnelse. I [T41](testlogg.md#t41--bakgrunnskart) inneholdt eksterne henvisninger verken sti eller søkevalg.
-- Tredjepartsskript kan lese innholdet på siden. Leaflets skript og stilark bruker [fast versjon og sjekksummer](kilder.md#programvare). Disse kontrollerer at filene er uendret. Ved bortfall av kartet kan leseren fortsatt åpne tekstoversikten.
+- Tredjepartsskript på siden kan lese synlige meldinger. Leaflets skript og stilark bruker [fast versjon og sjekksummer](kilder.md#programvare). Disse kontrollerer at filene er uendret. Ved bortfall av kartet er meldingene fortsatt tilgjengelige på samme side.
 - Ved tilkobling av meldinger må dataene holdes adskilt fra offentlig GeoJSON. Bruk tekstnoder i kartbobler og søkeresultater. Kjør markørsøket lokalt og kontroller nettverkstrafikken på nytt med fiktive meldinger.
 
 ## Før bruk av reelle data

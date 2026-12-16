@@ -36,8 +36,8 @@ Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om a
 
 ## Åpne kartet
 
-1. Logg inn som leser. Velg dato og fylke i meldingsoversikten, og trykk **Vis kart**.
-2. Kartet åpner med Buskerud, Telemark og Vestfold i samme utsnitt. Dra kartet for å flytte det. Bruk **+** og **−** for å zoome. Med tastatur kan du bruke Tab til kartet, piltastene for å flytte det og pluss og minus for å zoome.
-3. Trykk **Meldingsoversikt** for å se meldingene for datoen og fylket du valgte. Du kan også bruke denne knappen hvis kartet mangler eller bare vises delvis.
+Kartet vises automatisk til høyre for meldingene. På smale skjermer finner du kartet under meldingene. Velg dato og fylke og trykk **Vis meldinger** for å oppdatere listen.
+
+Dra kartet for å flytte det. Bruk **+** og **−** for å zoome. Med tastatur kan du bruke Tab til kartet, piltastene for å flytte det og pluss og minus for å zoome. Hvis kartet mangler, kan du fortsatt søke og lese meldingene på samme side.
 
 Foreløpig vises bare bakgrunnskartet med steder og veier. Fylkesvalget endrer ikke kartutsnittet ennå. Bruk tekstoversikten for å sjekke om det finnes meldinger.
