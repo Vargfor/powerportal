@@ -83,3 +83,31 @@
 **Konsekvenser.** Kartplanens del 4 utsettes. Ny prioritet er å teste beregningene, deretter vise skjemaet til kandidaten før lagringen endres. CSV har fem felt og trenger en kontrollert overgang til åtte. Gamle rader må bevares. Senere må begge leserkontoene testes på statistikk, leverandøren avvises, og datooppslag og kart testes på nytt. Datofilteret som kandidaten skrev, beholdes.
 
 **Codex.** Gjennomgikk lesing, filter, tilgang og skjema. Lagret de to planene i `dokumentasjon/planer/` og oppdaterte denne loggen. Sandkassen startet ikke. Kontroller ble kjørt med godkjent tilgang utenfor den.
+
+**Kontroll av del 1.** Forventet to komplette planer og uendret utgangspunkt. Begge planfilene i `95733e5` stemte med de klargjorte tekstene, og de tre opprinnelige testprogrammene besto med PHP 8.4.27. Kodehenvisningene i første plan tar utgangspunkt i prosjektroten.
+
+### Statistikk del 2 – Testgrunnlag
+
+**Codex.** Laget `tester/statistikk.php` med fiktive meldinger i minnet. Testene skiller vanlige innsendinger fra uttrykkelige rettelser og kontrollerer dager, beløp, dekning, leverandør og fylke. Forventet gyldig PHP og beskjed om at beregningen mangler. Syntakskontrollen besto og testprogrammet avsluttet med forventet kode 2. Beregningene var ennå ikke prøvd. Kandidatens egen kontroll er ikke registrert.
+
+### Statistikk del 3 – Beregninger
+
+**Codex, 16. desember 2026.** I `cd2ea58` la Codex til `lib/statistikk.php`, omregning til hele Wh i `lib/melding.php` og testgrunnlaget fra del 2. Beregningen gjenbruker kandidatens datofilter og eksisterende fylkesgruppering. Den skiller dager fra innsendinger og behandler rettelser i registreringsrekkefølge.
+
+**Forventet.** Tre dager med økning i Telemark og sju med nedgang i Vestfold i uke 51. Tre leverandører med tall 16/12 skal gi +10 %. I den separate prøven med rettelse uten kWh skal bare 15/12 miste tidligere tall.
+
+**Faktisk.** [T44 og T45](../testlogg.md#dag-4--statistikk) besto. Resultatet var tre og sju dager, 20 000 mot 22 000 kWh og +10 %. Rettelsen ga to dager med økning, én med nedgang og +4 000 kWh for de to dagene med tall. Testen som først manglet beregningsfilen, kjørte nå ferdig.
+
+### Statistikk del 4 – Skjema til gjennomgang
+
+**Kandidatens valg.** To valgfrie felt per dag og en uttrykkelig avkryssing for korrigering. Gjennomgå skjemaet før lagring kobles til.
+
+**Codex.** I `8eb4d1a` ble `template/melding.php`, `public/portal.css`, `public/meldingsskjema.js`, `public/index.php`, `lib/melding.php` og `tester/melding.php` endret eller lagt til. Codex valgte parvis utfylling, samsvar med retning, inntil ti heltallssifre og tre desimaler. Serveren stopper utvidede meldinger før lagring for å unngå at nye opplysninger går tapt i gammel fil. Knappeteksten følger feltene når JavaScript er på.
+
+**Forventet.** Gyldige nye felt kan kontrolleres uten CSV-endring. Ordinære meldinger skal fremdeles kunne lagres. Eksisterende datofilter, søk og lagring skal fungere.
+
+**Faktisk.** [T46 og T47](../testlogg.md#dag-4--statistikk) besto. Første nettleserprøve fant to skjemaer med samme navn på sikkerhetsfeltet. Codex avgrenset prøven til meldingsskjemaet og kjørte den på nytt. Ingen endring i CSV ved utprøving. Vanlig innsending ga en rad med fem felt i testkopien. Begge lesere ble avvist ved skjemaet. Alle fire PHP-testprogrammer, syntakskontroller og Git-kontroll besto. Ingen innsendinger ble gjort på portalserveren.
+
+**Dokumentasjon.** Codex oppdaterte `arbeidslogg/dag-04.md`, `testlogg.md`, `systemdokumentasjon.md`, `brukerveiledning.md`, `sikkerhetsvurdering.md` og `kilder.md` i `dokumentasjon/`.
+
+**Stoppunkt.** Kandidatens egen gjennomgang av skjemaet gjenstår. Neste del er å bevare gamle rader ved overgang til åtte felt. Deretter følger fem fiktive datakilder uten nye innlogginger og en statistikkside for begge lesere. Kartarbeidet venter til statistikksiden er testet. Vanlig leseroversikt skal kontrolleres igjen etter endringene.

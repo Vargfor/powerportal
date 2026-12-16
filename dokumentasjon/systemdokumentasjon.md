@@ -41,6 +41,21 @@ Serveren beregner tidligste og seneste dato på nytt ved visning og kontroll av 
 
 `datogrenser()` i `lib/melding.php` leverer de samme datoene til serverkontrollen, hjelpeteksten og kalendernes `min` og `max`. Først sjekkes datoformat og kalenderdato, deretter intervallet og til slutt rekkefølgen. En feil ved en grense vises ved det aktuelle feltet uten en ekstra feil om rekkefølgen. CSV-formatet er uendret.
 
+### Utprøving av daglig forbruk og korrigering
+
+`validerForbruk()` i `lib/melding.php` godtar to tomme felt eller to ikke-negative kWh-tall. Begge tall må stemme med valgt retning. Like tall passer ingen av retningene. Hvert tall kan ha opptil ti heltallssifre og tre desimaler med komma eller punktum. `lesWattimer()` gjør om til hele Wh før sammenligning og summering. Korrigering er av som standard.
+
+`public/meldingsskjema.js` oppdaterer knappeteksten. Serveren i `public/index.php` kontrollerer også utvidede meldinger uten JavaScript. Ved gyldig kWh-par eller avkrysset korrigering vises en bekreftelse med HTTP 200. Feltene beholdes og lagringsfunksjonen kalles ikke. Bare ordinære meldinger med tomme kWh-felt går til dagens femkolonners CSV.
+
+## Beregning av meldt forbruk
+
+`beregnStatistikk()` i `lib/statistikk.php` tar validerte meldinger i registreringsrekkefølge og to datoer i formatet `Y-m-d`. Kjør `php tester/statistikk.php` for å prøve beregningen i minnet. Ingen leserrute bruker den ennå.
+
+- Hver kalenderdag i valgt periode, fra og med start til og med slutt i norsk tid, behandles med eksisterende `filtrerDato()` og `grupperEtterFylke()`. Resultatet inneholder hele perioden, fylkessummer og fylker per ISO-uke. Første og siste uke avgrenses til den valgte perioden.
+- En innsending teller én gang i hver periode den berører. Fem meldinger samme dag kan gi én dag med økning. En dato kan telle i begge retninger. Tomme fylker har null meldinger. Eldre rader uten forbrukstall bidrar med retning.
+- For samme leverandør, fylke og dag gjelder siste oppgitte kWh-par. En ordinær melding uten tall beholder tidligere tall. En rad med `korrigering=1` fjerner tidligere retninger og tall fra beregningen for akkurat denne kombinasjonen før den nye raden tas med. Historikken beholdes.
+- Normalforbruk og forventet forbruk summeres for de samme bidragene. Avvik i prosent regnes av samlet normalforbruk og avrundes til to desimaler. Manglende tall gir `null` for forbruk og avvik. Normalforbruk på null gir `null` bare for prosent. Resultatet teller unike leverandører, leverandører med tall og dager med tall.
+
 ## Dataflyt og lagring
 
 Leverandøren fyller ut fire felt. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Først da kan serveren legge til én rad i `storage/meldinger.csv`. Leseren kan finne meldingen på fylke og dato.

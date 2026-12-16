@@ -12,10 +12,13 @@ Tilgang til kontofilen avhenger også av hvem som er medlem av filens gruppe. F�
 
 ## Risiko og kontroller for meldinger
 
-Ved kontroll av meldinger henter serveren avsender fra økten og godtar bare de fire avtalte feltene som meldingsdata. Feltverdier må være tekst. Fylke og endring må finnes i de samme listene som brukes i skjemaet. Datoer må finnes i kalenderen. Datoene kodes med `htmlspecialchars()` når de vises igjen. Kontrollen kan fange feil format og omvendte perioder, men kan ikke avgjøre om en leverandørs anslag er riktig.
+Ved kontroll av meldinger henter serveren avsender fra økten og leser fire obligatoriske felt, to valgfrie kWh-felt og et valg for korrigering. Feltverdier må være tekst. Fylke og endring må finnes i de samme listene som brukes i skjemaet. Datoer må finnes i kalenderen. Datoer og kWh kodes med `htmlspecialchars()` når de vises igjen. Kontrollen kan fange feil format og omvendte perioder, men kan ikke avgjøre om en leverandørs anslag er riktig.
 
 | Risiko og konsekvens | Tiltak | Kontroll |
 |---|---|---|
+| Ufullstendige eller selvmotsigende tall gir feil summer | Kontroller begge tall sammen på serveren. Krev ikke-negative verdier, maksimalt ti heltallssifre og tre desimaler og samsvar med retningen. | T45, T46 |
+| En rettelse endrer en annen leverandørs tall eller feil dato | Behold avsender fra økten. Beregn rettelser bare ved uttrykkelig valg for samme avsender, fylke og dato. | T45 i minnet. Skriving gjenstår. |
+| En prøvemelding havner i historikken uten de nye opplysningene | Avslutt behandlingen før CSV-skriving ved tall eller korrigering. Håndhev rolle, CSRF og engangskode på serveren. | T46, T47 |
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
 | Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27 |
 | Ugyldige søkeverdier gir misvisende resultater eller tolkes som HTML | Kontroller dato, fylke og datatype før lesing. Kod fritekst, også leverandør-ID, ved visning. | T24, T29 |

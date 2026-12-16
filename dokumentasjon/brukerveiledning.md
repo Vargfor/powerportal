@@ -19,10 +19,18 @@ Startdato og sluttdato kan være opptil to år før eller etter dagens dato i No
 2. Velg **Telemark**. Skriv **14/12/2026** i «Fra og med» og **16/12/2026** i «Til og med». Begge dagene er med i perioden. Du kan også taste åtte sifre, for eksempel `14122026`, så setter skjemaet inn skråstrekene. Hvis knappen **Kalender** vises, kan du velge dato der.
 3. Velg **Høyere enn vanlig** når du forventer at egne kunder vil bruke mer strøm.
 4. Bruk Tab for å gå mellom feltene og piltastene for å skifte mellom høyere og lavere forbruk. Kontroller at du ser hvilket felt som har fokus.
-5. Se over opplysningene og velg **Send inn melding**. Hvis en dato er feil, les beskjeden ved feltet og rett datoen. Sluttdatoen kan være samme dag som startdatoen eller senere. Send inn på nytt etter retting.
+5. La begge kWh-feltene stå tomme og la korrigering være av. Velg **Send inn melding**. Hvis en dato er feil, les beskjeden ved feltet og rett datoen. Sluttdatoen kan være samme dag som startdatoen eller senere. Send inn på nytt etter retting.
 6. Se etter **Meldingen er lagret.** Skjemaet tømmes slik at du kan sende inn en ny melding. Logg ut når du er ferdig.
 
 Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om at skjemaet er utdatert eller brukt, sjekk om du allerede har sendt meldingen fra en annen fane før du prøver på nytt.
+
+## Prøv kWh og korrigering uten å lagre
+
+1. Velg Telemark, 14.–16. desember 2026 og **Høyere enn vanlig**. Skriv `10000` i normalforbruk og `12000` i forventet forbruk. Tallene gjelder per dag. Du kan bruke komma eller punktum og inntil tre desimaler.
+2. Velg **Kontroller uten å lagre**. Siden bekrefter at opplysningene er gyldige og at meldingen ikke er lagret. Prøv gjerne å tømme bare ett tallfelt for å se feilmeldingen.
+3. Kryss av for **Dette er en korrigering av tidligere melding**. Sett begge datoene til 15. desember, velg **Lavere enn vanlig** og tøm begge tallfeltene. Kontroller igjen. Når lagring av korrigeringer er på plass, vil dette erstatte dine tidligere opplysninger i Telemark bare den 15. desember, også tidligere kWh for den dagen.
+
+**Viktig under utprøvingen.** Uten JavaScript står det «Send inn melding» på knappen hele tiden. Serveren kontrollerer meldinger med kWh eller korrigering uten å lagre dem. Hvis begge tallfeltene er tomme og korrigering er av, lagres en gyldig melding som vanlig.
 
 ## Finn meldinger som leser
 

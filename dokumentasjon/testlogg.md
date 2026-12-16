@@ -234,3 +234,18 @@ Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-
 | Feil i fylkesfilen | Gi beskjed og behold meldingene og bakgrunnskartet uten delvise grenser | Blokkert forespørsel, tom geometri, tom samling og HTML i stedet for GeoJSON ga forventet beskjed. Bakgrunnskart og melding var fortsatt synlige. |
 
 **Status.** Bestått av Codex. Syntakskontroll av kartmalen og JavaScript, tre PHP-testprogrammer og Git-kontrollen besto. Kandidatens visuelle kontroll på portalserveren gjenstår. T43 dekker visning av grenser. Klikk og markører testes i senere deler.
+
+## Dag 4 – Statistikk
+
+Codex kjørte T44–T47 16. desember 2026. PHP 8.4.27, fiktive meldinger i minnet og Chromium mot en isolert HTTPS-kopi med egne midlertidige kontoer og egen lagring. Kontroller på portalserveren er merket særskilt.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T44 · Dager og periode i `php tester/statistikk.php` | For 14.–20. desember skal Telemark ha tre dager med økning, Vestfold sju med nedgang og Buskerud ingen meldinger. Avgrens deluker og tell hver melding én gang i hele perioden. | 3, 7 og ingen meldinger. Fem like meldinger ga én dag med økning. 31/12–04/01 ga fire dager i 2026-53 og én i 2027-01, én melding totalt. Tre dager over skiftet til sommertid. Tom periode, ugyldig dato og omvendt rekkefølge besto. |
+| T45 · kWh og korrigering i samme test | Tre av fem leverandører med tall skal gi 20 000 og 22 000 kWh 16/12. I en egen prøve skal korrigering av 15/12 fjerne bare den dagens tidligere retning og tall. | 3 av 5, +2 000 kWh og +10 %. Ordinær overlapp uten tall ga 30 000 og 36 000 kWh. Korrigering uten tall ga 20 000 og 24 000 kWh, +20 %, to dager med økning og én med nedgang. Andre leverandører og fylker var uendret. Siste tallpar, korrigering med tall, desimaler, manglende tall og null i nevneren besto. |
+| T46 · Feltkontroll i `php tester/melding.php` og skjemaet | Godta gyldige par og korrigering uten tall. Avvis manglende tall i et par, feil retning, like tall, negative tall, for mange sifre, feil datatype og ugyldig korrigering. | Alle feltprøvene besto. I nettleseren ga ett utfylt felt 422, feilen var knyttet til feltet som manglet, og innskrevet verdi ble beholdt. |
+| T47 · Skjema i nettleser | Ingen CSV-endring ved utprøving. Vanlig melding lagres med fem felt. Bare leverandøren har tilgang. | Med og uten JavaScript ga gyldige tall 200 og beskjed om at meldingen ikke var lagret. Korrigering uten tall ga heller ingen skriving, både før og etter en vanlig melding. Vanlig melding ga 303 og én rad med fem felt. Manglende CSRF ga 403 og manglende engangskode 409. Begge leserne fikk 403 ved GET og POST. |
+
+Tab flyttet fokus til korrigering med synlig omriss. Mellomrom endret valget. Ingen vannrett rulling ved 1100 eller 320 piksler eller ved 200 % CSS-forstørring i et vindu på 640 piksler. Ingen JavaScript-feil. På portalserveren stemte CSS og det nye skriptet byte for byte med arbeidskopien. Skjemaet ga 303 uten innlogging.
+
+**Status.** T44–T47 besto. Kandidatens egen gjennomgang av skjemaet gjenstår. Ny CSV, fiktive datakilder, statistikkside med lesertilgang og kart på statistikksiden er ikke testet.
