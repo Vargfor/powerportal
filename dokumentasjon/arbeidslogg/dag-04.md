@@ -67,3 +67,19 @@
 **Faktisk.** [T43](../testlogg.md#t43--fylkesgrenser) besto. Codex kontrollerte ressursene på portalserveren og testet innlogget visning i en isolert kopi. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
 
 **Stoppunkt.** Kandidatens egen kontroll av grensene gjenstår. Del 4 med klikk på Telemark og første markør er ikke startet.
+
+## Endringsbestilling – Statistikk
+
+[Statistikkplan](../planer/2026-12-16-dag-04-statistikk.md) · [Revidert statistikkplan](../planer/2026-12-16-dag-04-statistikk-v2.md)
+
+### Statistikk del 1 – Prioritering og konsekvenser
+
+**Kundens mål.** Kunden vil se når og hvor strømforbruket ofte ventes å være forhøyet. Meldinger fra leverandørene er forventninger. De kan belyse både tidligere og kommende uker.
+
+**Kandidatens valg 16. desember 2026.** Prioriter statistikk foran neste kartdel. Behold enkeltdagssøket. Flytt senere kartet til statistikksiden med felles periodevalg. Vis alle 15 fylker, men behold Buskerud, Telemark og Vestfold i skjemaet og beregningene. Bare de tre eksisterende kontoene skal ha innlogging. Tre ekstra leverandører i Telemark og to i Buskerud blir fiktive datakilder.
+
+**Revisjon.** Hovedtallet på kartet blir unike dager med meldt økning. Innsendinger telles separat i detaljene. Bare en uttrykkelig korrigering erstatter tidligere retning og forbrukstall for samme leverandør, fylke og dag. Vis hvor mange leverandører som har oppgitt kWh, og håndter null i normalforbruk uten å dele på null.
+
+**Konsekvenser.** Kartplanens del 4 utsettes. Ny prioritet er å teste beregningene, deretter vise skjemaet til kandidaten før lagringen endres. CSV har fem felt og trenger en kontrollert overgang til åtte. Gamle rader må bevares. Senere må begge leserkontoene testes på statistikk, leverandøren avvises, og datooppslag og kart testes på nytt. Datofilteret som kandidaten skrev, beholdes.
+
+**Codex.** Gjennomgikk lesing, filter, tilgang og skjema. Lagret de to planene i `dokumentasjon/planer/` og oppdaterte denne loggen. Sandkassen startet ikke. Kontroller ble kjørt med godkjent tilgang utenfor den.
