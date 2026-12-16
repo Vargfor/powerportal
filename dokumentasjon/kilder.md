@@ -90,6 +90,16 @@ Eldre brukerkommentarer advarer om feil tegnsett og anførselstegn. PHP 8.4.27 h
 
 [Apache HTTP Server om MultiViews](https://httpd.apache.org/docs/2.4/content-negotiation.html#multiviews) beskriver hvordan serveren kan velge en fil med samme grunnnavn som den forespurte adressen. I [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side) bekreftet både `Content-Location` og sjekksummen hvilken fil portalserveren leverte.
 
+## Lagring av kWh og korrigeringer 16. desember 2026
+
+Codex gjennomgikk PHP-manualen og «User Contributed Notes» for overgangen fra fem til åtte felt. Tidligere gjennomgang av CSV-lesing og fillåser gjelder også her. Utgangspunktet var PHP 8.4.27 på Linux. Se [T52–T54](testlogg.md#lagring-av-kwh-og-korrigeringer).
+
+- [fopen](https://www.php.net/manual/en/function.fopen.php), [flock](https://www.php.net/manual/en/function.flock.php) og [umask](https://www.php.net/manual/en/function.umask.php) beskriver åpning, samarbeidende låser og filmasken. Brukere advarer mot å tømme filen før låsing. Portalen åpner med `c+b`, og den nye midlertidige filen opprettes eksklusivt med `xb`. Filmasken gjenopprettes etter åpning. PHP advarer mot å endre masken i flertrådede serverprosesser. CLI-testene bruker separate prosesser.
+- [fputcsv](https://www.php.net/manual/en/function.fputcsv.php), [fwrite](https://www.php.net/manual/en/function.fwrite.php), [strlen](https://www.php.net/manual/en/function.strlen.php), [fflush](https://www.php.net/manual/en/function.fflush.php) og [ftruncate](https://www.php.net/manual/en/function.ftruncate.php) beskriver CSV, antall byte, mellomlagring og forkorting. Kommentarer om delvise skriv og uendret filposisjon etter forkorting er relevante. Koden sammenligner antall skrevne byte med forventet lengde og avslutter etter forsøk på å tilbakeføre en avbrutt tilføying.
+- [fsync](https://www.php.net/manual/en/function.fsync.php) ber operativsystemet synkronisere den nye filen før byttet. En bruker fremhever kostnaden ved hyppige kall. Her brukes funksjonen ved konvertering. Testene simulerte feilretur. Strømbrudd er ikke testet.
+- [link](https://www.php.net/manual/en/function.link.php), [rename](https://www.php.net/manual/en/function.rename.php) og [unlink](https://www.php.net/manual/en/function.unlink.php) beskriver harde lenker, filbytte og fjerning av et filnavn. Brukerkommentarer omtaler forskjeller mellom Linux og Windows og begrensninger på tvers av filsystemer. Alle filene ligger i samme mappe. T53 gjelder lokal lagring på Linux.
+- [random_bytes](https://www.php.net/manual/en/function.random-bytes.php) og [bin2hex](https://www.php.net/manual/en/function.bin2hex.php) gir tilfeldige filnavn med skrivbare tegn. Førstnevnte hadde ingen brukerkommentarer. Kommentarer til sistnevnte skiller mellom binærdata og tekst. Filnavnet bygger på 12 tilfeldige byte.
+
 ## Statistikk og innmeldingsskjema 16. desember 2026
 
 **Som vanlig.** Kandidaten foreslo et eget valg for normalt forbruk. Etter skjemagjennomgangen ble regelen om nøyaktig like dagstall valgt. Det er en regel for denne prototypen. Det finnes ingen prosentvis toleranse i beregningen. [T50 og T51](testlogg.md#som-vanlig) dekker validering, opptelling, lagring og visning.

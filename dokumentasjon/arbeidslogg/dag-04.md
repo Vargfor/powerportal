@@ -135,3 +135,19 @@
 **Faktisk.** [T50 og T51](../testlogg.md#som-vanlig) besto, inkludert én Wh i avvik og korrigering av én dag. Begge lesere fikk riktige treff i testkopien. Alle fire PHP-testprogrammer og syntakskontrollene besto. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
 
 **Gjenstår.** Kandidatens egen kontroll av det oppdaterte skjemaet. kWh og korrigeringer er fortsatt bare til utprøving. Ta med «Som vanlig» som egen kolonne når statistikksiden bygges. Kartets planlagte hovedtall er fortsatt dager med meldt økning.
+
+### Statistikk del 5 – Lagring av kWh og korrigeringer
+
+**Kandidatens beslutning 16. desember 2026.** Gå videre med lagringen etter endringene i skjemaet. Gamle meldinger skal bevares slik at de fortsatt kan brukes i leseroversikten og i statistikken.
+
+**Codex, `74ae616`.** Valgte å oppgradere ved første gyldige innsending. `lib/lagring.php` støtter begge formatene, validerer hele filen, samordner skriving med en egen lås og beholder originalen som sikkerhetskopi ved overgangen. `lib/melding.php`, `public/index.php` og `template/melding.php` sender alle åtte felt til lagring. Fjernet `public/meldingsskjema.js` og tilhørende utprøvingsstil i `public/portal.css`. En ny nøkkel for engangskoden beskytter mot lagring fra gamle prøveskjemaer.
+
+**Visning.** `lib/oversikt.php` og `template/oversikt.php` viser hvilke meldinger som er erstattet for valgt dato, samt innsendte dagstall. Kandidatens datofilter er uendret. Historikken er synlig for begge lesere.
+
+**Forventet.** Bevar de fem opprinnelige feltene i samme rekkefølge. Tomme dagstall skal skilles fra null. Gi bare korrigeringen virkning på overlappende dager for samme leverandør og fylke. Samtidige innsendinger og feil ved filbytte skal ikke føre til tap av historikk.
+
+**Kontroller og problemer.** Codex utvidet `tester/lagring.php`, `tester/melding.php` og `tester/oversikt.php`. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den. Ved simulert versjonsbytte viste testserveren først den tidligere visningen. Etter omstart av testprosessen med ny kode ble det gamle skjemaet avvist. Se [T52–T54](../testlogg.md#lagring-av-kwh-og-korrigeringer).
+
+**Faktisk.** Alle fire PHP-testprogrammer, syntakskontroller og Git-kontroll besto. Tolv samtidige skrivere ga tolv nye rader og én identisk kopi av den gamle filen. Tre simulerte feil før filbytte lot originalen stå urørt. Begge lesere så rettelsen bare på den valgte dagen. Testene brukte isolerte filer og kontoer. Codex oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, testlogg og kilder.
+
+**Gjenstår.** Kandidatens egen kontroll er ikke registrert. Portalens egen CSV ble ikke endret av testene. Den konverteres ved neste gyldige innsending hvis den har fem kolonner. Neste del er fem fiktive leverandører uten nye innlogginger, deretter statistikksiden. Kartarbeidet venter til statistikksiden er testet.

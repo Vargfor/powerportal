@@ -273,3 +273,19 @@ Codex gjennomførte kontrollene 16. desember 2026. Nettleserprøven brukte Chrom
 | T51 · Skjema og oversikt | La leverandøren velge med tastatur og oppgi valgfrie tall. Vis «Som vanlig» for begge lesere i perioden og tomt treff dagen etter. | Piltast valgte «Som vanlig» med synlig fokus. Med og uten JavaScript ble ulike tall avvist med 422 og like tall kontrollert med 200 uten skriving. Uten kWh eller korrigering ga innsending 303 og én rad med `normalt`. Begge leserne så «Som vanlig» i Telemark 14/12 og 16/12 og ingen melding 17/12. |
 
 T50 og T51 besto. Ingen vannrett rulling ved 320 piksler eller med 200 % CSS-forstørring i et vindu på 640 piksler. Statistikkberegningen er kontrollert i minnet. Visning i uketabell gjenstår.
+
+## Lagring av kWh og korrigeringer
+
+Codex gjennomførte disse kontrollene 16. desember 2026 i midlertidige mapper og en isolert HTTPS-kopi. Prøvene med «Kontroller uten å lagre» ovenfor beskriver en tidligere versjon. Ingen prøve skrev i portalens egen CSV.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T52 · `php tester/lagring.php` | Les gamle rader uten endring. Bevar innhold og rekkefølge ved første skriving. Avvis skadde filer. Beregn statistikk fra nye tall og en korrigering. | Fem og åtte felt ble lest korrekt. To gamle rader ble bevart og én identisk sikkerhetskopi opprettet. Ugyldige felt og blandede radlengder stoppet lesing og skriving. Med 10 000,5 og 12 000,5 kWh per dag og en rettelse uten tall for 15/12 gjensto to dager med tall, 20 001 og 24 001 kWh. |
+| T53 · Samtidighet og feil ved filbytte | Bevar opprinnelig rad, ta én kopi og lagre alle tolv samtidige innsendinger én gang hver. Feil før byttet skal bevare originalen. | Tolv separate PHP-prosesser ga tretten rader, én overskrift og én byteidentisk kopi. Komma i leverandørnavn og gamle CRLF-linjeskift ble håndtert. Aktiv fil fikk modus 0640. Simulert feilretur fra henholdsvis `fsync`, `link` og `rename` ga uendret original uten ekstra kopier eller midlertidige filer. |
+| T54 · Chromium, skjema og begge lesere | Lagre kWh, rette én dag uten JavaScript, vise tall og historikk og avvise uautoriserte og gjentatte innsendinger. | Tall med desimalkomma og korrigering uten tall ga 303. Begge lesere så tallene 14.–16/12, status for erstattet melding og korrigering bare 15/12, tomt Telemark og en eldre Vestfold-melding 17/12. Buskerud viste «Som vanlig» med 0 kWh. Begge leserne fikk 403 ved POST. |
+
+Manglende CSRF ga 403. Manglende eller brukt engangskode ga 409. Ufullstendig tallpar ga 422 uten konvertering. En skadet testfil ga 503 med bevarte skjemaverdier. Ny innsending etter reparasjon lyktes. Oversikten hadde ingen vannrett rulling ved 320 piksler eller 200 % CSS-forstørring ved 640 piksler.
+
+**Bytte fra åpent prøveskjema.** Forventet 409 når en gammel innsending nådde ny kode. Første forsøk ga fortsatt visningen fra utprøvingen med 200 og uendret fil. Etter omstart av den isolerte PHP-prosessen med ny kode, samme økt og samme åpne skjema ga innsendingen 409 og uendret fil. Ny innsending med kWh og korrigering ga 303 og riktig rad. Årsaken til at den gamle visningen først ble levert, er ikke fastslått.
+
+**Status.** T52–T54 besto i testmiljøet. Overgang på portalens egen fil og kandidatens egen test gjenstår.

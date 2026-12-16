@@ -17,8 +17,9 @@ Ved kontroll av meldinger henter serveren avsender fra økten og leser fire obli
 | Risiko og konsekvens | Tiltak | Kontroll |
 |---|---|---|
 | Ufullstendige eller selvmotsigende tall gir feil summer | Kontroller begge tall sammen på serveren. Krev ikke-negative verdier, maksimalt ti heltallssifre og tre desimaler og samsvar med valgt nivå. Ved «Som vanlig» må oppgitte tall være like etter omregning til Wh. | T45, T46, T50, T51 |
-| En rettelse endrer en annen leverandørs tall eller feil dato | Behold avsender fra økten. Beregn rettelser bare ved uttrykkelig valg for samme avsender, fylke og dato. | T45 i minnet. Skriving gjenstår. |
-| En prøvemelding havner i historikken uten de nye opplysningene | Avslutt behandlingen før CSV-skriving ved tall eller korrigering. Håndhev rolle, CSRF og engangskode på serveren. | T46, T47 |
+| En rettelse endrer en annen leverandørs tall eller feil dato | Behold avsender fra økten. Beregn rettelser bare ved uttrykkelig valg for samme avsender, fylke og dato. | T45, T52, T54 |
+| Et åpent skjema fra utprøvingen blir sendt etter overgangen | Bruk ny engangskode for lagring av utvidede meldinger. Kontroller rolle og CSRF før skriving. | T54 |
+| Historikk går tapt ved filbytte | Valider alle rader, lås skriving før åpning, synkroniser den nye filen og bevar den gamle under eget navn før byttet. | T52, T53 |
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
 | Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27 |
 | Ugyldige søkeverdier gir misvisende resultater eller tolkes som HTML | Kontroller dato, fylke og datatype før lesing. Kod fritekst, også leverandør-ID, ved visning. | T24, T29 |
@@ -35,7 +36,7 @@ Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POS
 
 **Tilgjengelighet ved langvarig fillås.** Dersom en prosess beholder låsen, kan nye innsendinger bli stående i kø og binde opp PHP-prosesser. En [brukerkommentar om minnemangel i Apache](kilder.md#fillås-og-minnemangel) beskriver én mulig årsak. Det er uavklart om den gjelder her. Et mulig tiltak er å bruke `LOCK_EX | LOCK_NB`, prøve igjen kortvarig bare når låsen er opptatt og returnere lagringsfeil uten å skrive når fristen utløper. Dette er ikke implementert.
 
-CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker PHP en filmaske som normalt gir eieren lese- og skrivetilgang og gruppen lesetilgang (0640). Begrens gruppen til dem som trenger tilgang. CSRF-token og engangskode lagres ikke i CSV.
+CSV-filen, sikkerhetskopien, låsfilen og midlertidige filer ligger i `storage/` utenfor `public/` og utelates fra Git. Ved opprettelse bruker PHP en filmaske som normalt gir eieren lese- og skrivetilgang og gruppen lesetilgang (0640). Begrens gruppen til dem som trenger tilgang. CSRF-token og engangskode lagres ikke i CSV. Sikkerhetskopien beholder originalens tilgangsrettigheter. Den beskytter ved formatbytte. Ved diskhavari kan begge filer gå tapt.
 
 **Søk.** Søk endrer ingen meldinger. Dato og fylke inngår i nettadressen og kan bli stående i nettleserhistorikken. Opplysninger om konto og økt sendes ikke som søkefelt. Leverandør-ID vises bare i resultatene etter rollekontroll. Portalen sender `Cache-Control: no-store`.
 

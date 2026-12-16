@@ -39,11 +39,11 @@ Kjør `php tester/melding.php` fra prosjektroten for å gjenta feltkontrollene u
 
 Innmelding og søk bruker samme datoformat og kalenderkontroll i `lesDato()`. Datoene kan ligge fritt i fortid og framtid innenfor formatet med fire årssifre (0001–9999). Kalenderen har ingen grenser knyttet til dagens dato. Sluttdatoen må være lik eller senere enn startdatoen.
 
-### Utprøving av daglig forbruk og korrigering
+### Daglig forbruk og korrigering
 
 `validerForbruk()` i `lib/melding.php` godtar to tomme felt eller to ikke-negative kWh-tall. Ved «Som vanlig» må oppgitte tall være nøyaktig like. De to andre valgene krever henholdsvis høyere og lavere forventet forbruk enn normalforbruket. Hvert tall kan ha opptil ti heltallssifre og tre desimaler med komma eller punktum. `lesWattimer()` gjør om til hele Wh før sammenligning og summering. Korrigering er av som standard.
 
-`public/meldingsskjema.js` oppdaterer knappeteksten. Serveren i `public/index.php` kontrollerer også utvidede meldinger uten JavaScript. Ved gyldig kWh-par eller avkrysset korrigering vises en bekreftelse med HTTP 200. Feltene beholdes og lagringsfunksjonen kalles ikke. Bare ordinære meldinger med tomme kWh-felt går til dagens femkolonners CSV.
+Alle gyldige meldinger går gjennom samme lagring med og uten JavaScript. `public/index.php` bruker en ny nøkkel for engangskoden i økten slik at et skjema fra utprøvingsfasen blir avvist med HTTP 409.
 
 ## Beregning av meldt forbruk
 
@@ -56,11 +56,18 @@ Innmelding og søk bruker samme datoformat og kalenderkontroll i `lesDato()`. Da
 
 ## Dataflyt og lagring
 
-Leverandøren fyller ut fire felt. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Først da kan serveren legge til én rad i `storage/meldinger.csv`. Leseren kan finne meldingen på fylke og dato.
+Leverandøren fyller ut fire obligatoriske felt og kan oppgi to dagstall og merke en korrigering. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Hver innsending, også en korrigering, gir én ny rad i `storage/meldinger.csv`. Leseren kan finne meldingen på fylke og dato.
 
 CSV passer her fordi prototypen har få meldinger med faste felt. Filen bruker UTF-8, komma og én overskriftsrad. En rad beskriver hele perioden for leverandørens egne kunder. En tom oversikt sier ingenting om det faktiske forbruket.
 
-PHP-prosessen må kunne opprette filer i `storage/` og lese og skrive den eksisterende filen. `lib/lagring.php` åpner uten å tømme filen, tar en eksklusiv lås med `flock()` og skriver overskrift bare når filen er tom. En eksisterende fil må ha riktig overskrift og avsluttende linjeskift. Radene bygges med `fputcsv()`. Ved skrivefeil forsøker koden å gjenopprette tidligere fillengde før låsen frigis.
+PHP-prosessen må kunne opprette filer i `storage/` og lese og skrive den eksisterende filen. `lib/lagring.php` låser først `meldinger.lock` og åpner så CSV-filen uten å tømme den. Den faste låsfilen samordner skrivere også når selve CSV-filen byttes. Deretter tas eksklusiv lås på CSV-filen. Alle rader valideres før skriving, så kostnaden per innsending vokser med filen. Dette passer prototypens små datamengder.
+
+### Overgang fra fem til åtte felt
+
+1. Lesing av en gammel fil gir tomme kWh-felt og `korrigering=0` i minnet. Ingen fil endres ved oppslag. Ulike radlengder, ukjent overskrift og ugyldige verdier stopper både lesing og lagring.
+2. Ved første gyldige innsending mot en fil med fem kolonner skriver `oppgraderCsv()` ny overskrift, tidligere rader i opprinnelig rekkefølge og ny melding i en unik midlertidig fil i samme mappe. `fsync()` synkroniserer filen før byttet.
+3. `link()` gir den gamle filen et eget navn, `meldinger-fem-felt-<id>.bak`. Deretter bytter `rename()` den nye filen inn på `meldinger.csv`. Originalen blir liggende som en separat sikkerhetskopi. Filene må ligge på samme lokale filsystem med støtte for harde lenker. Ved feil før byttet blir originalen stående og koden forsøker å rydde opp.
+4. Nye og tomme filer får åtte kolonner direkte. Ved senere innsendinger bygges én ny rad med `fputcsv()`. Ved skrivefeil forsøker koden å gjenopprette tidligere fillengde før låsene frigis.
 
 `lagreMelding()` venter på låsen uten egen tidsgrense. Så lenge kallet venter, får brukeren ingen feilmelding fra lagringskoden. Ved vanlig retur eller unntak lukker `finally` filen med `fclose()`, slik at låsen frigis. Se [testen med opptatt lås](testlogg.md#opptatt-fillås).
 
@@ -75,10 +82,15 @@ Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og a
 | `fra_dato` | Første gyldige kalenderdato i formatet ÅÅÅÅ-MM-DD |
 | `til_dato` | Siste dato, tidligst samme dag som startdatoen |
 | `endring` | `hoyere`, `normalt` eller `lavere`. Skjema og oversikt bruker etikettene fra `ENDRINGER`. |
+| `normal_kwh` | Normalt antall kWh per dag eller tomt felt. |
+| `forventet_kwh` | Forventet antall kWh per dag. Begge kWh-feltene fylles ut eller utelates sammen. |
+| `korrigering` | `0` for ordinær melding og `1` for korrigering. |
 
 ## Lesing av meldinger
 
-`lesMeldinger()` i `lib/lagring.php` bruker fylkene og endringene fra `lib/melding.php`. Funksjonen returnerer én liste i filrekkefølge. Hver rad har de fem kolonnenavnene som nøkler. Periodene beholder CSV-formatet.
+`lesMeldinger()` i `lib/lagring.php` bruker fylkene og endringene fra `lib/melding.php`. Funksjonen returnerer én liste i filrekkefølge. Hver rad har de åtte kolonnenavnene som nøkler. Periodene beholder CSV-formatet.
+
+Meldingsoversikten viser innrapporterte dagstall når de finnes. `sisteKorrigeringer()` finner siste korrigering per leverandør etter avgrensning til én dato og ett fylke. Tidligere meldinger fra samme leverandør får teksten «Erstattet for valgt dato». De vises fortsatt som historikk.
 
 Før første innsending, ved tom fil eller ved bare korrekt overskrift er listen tom. Funksjonen åpner en eksisterende fil i lesemodus og tar delt lås uten venting. Den kontrollerer overskrift, avsluttende linjeskift, felter og at lesingen nådde hele filens lengde. Ved feil forkastes alle radene. Låsen frigis når filen lukkes.
 
@@ -125,8 +137,8 @@ Bruk en egen markørgruppe per fylke slik at zoom aldri slår sammen ulike fylke
 ## Forventet fil etter første gyldige innsending
 
 ```csv
-leverandor_id,fylke,fra_dato,til_dato,endring
-leverandor01,Telemark,2026-12-14,2026-12-16,hoyere
+leverandor_id,fylke,fra_dato,til_dato,endring,normal_kwh,forventet_kwh,korrigering
+leverandor01,Telemark,2026-12-14,2026-12-16,hoyere,,,0
 ```
 
-Eksemplet brukes som fasit i [T01](testlogg.md). La skjemaet opprette raden. Hvis det finnes tidligere meldinger, skal de stå urørt og overskriften bare forekomme én gang.
+Eksemplet viser en ordinær melding uten tall. Se [T52–T54](testlogg.md#lagring-av-kwh-og-korrigeringer) for overgang, samtidighet og innsending via skjema.
