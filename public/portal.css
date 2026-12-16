@@ -73,7 +73,6 @@ input[type="radio"], input[type="checkbox"] {
 .melding p { margin: .5rem 0; }
 .forbruk { margin-top: 1rem; }
 .forbruk input { margin-top: .4rem; }
-#lagringsvalg { border-left: 3px solid #555; padding-left: .75rem; }
 .dato {
 	display: flex;
 	flex-wrap: wrap;

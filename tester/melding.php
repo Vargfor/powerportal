@@ -13,7 +13,7 @@ $eksempel = [
 ];
 
 [, $feil, $melding] = validerMelding($eksempel, 'leverandor01');
-if ($feil || array_values($melding) !== ['leverandor01', 'Telemark', '2026-12-14', '2026-12-16', 'hoyere']) {
+if ($feil || array_values($melding) !== ['leverandor01', 'Telemark', '2026-12-14', '2026-12-16', 'hoyere', '', '', '0']) {
 	throw new \RuntimeException('Feil i eksempelmeldingen eller avsenderen.');
 }
 
@@ -46,8 +46,8 @@ foreach ($ugyldige as $felt => $verdier) {
 	}
 }
 [, $feil, $melding] = validerMelding(['endring' => 'normalt'] + $eksempel, 'A');
-if ($feil || array_values($melding) !== ['A', 'Telemark', '2026-12-14', '2026-12-16', 'normalt']) {
-	throw new \RuntimeException('Som vanlig uten tall skal gi en melding med fem felt.');
+if ($feil || array_values($melding) !== ['A', 'Telemark', '2026-12-14', '2026-12-16', 'normalt', '', '', '0']) {
+	throw new \RuntimeException('Som vanlig uten tall skal gi to tomme tallfelt og ingen korrigering.');
 }
 foreach ([
 	['0', '0,001', 'hoyere', '0'],

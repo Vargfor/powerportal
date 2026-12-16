@@ -2,11 +2,18 @@
 declare(strict_types=1);
 namespace gimle;
 
-const MELDINGSFELT = ['leverandor_id', 'fylke', 'fra_dato', 'til_dato', 'endring'];
+const OPPRINNELIGE_FELT = ['leverandor_id', 'fylke', 'fra_dato', 'til_dato', 'endring'];
+const UTEN_FORBRUKSTALL = ['normal_kwh' => '', 'forventet_kwh' => '', 'korrigering' => '0'];
+const MELDINGSFELT = [...OPPRINNELIGE_FELT, 'normal_kwh', 'forventet_kwh', 'korrigering'];
 
-// Sjekker at en lagret rad har gyldig leverandør-ID, fylke, periode og forventet endring.
+// Kontrollerer de åtte feltene og bruker samme regler for dagstall og korrigering som skjemaet.
 function gyldigLagretMelding(array $melding): bool
 {
+	foreach (MELDINGSFELT as $felt) {
+		if (!is_string($melding[$felt] ?? null)) {
+			return false;
+		}
+	}
 	if (!preg_match('/\A[^\x00-\x1F]+\z/u', $melding['leverandor_id'])
 		|| !in_array($melding['fylke'], FYLKER, true)
 		|| !isset(ENDRINGER[$melding['endring']])) {
@@ -19,10 +26,48 @@ function gyldigLagretMelding(array $melding): bool
 			return false;
 		}
 	}
-	return $melding['fra_dato'] <= $melding['til_dato'];
+	[, $feil] = validerForbruk($melding, $melding['endring']);
+	return !$feil && $melding['fra_dato'] <= $melding['til_dato'];
 }
 
-// Leser alle meldingene fra CSV-filen. Hvis én rad er ugyldig, avvises hele oversikten.
+// Leser en låst fil i ett av de to formatene. Eldre meldinger får tomme tallfelt i minnet.
+function lesLaastCsv($fil): array
+{
+	$feil = 'Meldingene kunne ikke leses. Prøv igjen senere.';
+	if (fseek($fil, 0, SEEK_END) !== 0) {
+		throw new \RuntimeException($feil);
+	}
+	$lengde = ftell($fil);
+	if ($lengde === 0) {
+		return [[], MELDINGSFELT, 0];
+	}
+	if ($lengde === false || fseek($fil, -1, SEEK_END) !== 0 || fgetc($fil) !== "\n" || !rewind($fil)) {
+		throw new \RuntimeException($feil);
+	}
+	$felt = fgetcsv($fil, 0, ',', '"', '');
+	if ($felt !== OPPRINNELIGE_FELT && $felt !== MELDINGSFELT) {
+		throw new \RuntimeException($feil);
+	}
+
+	$meldinger = [];
+	while (($rad = fgetcsv($fil, 0, ',', '"', '')) !== false) {
+		if (count($rad) !== count($felt)) {
+			throw new \RuntimeException($feil);
+		}
+		$melding = array_combine($felt, $rad) + UTEN_FORBRUKSTALL;
+		if (!gyldigLagretMelding($melding)) {
+			throw new \RuntimeException($feil);
+		}
+		$meldinger[] = $melding;
+	}
+	// En avbrutt lesing skal aldri gi en delvis oversikt.
+	if (ftell($fil) !== $lengde) {
+		throw new \RuntimeException($feil);
+	}
+	return [$meldinger, $felt, $lengde];
+}
+
+// Tar en delt lås uten å vente. Lesing endrer aldri filen.
 function lesMeldinger(): array
 {
 	$sti = STORAGE_DIR . 'meldinger.csv';
@@ -40,33 +85,10 @@ function lesMeldinger(): array
 	}
 
 	try {
-		if (!flock($fil, LOCK_SH | LOCK_NB) || fseek($fil, 0, SEEK_END) !== 0) {
+		if (!flock($fil, LOCK_SH | LOCK_NB)) {
 			throw new \RuntimeException($feil);
 		}
-		$lengde = ftell($fil);
-		if ($lengde === 0) {
-			return [];
-		}
-		if ($lengde === false || fseek($fil, -1, SEEK_END) !== 0 || fgetc($fil) !== "\n"
-			|| !rewind($fil) || fgetcsv($fil, 0, ',', '"', '') !== MELDINGSFELT) {
-			throw new \RuntimeException($feil);
-		}
-
-		$meldinger = [];
-		while (($rad = fgetcsv($fil, 0, ',', '"', '')) !== false) {
-			if (count($rad) !== count(MELDINGSFELT)) {
-				throw new \RuntimeException($feil);
-			}
-			$melding = array_combine(MELDINGSFELT, $rad);
-			if (!gyldigLagretMelding($melding)) {
-				throw new \RuntimeException($feil);
-			}
-			$meldinger[] = $melding;
-		}
-		// En avbrutt lesing skal aldri gi en delvis oversikt.
-		if (ftell($fil) !== $lengde) {
-			throw new \RuntimeException($feil);
-		}
+		[$meldinger] = lesLaastCsv($fil);
 		return $meldinger;
 	} finally {
 		fclose($fil);
@@ -91,52 +113,133 @@ function csvLinje(array $felt): string
 	}
 }
 
-// Låser CSV-filen og legger til meldingen. Hvis filen er tom, skrives overskriften først.
-function lagreMelding(array $melding): bool
+// Setter feltene i samme rekkefølge som overskriften, uavhengig av rekkefølgen i skjemaet.
+function meldingsrad(array $melding): string
 {
-	$overskrift = csvLinje(MELDINGSFELT);
-	// Henter hver feltverdi i samme rekkefølge som kolonnene i overskriften.
-	$rad = csvLinje(array_map(static fn($felt) => $melding[$felt], MELDINGSFELT));
+	$rad = [];
+	foreach (MELDINGSFELT as $felt) {
+		$rad[] = $melding[$felt];
+	}
+	return csvLinje($rad);
+}
+
+// Åpner en lokal fil med begrenset tilgang og gjenoppretter filmasken umiddelbart.
+function aapneLagringsfil(string $sti, string $modus)
+{
 	$maske = umask(0027);
 	try {
-		$fil = fopen(STORAGE_DIR . 'meldinger.csv', 'c+b');
+		return fopen($sti, $modus);
 	} finally {
 		umask($maske);
 	}
-	if (!$fil) {
+}
+
+// Skriver alle radene i ny fil. Beholder den gamle som sikkerhetskopi før vi bytter filnavn.
+function oppgraderCsv(string $sti, array $meldinger, string $nyRad): bool
+{
+	$id = bin2hex(random_bytes(12));
+	$midlertidig = STORAGE_DIR . "meldinger-$id.tmp";
+	$kopi = STORAGE_DIR . "meldinger-fem-felt-$id.bak";
+	$ny = aapneLagringsfil($midlertidig, 'xb');
+	if (!$ny) {
+		return false;
+	}
+	$kopiOpprettet = false;
+	$byttet = false;
+	try {
+		try {
+			$overskrift = csvLinje(MELDINGSFELT);
+			if (fwrite($ny, $overskrift) !== strlen($overskrift)) {
+				return false;
+			}
+			foreach ($meldinger as $melding) {
+				$rad = meldingsrad($melding);
+				if (fwrite($ny, $rad) !== strlen($rad)) {
+					return false;
+				}
+			}
+			if (fwrite($ny, $nyRad) !== strlen($nyRad) || !fsync($ny)) {
+				return false;
+			}
+		} finally {
+			fclose($ny);
+		}
+		// Den gamle filen får et eget navn. Etter byttet er nye skriv uavhengige av kopien.
+		$kopiOpprettet = link($sti, $kopi);
+		if (!$kopiOpprettet) {
+			return false;
+		}
+		$byttet = rename($midlertidig, $sti);
+		return $byttet;
+	} finally {
+		if (!$byttet) {
+			unlink($midlertidig);
+			// Ved avbrutt bytte peker begge navn fortsatt til originalen.
+			if ($kopiOpprettet) {
+				unlink($kopi);
+			}
+		}
+	}
+}
+
+// Kontrollerer hele filen under lås før oppgradering eller tilføying av én rad.
+function leggTilMeldingsrad($fil, string $sti, string $rad): bool
+{
+	if (!flock($fil, LOCK_EX)) {
+		return false;
+	}
+	try {
+		[$meldinger, $felt, $lengde] = lesLaastCsv($fil);
+	} catch (\RuntimeException $feil) {
+		return false;
+	}
+	if ($felt === OPPRINNELIGE_FELT) {
+		return oppgraderCsv($sti, $meldinger, $rad);
+	}
+	if ($lengde === 0) {
+		$rad = csvLinje(MELDINGSFELT) . $rad;
+	}
+	if (fseek($fil, 0, SEEK_END) !== 0) {
 		return false;
 	}
 
+	$skrevet = false;
 	try {
-		// Lås før vi undersøker om filen trenger overskrift.
-		if (!flock($fil, LOCK_EX) || fseek($fil, 0, SEEK_END) !== 0) {
-			return false;
+		$skrevet = fwrite($fil, $rad) === strlen($rad) && fflush($fil);
+		return $skrevet;
+	} finally {
+		if (!$skrevet) {
+			ftruncate($fil, $lengde);
 		}
-		$lengde = ftell($fil);
-		if ($lengde === false) {
-			return false;
-		}
-		if ($lengde === 0) {
-			$rad = $overskrift . $rad;
-		} else {
-			// Stopp hvis filen har feil format eller siste rad er ufullstendig.
-			if (!rewind($fil) || fgetcsv($fil, 0, ',', '"', '') !== MELDINGSFELT
-				|| fseek($fil, -1, SEEK_END) !== 0 || fgetc($fil) !== "\n"
-				|| fseek($fil, 0, SEEK_END) !== 0) {
-				return false;
-			}
-		}
+	}
+}
 
-		$skrevet = false;
+// Låser før CSV-filen åpnes, slik at ingen skrivere venter på den gamle filen ved filbytte.
+function lagreMelding(array $melding): bool
+{
+	$melding += UTEN_FORBRUKSTALL;
+	if (!gyldigLagretMelding($melding)) {
+		return false;
+	}
+	$sti = STORAGE_DIR . 'meldinger.csv';
+	$laas = aapneLagringsfil(STORAGE_DIR . 'meldinger.lock', 'cb');
+	if (!$laas) {
+		return false;
+	}
+	try {
+		if (!flock($laas, LOCK_EX)) {
+			return false;
+		}
+		$fil = aapneLagringsfil($sti, 'c+b');
+		if (!$fil) {
+			return false;
+		}
 		try {
-			$skrevet = fwrite($fil, $rad) === strlen($rad) && fflush($fil);
-			return $skrevet;
+			return leggTilMeldingsrad($fil, $sti, meldingsrad($melding));
 		} finally {
-			if (!$skrevet) {
-				ftruncate($fil, $lengde);
-			}
+			fclose($fil);
 		}
 	} finally {
-		fclose($fil); // Frigir også fillåsen.
+		fclose($laas);
 	}
 }

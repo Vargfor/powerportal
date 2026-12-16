@@ -83,4 +83,10 @@ if (grupperEtterFylke($treff, 'Telemark') !== []
 	|| grupperEtterFylke([$eksempel, $vestfold, $enDag], 'Telemark') !== ['Telemark' => [$eksempel, $enDag]]) {
 	throw new \RuntimeException('Feil i fylkesutvalg eller rekkefølge.');
 }
+$rettelse = ['leverandor_id' => 'A', 'korrigering' => '1'] + $enDag;
+$andre = ['leverandor_id' => 'B'] + $rettelse;
+$vanlig = ['korrigering' => '0'] + $rettelse;
+if (sisteKorrigeringer([$eksempel, $rettelse, $andre, $rettelse, $vanlig]) !== ['A' => 3, 'B' => 2]) {
+	throw new \RuntimeException('Oversikten må finne siste korrigering fra hver leverandør.');
+}
 echo "Alle kontrollene av søk og fylkesutvalg besto.\n";

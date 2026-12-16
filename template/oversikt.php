@@ -56,14 +56,28 @@ namespace gimle;
 		<?php foreach (FYLKER as $fylke): ?>
 			<?php if (!isset($grupper[$fylke])) continue; ?>
 			<h3><?=$fylke?></h3>
-			<?php foreach ($grupper[$fylke] as $melding): ?>
+			<?php $siste = sisteKorrigeringer($grupper[$fylke]); ?>
+			<?php foreach ($grupper[$fylke] as $nr => $melding): ?>
 				<dl>
 					<dt>Leverandør</dt>
 					<dd><?=htmlspecialchars($melding['leverandor_id'])?></dd>
+					<?php if (($siste[$melding['leverandor_id']] ?? -1) > $nr): ?>
+						<dt>Status</dt>
+						<dd>Erstattet for valgt dato</dd>
+					<?php elseif ($melding['korrigering'] === '1'): ?>
+						<dt>Status</dt>
+						<dd>Korrigering</dd>
+					<?php endif; ?>
 					<dt>Periode</dt>
 					<dd><?=norskDato($melding['fra_dato'])?> – <?=norskDato($melding['til_dato'])?></dd>
 					<dt>Forventet forbruk</dt>
 					<dd><?=ENDRINGER[$melding['endring']]?></dd>
+					<?php if ($melding['normal_kwh'] !== ''): ?>
+						<dt>Normalforbruk per dag</dt>
+						<dd><?=htmlspecialchars($melding['normal_kwh'])?> kWh</dd>
+						<dt>Forventet per dag</dt>
+						<dd><?=htmlspecialchars($melding['forventet_kwh'])?> kWh</dd>
+					<?php endif; ?>
 				</dl>
 			<?php endforeach; ?>
 		<?php endforeach; ?>

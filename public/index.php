@@ -116,9 +116,9 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 
 		$verdier = $feil = [];
 		$lagret = false;
-		$kontrollert = false;
 		$lagringsfeil = '';
-		$_SESSION['innsending'] ??= bin2hex(random_bytes(16));
+		// Skjemaer fra utprøvingen skal ikke kunne lagre ved en gammel innsending.
+		$_SESSION['innsending_v2'] ??= bin2hex(random_bytes(16));
 		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			if (!gyldigToken()) {
 				$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
@@ -127,12 +127,9 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto']);
 			if ($feil) {
 				http_response_code(422);
-			} elseif (($_POST['innsending'] ?? null) !== $_SESSION['innsending']) {
+			} elseif (($_POST['innsending'] ?? null) !== $_SESSION['innsending_v2']) {
 				http_response_code(409);
 				$lagringsfeil = 'Skjemaet er utdatert eller allerede brukt. Sjekk om meldingen er sendt før du prøver igjen.';
-			} elseif (isset($melding['normal_kwh']) || isset($melding['korrigering'])) {
-				// Under gjennomgangen skal ingen utvidet melding skrives som en gammel CSV-rad.
-				$kontrollert = true;
 			} else {
 				try {
 					$lagret = lagreMelding($melding);
@@ -140,7 +137,7 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 					$lagret = false;
 				}
 				if ($lagret) {
-					unset($_SESSION['innsending']);
+					unset($_SESSION['innsending_v2']);
 					$_SESSION['melding_lagret'] = true;
 					omdiriger('leverandor');
 				}
@@ -153,7 +150,7 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 			unset($_SESSION['melding_lagret']);
 		}
 		Canvas::title(($feil || $lagringsfeil ? 'Feil – ' : '') . 'Meld inn forventet strømforbruk – Powerportal');
-		$router->setTemplate('melding', $verdier, $feil, $lagret, $lagringsfeil, $kontrollert);
+		$router->setTemplate('melding', $verdier, $feil, $lagret, $lagringsfeil);
 	}, [], $metoder);
 }
 

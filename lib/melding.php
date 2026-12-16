@@ -105,9 +105,6 @@ function validerMelding(array $data, string $leverandorId): array
 		'fra_dato' => $fra,
 		'til_dato' => $til,
 		'endring' => $verdier['endring'],
-	];
-	if ($melding !== null && ($forbruk['normal_kwh'] !== '' || $forbruk['korrigering'] === '1')) {
-		$melding += $forbruk;
-	}
+	] + $forbruk;
 	return [$verdier, $feil, $melding];
 }

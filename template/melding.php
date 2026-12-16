@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 namespace gimle;
-[$verdier, $feil, $lagret, $lagringsfeil, $kontrollert] = inc_get_args();
+[$verdier, $feil, $lagret, $lagringsfeil] = inc_get_args();
 ?>
 <h1>Meld inn forventet strømforbruk</h1>
 <p>Innlogget som <strong><?=htmlspecialchars($_SESSION['konto'])?></strong></p>
@@ -13,13 +13,11 @@ namespace gimle;
 	<p class="feil" tabindex="-1" autofocus><?=htmlspecialchars($lagringsfeil)?></p>
 <?php elseif ($lagret): ?>
 	<p role="status" tabindex="-1" autofocus><strong>Meldingen er lagret.</strong></p>
-<?php elseif ($kontrollert): ?>
-	<p role="status" tabindex="-1" autofocus><strong>Opplysningene er gyldige.</strong> Meldingen er bare kontrollert og er ikke lagret.</p>
 <?php endif; ?>
 
 <form class="melding" method="post" action="<?=htmlspecialchars(BASE_PATH)?>leverandor" novalidate>
 	<input type="hidden" name="csrf" value="<?=$_SESSION['csrf']?>">
-	<input type="hidden" name="innsending" value="<?=$_SESSION['innsending']?>">
+	<input type="hidden" name="innsending" value="<?=$_SESSION['innsending_v2']?>">
 	<label for="fylke">Fylke</label>
 	<?php if (isset($feil['fylke'])): ?>
 		<p class="feil" id="feil-fylke"><?=$feil['fylke']?></p>
@@ -89,9 +87,7 @@ namespace gimle;
 		<p class="feil" id="feil-korrigering"><?=$feil['korrigering']?></p>
 	<?php endif; ?>
 
-	<p id="lagringsvalg"><strong>Under utprøving.</strong> Meldinger med kWh eller korrigering blir bare kontrollert. Vanlige meldinger uten kWh lagres som før.</p>
-	<button type="submit" id="send-melding" aria-describedby="lagringsvalg">Send inn melding</button>
+	<button type="submit" id="send-melding">Send inn melding</button>
 </form>
 <script src="<?=htmlspecialchars(BASE_PATH)?>dato.js" defer></script>
-<script src="<?=htmlspecialchars(BASE_PATH)?>meldingsskjema.js" defer></script>
 <?php return true;

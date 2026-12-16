@@ -51,6 +51,18 @@ function grupperEtterFylke(array $meldinger, string $valgtFylke): array
 	return $grupper;
 }
 
+// Finner siste korrigering per leverandør blant meldingene for én valgt dato i ett fylke.
+function sisteKorrigeringer(array $meldinger): array
+{
+	$siste = [];
+	foreach ($meldinger as $nr => $melding) {
+		if (($melding['korrigering'] ?? '0') === '1') {
+			$siste[$melding['leverandor_id']] = $nr;
+		}
+	}
+	return $siste;
+}
+
 // Gjør om datoen fra åååå-mm-dd i CSV-filen til dd/mm/åååå i oversikten.
 function norskDato(string $dato): string
 {
