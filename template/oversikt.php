@@ -60,7 +60,12 @@ namespace gimle;
 			<?php foreach ($grupper[$fylke] as $nr => $melding): ?>
 				<dl>
 					<dt>Leverandør</dt>
-					<dd><?=htmlspecialchars($melding['leverandor_id'])?></dd>
+					<?php $demo = DEMOLEVERANDORER[$melding['leverandor_id']] ?? null; ?>
+					<?php if ($demo): ?>
+						<dd><?=htmlspecialchars($demo['navn'])?> · <?=htmlspecialchars($demo['sted'])?> (demodata)</dd>
+					<?php else: ?>
+						<dd><?=htmlspecialchars($melding['leverandor_id'])?></dd>
+					<?php endif; ?>
 					<?php if (($siste[$melding['leverandor_id']] ?? -1) > $nr): ?>
 						<dt>Status</dt>
 						<dd>Erstattet for valgt dato</dd>

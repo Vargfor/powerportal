@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace gimle;
 
+require_once __DIR__ . '/leverandorer.php';
+
 const OPPRINNELIGE_FELT = ['leverandor_id', 'fylke', 'fra_dato', 'til_dato', 'endring'];
 const UTEN_FORBRUKSTALL = ['normal_kwh' => '', 'forventet_kwh' => '', 'korrigering' => '0'];
 const MELDINGSFELT = [...OPPRINNELIGE_FELT, 'normal_kwh', 'forventet_kwh', 'korrigering'];
@@ -67,15 +69,30 @@ function lesLaastCsv($fil): array
 	return [$meldinger, $felt, $lengde];
 }
 
-// Tar en delt lås uten å vente. Lesing endrer aldri filen.
+// Kombinerer innsendinger og eventuelle demomeldinger før dato og fylke filtreres.
 function lesMeldinger(): array
 {
-	$sti = STORAGE_DIR . 'meldinger.csv';
+	$meldinger = lesMeldingsfil(false);
+	foreach (lesMeldingsfil(true) as $melding) {
+		$leverandor = DEMOLEVERANDORER[$melding['leverandor_id']] ?? null;
+		if ($leverandor === null || $melding['fylke'] !== $leverandor['fylke']) {
+			throw new \RuntimeException('Ugyldig leverandør eller fylke i demomeldingene.');
+		}
+		$meldinger[] = $melding;
+	}
+	return $meldinger;
+}
+
+// Leser én av portalens to faste filer med delt lås. En manglende fil gir ingen meldinger.
+function lesMeldingsfil(bool $demo): array
+{
+	$navn = $demo ? 'demomeldinger.csv' : 'meldinger.csv';
+	$sti = STORAGE_DIR . $navn;
 	$feil = 'Meldingene kunne ikke leses. Prøv igjen senere.';
 	if (!is_file($sti)) {
-		// Bare en bekreftet manglende fil betyr at ingen har sendt inn ennå.
+		// Skill en manglende fil fra en mappe vi ikke har tilgang til.
 		$filer = scandir(STORAGE_DIR);
-		if ($filer !== false && !in_array('meldinger.csv', $filer, true)) {
+		if ($filer !== false && !in_array($navn, $filer, true)) {
 			return [];
 		}
 		throw new \RuntimeException($feil);
