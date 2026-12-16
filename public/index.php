@@ -93,8 +93,14 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 			$visSide('Ingen tilgang', 'Kontoen din har ikke tilgang til denne siden.', 403);
 			return;
 		}
-		if ($sti === 'statistikk') {
-			[$verdier, $feil, $fra, $til, $side] = validerStatistikkSok($_GET);
+		if ($sti === 'statistikk' || $sti === 'kart') {
+			header('Referrer-Policy: no-referrer');
+			$sok = $_GET;
+			// Eldre kartlenker med én dato åpner samme dag på statistikksiden.
+			if ($sti === 'kart' && isset($sok['dato'])) {
+				$sok['fra_dato'] = $sok['til_dato'] = $sok['dato'];
+			}
+			[$verdier, $feil, $fra, $til, $side] = validerStatistikkSok($sok);
 			$resultat = null;
 			$lesefeil = false;
 			if (!$feil) {
@@ -116,8 +122,6 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 			return;
 		}
 		if ($rolle === 'leser') {
-			// Eldre lenker til kartet bruker samme visning og søkevalg som oversikten.
-			header('Referrer-Policy: strict-origin-when-cross-origin');
 			[$verdier, $feil, $dato] = validerSok($_GET);
 			$grupper = [];
 			$lesefeil = false;

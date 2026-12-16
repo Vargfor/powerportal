@@ -36,6 +36,13 @@ function validerStatistikkSok(array $data, ?\DateTimeImmutable $naa = null): arr
 	return [$verdier, $feil, $datoer['fra_dato'], $datoer['til_dato'], (int) $side];
 }
 
+// Beholder perioden når leseren velger fylke. Den nye uketabellen starter på første side.
+function statistikkLenke(array $verdier, string $fylke): string
+{
+	$verdier['fylke'] = $fylke;
+	return BASE_PATH . 'statistikk?' . http_build_query($verdier, '', '&') . '#periode';
+}
+
 // Viser tall med norsk desimalkomma og mellomrom. En strek betyr at forbrukstall mangler.
 function visTall(int|float|null $tall, string $enhet = '', bool $fortegn = false): string
 {

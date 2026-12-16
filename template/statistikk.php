@@ -56,30 +56,37 @@ require SITE_DIR . 'template/lesermeny.php';
 	$sum = $valgt === '' ? $resultat['totalt'] : $resultat['fylker'][$valgt];
 	?>
 	<section aria-labelledby="periode">
-		<h2 id="periode"><?=$valgt ?: 'Alle fylker'?> · <?=visPeriode($verdier['fra_dato'], $verdier['til_dato'])?></h2>
+		<h2 id="periode" tabindex="-1"><?=$valgt ?: 'Alle fylker'?> · <?=visPeriode($verdier['fra_dato'], $verdier['til_dato'])?></h2>
+		<dl class="summer">
+			<div><dt>Normalforbruk</dt><dd><?=visTall($sum['normal_kwh'], 'kWh')?></dd></div>
+			<div><dt>Forventet forbruk</dt><dd><?=visTall($sum['forventet_kwh'], 'kWh')?></dd></div>
+			<div><dt>Forventet avvik</dt><dd><?=visTall($sum['avvik_kwh'], 'kWh', true)?></dd></div>
+			<div><dt>Prosentvis avvik</dt><dd><?=visProsent($sum)?></dd></div>
+		</dl>
+		<h3>Datagrunnlag og rapporteringsdekning</h3>
 		<?php if (!$sum['meldinger']): ?>
 			<p role="status">Ingen meldinger for valgt periode og fylke.</p>
 		<?php else: ?>
-			<p class="okning">Høyere forbruk er meldt på <strong><?=$sum['hoyere']?> av <?=$resultat['dager']?> <?=$resultat['dager'] === 1 ? 'dag' : 'dager'?></strong>.</p>
-			<dl class="summer">
-				<div><dt>Normalforbruk</dt><dd><?=visTall($sum['normal_kwh'], 'kWh')?></dd></div>
-				<div><dt>Forventet forbruk</dt><dd><?=visTall($sum['forventet_kwh'], 'kWh')?></dd></div>
-				<div><dt>Forventet avvik</dt><dd><?=visTall($sum['avvik_kwh'], 'kWh', true)?></dd></div>
-				<div><dt>Prosentvis avvik</dt><dd><?=visProsent($sum)?></dd></div>
-			</dl>
+			<p class="okning">Høyere forbruk er meldt på <strong><?=visTall($sum['hoyere'])?> av <?=visTall($resultat['dager'])?> <?=$resultat['dager'] === 1 ? 'dag' : 'dager'?></strong>.</p>
 			<p class="grunnlag">
-				<span><strong><?=$sum['meldinger']?> <?=$sum['meldinger'] === 1 ? 'melding' : 'meldinger'?></strong><?php if ($sum['demomeldinger']): ?> (<?=$sum['demomeldinger']?> fra demoleverandører)<?php endif; ?></span>
-				<span><?=$sum['leverandorer_med_kwh']?> av <?=$sum['leverandorer']?> <?=$sum['leverandorer'] === 1 ? 'leverandør' : 'leverandører'?> oppga kWh</span>
-				<span><?=$sum['dager_med_kwh']?> av <?=$resultat['dager']?> <?=$resultat['dager'] === 1 ? 'dag' : 'dager'?> med kWh</span>
+				<span><strong><?=visTall($sum['meldinger'])?> <?=$sum['meldinger'] === 1 ? 'melding' : 'meldinger'?></strong><?php if ($sum['demomeldinger']): ?> (<?=visTall($sum['demomeldinger'])?> fra demoleverandører)<?php endif; ?></span>
+				<span><?=visTall($sum['leverandorer_med_kwh'])?> av <?=visTall($sum['leverandorer'])?> <?=$sum['leverandorer'] === 1 ? 'leverandør' : 'leverandører'?> oppga kWh</span>
+				<span><?=visTall($sum['dager_med_kwh'])?> av <?=visTall($resultat['dager'])?> <?=$resultat['dager'] === 1 ? 'dag' : 'dager'?> med kWh</span>
 			</p>
 			<?php if ($sum['normal_kwh'] === null): ?>
 				<p>Ingen leverandører har oppgitt kWh i dette utvalget.</p>
-			<?php endif; ?>
-			<?php if ($resultat['dager'] === 1): ?>
-				<a href="<?=htmlspecialchars($oversikt)?>">Vis meldingene for valgt dato</a>
+			<?php elseif ($sum['normal_kwh'] == 0): ?>
+				<p>Normalforbruket er 0 kWh. Prosentvis avvik kan derfor ikke beregnes.</p>
 			<?php endif; ?>
 		<?php endif; ?>
+		<?php if ($resultat['dager'] === 1): ?>
+			<a href="<?=htmlspecialchars($oversikt)?>">Vis meldingene for valgt dato</a>
+		<?php endif; ?>
 	</section>
+	<div class="analyse">
+		<?php require SITE_DIR . 'template/kart.php'; ?>
+		<?php require SITE_DIR . 'template/diagram.php'; ?>
+	</div>
 	<?php if ($sum['meldinger']): ?>
 		<section aria-labelledby="uker">
 			<h2 id="uker">Ukestatistikk</h2>
@@ -114,13 +121,13 @@ require SITE_DIR . 'template/lesermeny.php';
 									<td colspan="8">Ingen meldinger</td>
 								<?php else: ?>
 									<?php foreach (ENDRINGER as $nivaa => $tekst): ?>
-										<td><span><?=$tekst?> (dager)</span><?=$rad[$nivaa]?></td>
+										<td><span><?=$tekst?> (dager)</span><?=visTall($rad[$nivaa])?></td>
 									<?php endforeach; ?>
 									<td><span>Normalt (kWh)</span><?=visTall($rad['normal_kwh'])?></td>
 									<td><span>Forventet (kWh)</span><?=visTall($rad['forventet_kwh'])?></td>
 									<td><span>Avvik (kWh)</span><?=visTall($rad['avvik_kwh'], '', true)?></td>
 									<td><span>Prosentvis avvik</span><?=visProsent($rad)?></td>
-									<td><span>Leverandører med kWh</span><?=$rad['leverandorer_med_kwh']?> av <?=$rad['leverandorer']?></td>
+									<td><span>Leverandører med kWh</span><?=visTall($rad['leverandorer_med_kwh'])?> av <?=visTall($rad['leverandorer'])?></td>
 								<?php endif; ?>
 							</tr>
 						<?php endforeach; ?>
@@ -133,7 +140,7 @@ require SITE_DIR . 'template/lesermeny.php';
 					<?php if ($side > 1): ?>
 						<a href="<?=htmlspecialchars($lenke)?>&amp;side=<?=$side - 1?>#uker">Forrige uker</a>
 					<?php endif; ?>
-					<span>Side <?=$side?> av <?=$resultat['sider']?></span>
+					<span>Side <?=visTall($side)?> av <?=visTall($resultat['sider'])?></span>
 					<?php if ($side < $resultat['sider']): ?>
 						<a href="<?=htmlspecialchars($lenke)?>&amp;side=<?=$side + 1?>#uker">Neste uker</a>
 					<?php endif; ?>

@@ -1,58 +1,132 @@
-body { max-width: 68rem; }
-main { container-type: inline-size; }
-.sok, .oversikt {
+.analyse {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 1rem;
+	gap: 1.5rem;
+	border-block: 1px solid #767676;
+	margin-top: 1.25rem;
+	padding: 1rem 0;
+	font-size: 1rem;
 }
-.sok { align-items: end; }
-.sok .dato, .sok select { margin: .25rem 0 0; }
-#datoformat { margin-left: .5rem; }
-.oversikt { margin-top: 1.5rem; }
-.oversikt .treff { margin: 0; }
-.oversikt h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
-@container (min-width: 48rem) {
-	.sok { grid-template-columns: minmax(18rem, 22rem) minmax(12rem, 18rem) auto; justify-content: start; }
-	.oversikt { grid-template-columns: minmax(0, 1fr) 42%; gap: 2rem; }
+.analyse h2 { margin-top: 0; }
+.analyse p { margin: .5rem 0; }
+h3 { font-size: 1.08rem; margin: 1rem 0 .4rem; }
+@media (min-width: 61rem) {
+	.analyse { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 }
-#kartstatus:empty, #grensestatus:empty { margin: 0; }
-#kartkilde { margin: .4rem 0 0; font-size: .875rem; }
-#kartkilde a { white-space: nowrap; }
-#kart.utzoomet .fylkesnavn { display: none; }
-#kart .fylkesnavn {
-	padding: 0 .2rem;
-	border: 0;
-	box-shadow: none;
-	color: #181818;
-	font: 600 .8125rem/1.4 system-ui, sans-serif;
+.diagram { font-variant-numeric: tabular-nums; container-type: inline-size; }
+.fylkerad { border-top: 1px solid #aaa; margin-top: 1rem; }
+.fylkerad h3, .kartvalg, .tegnforklaring {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .5rem 1rem;
 }
+.fylkerad h3 { justify-content: space-between; margin: .65rem 0; }
+.fylkerad a:hover, .diagram > a:hover { background: #eee; }
+.fylkerad a:active, .diagram > a:active { background: #ccc; }
+.fylkerad p { margin: .25rem 0; font-size: .94rem; }
+.soyle {
+	display: grid;
+	grid-template-columns: 8rem minmax(0, 1fr) 8rem;
+	align-items: center;
+	gap: .35rem;
+	margin: .45rem 0;
+}
+.soyle strong { text-align: right; }
+.soyle > div { background: #eee; }
+.soyle > div > div { height: .95rem; }
+.normal_kwh { background: #707b83; }
+.forventet_kwh { background: #102d42; }
+@container (max-width: 28rem) {
+	.soyle { grid-template-columns: 1fr 1fr; }
+	.soyle > div { grid-column: 1 / -1; grid-row: 2; }
+}
+#kartstatus:empty { margin: 0; }
+#kartkilde { font-size: .875rem; }
 #kart {
-	height: clamp(18rem, 38cqi, 25rem);
+	height: clamp(23rem, 46vh, 27rem);
 	border: 1px solid #555;
-}
-#kart .leaflet-bar {
-	box-shadow: none;
-	border: 1px solid #555;
-}
-#kart .leaflet-bar a {
-	width: 2.75rem;
-	height: 2.75rem;
-	line-height: 2.75rem;
-}
-#kart .leaflet-control-attribution {
-	max-width: 100%;
-	box-sizing: border-box;
-	font-size: .875rem;
+	background: #e1eff5;
 	color: #181818;
-	background: #fff;
+	font: 1rem/1.4 system-ui, sans-serif;
 }
-#kart .leaflet-control-attribution a {
-	color: inherit;
-	text-decoration: underline;
+.kartvalg { margin: .75rem 0; gap: .5rem; }
+.kartvalg button { min-height: 2.5rem; padding: .4rem .65rem; }
+.tegnforklaring { list-style: none; padding: 0; margin: .5rem 0; font-size: .9rem; }
+.tegnforklaring li { display: flex; align-items: center; gap: .35rem; }
+.tegnforklaring li::before {
+	content: "";
+	width: 1rem;
+	height: 1rem;
+	border: 1px solid #38444d;
+	background: var(--farge);
 }
-#kart a:hover { background: #ddd; }
-#kart a:active { background: #181818; color: #fff; }
-#kart:focus-visible, #kart a:focus-visible {
-	outline: 3px solid #181818;
-	outline-offset: -3px;
+.tegnforklaring .ukjent::before { border-style: dashed; }
+.stor-nedgang { --farge: #3978b1; }
+.lavere { --farge: #8cc7ec; }
+.likt { --farge: #a4d2b3; }
+.hoyere { --farge: #ffca83; }
+.stor-okning { --farge: #e67d36; }
+.ukjent { --farge: #fff; }
+.tomt { --farge: #aeb6bd; }
+.utenfor { --farge: #e1e1e1; }
+#kart path.leaflet-interactive { fill: var(--farge); }
+#kart path.leaflet-interactive:hover { stroke: #111; stroke-width: 3px; }
+#kart path.leaflet-interactive:active { fill-opacity: .65; }
+#kart .dagtall a, #kart .gruppe, #kart .punkt {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	border: 2px solid #101820;
+	border-radius: 50%;
+	font-weight: 700;
 }
+#kart .dagtall a {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	min-width: 100%;
+	min-height: 100%;
+	padding: 0 .35rem;
+	white-space: nowrap;
+	color: #111;
+	background: white;
+	pointer-events: auto;
+	text-decoration: none;
+}
+#kart .punkt, #kart .gruppe {
+	background: #102d42;
+	color: white;
+	border-color: white;
+	outline: 1px solid #111;
+}
+#kart .gruppe { border-radius: .2rem; font-size: .875rem; }
+#kart .leaflet-bar { box-shadow: none; border: 1px solid #555; }
+#kart .leaflet-bar a { width: 2.6rem; height: 2.6rem; line-height: 2.6rem; }
+#kart .leaflet-control-attribution { background: white; font-size: .875rem; }
+#kart .leaflet-control-attribution a { color: inherit; text-decoration: underline; }
+#kart .leaflet-control-pinsearch { width: min(13rem, 65%); background: white; }
+#kart .leaflet-right { width: 100%; pointer-events: none; }
+#kart .leaflet-control-pinsearch input { margin: 0; }
+#kart .search-icon { display: none; }
+#kart .search-results-item { padding: .45rem; cursor: pointer; border: 1px solid #666; }
+#kart .search-results-item:hover, #kart .highlight, #kart a:hover { background: #ddd; }
+#kart .punkt:hover, #kart .gruppe:hover { outline: 3px solid #111; }
+#kart a:active, #kart .search-results-item:active { background: #181818; color: #fff; }
+#kart:focus-visible, #kart a:focus-visible, #kart input:focus-visible { outline: 3px solid #111; outline-offset: -3px; }
+#kart .leaflet-marker-icon:focus-visible, #kart .dagtall a:focus-visible {
+	outline: 3px solid #111;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 3px white;
+}
+.punkter { list-style: none; padding: 0; margin: .5rem 0; }
+.punkter details { border-top: 1px solid #aaa; }
+.punkter summary { padding: .5rem 0; cursor: pointer; }
+.punkter summary:hover { background: #eee; }
+.punkter summary:active { background: #ccc; }
+.punkter details[open] summary { font-weight: 600; }
+.punkter details div { margin-bottom: .5rem; }
+#kart .leaflet-popup-content { margin: 1.25rem 1rem .75rem; font: .9rem/1.45 system-ui, sans-serif; }
+#kart .leaflet-popup-content a:not(:active) { color: #181818; }
+#kart .leaflet-popup-content a:focus-visible { outline-offset: 1px; }

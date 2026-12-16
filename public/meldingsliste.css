@@ -1,0 +1,16 @@
+body { max-width: 54rem; }
+main { container-type: inline-size; }
+.sok, .oversikt {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+.sok { align-items: end; }
+.sok .dato, .sok select { margin: .25rem 0 0; }
+#datoformat { margin-left: .5rem; }
+.oversikt { margin-top: 1.5rem; }
+.oversikt .treff { margin: 0; }
+.oversikt h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+@container (min-width: 48rem) {
+	.sok { grid-template-columns: minmax(18rem, 22rem) minmax(12rem, 18rem) auto; justify-content: start; }
+}

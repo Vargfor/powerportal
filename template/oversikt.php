@@ -5,7 +5,7 @@ namespace gimle;
 $aktivSide = 'oversikt';
 require SITE_DIR . 'template/lesermeny.php';
 ?>
-<link rel="stylesheet" href="<?=htmlspecialchars(BASE_PATH)?>leserkart.css">
+<link rel="stylesheet" href="<?=htmlspecialchars(BASE_PATH)?>meldingsliste.css">
 <div class="overskrift">
 	<h1>Meldingsoversikt</h1>
 	<p>Innlogget som <strong><?=htmlspecialchars($_SESSION['konto'])?></strong></p>
@@ -81,15 +81,14 @@ require SITE_DIR . 'template/lesermeny.php';
 					<dd><?=ENDRINGER[$melding['endring']]?></dd>
 					<?php if ($melding['normal_kwh'] !== ''): ?>
 						<dt>Normalforbruk per dag</dt>
-						<dd><?=htmlspecialchars($melding['normal_kwh'])?> kWh</dd>
+						<dd><?=visTall(lesWattimer($melding['normal_kwh']) / 1000, 'kWh')?></dd>
 						<dt>Forventet per dag</dt>
-						<dd><?=htmlspecialchars($melding['forventet_kwh'])?> kWh</dd>
+						<dd><?=visTall(lesWattimer($melding['forventet_kwh']) / 1000, 'kWh')?></dd>
 					<?php endif; ?>
 				</dl>
 			<?php endforeach; ?>
 		<?php endforeach; ?>
 	</section>
-	<?php require SITE_DIR . 'template/kart.php'; ?>
 </div>
 <?php endif; ?>
 <script src="<?=htmlspecialchars(BASE_PATH)?>dato.js" defer></script>

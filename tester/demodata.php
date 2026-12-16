@@ -44,6 +44,26 @@ try {
 		'leverandorer' => 2, 'normal_kwh' => 23000, 'forventet_kwh' => 24450,
 	]);
 	sjekkDemotall('16/12 Vestfold', $dag['fylker']['Vestfold'], ['meldinger' => 0]);
+	foreach (['Telemark' => 3, 'Buskerud' => 2, 'Vestfold' => 0] as $fylke => $antall) {
+		$punkter = $dag['fylker'][$fylke]['kartpunkter'];
+		if (count($punkter) !== $antall) {
+			throw new \RuntimeException("Feil antall kartpunkter i $fylke.");
+		}
+		foreach ($punkter as $punkt) {
+			if ($punkt['fylke'] !== $fylke) {
+				throw new \RuntimeException('Kartpunktet tilhører feil fylke.');
+			}
+		}
+	}
+	$tom = beregnStatistikk($meldinger, '2026-12-17', '2026-12-17');
+	sjekkDemotall('17/12', $tom['fylker']['Telemark'], ['kartpunkter' => []]);
+	sjekkDemotall('Grenland Energi', $dag['fylker']['Telemark']['kartpunkter'][0], [
+		'meldinger' => 1, 'normal_kwh' => 10000, 'forventet_kwh' => 12000, 'prosent' => 20.0,
+	]);
+	$rettet = beregnStatistikk($meldinger, '2026-12-22', '2026-12-22');
+	sjekkDemotall('Fjellstrøm', $rettet['fylker']['Telemark']['kartpunkter'][1], [
+		'meldinger' => 2, 'normal_kwh' => null, 'forventet_kwh' => null, 'forste_dato' => '2026-12-22',
+	]);
 	$periode = beregnStatistikk($meldinger, '2026-12-07', '2027-01-06');
 	foreach (['2026-50', '2026-51', '2026-52', '2027-01'] as $uke) {
 		$fylker = $periode['uker'][$uke]['fylker'];

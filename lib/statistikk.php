@@ -141,6 +141,7 @@ function beregnStatistikk(array $meldinger, string $fra, string $til, ?int $side
 	}
 	$total = [];
 	$fylker = [];
+	$punkter = [];
 	[$uker, $sider] = uketabell($start, $slutt, $side);
 	$grenser = delperioder($meldinger, $start, $slutt, $uker);
 	for ($i = 0; isset($grenser[$i + 1]); $i++) {
@@ -154,6 +155,18 @@ function beregnStatistikk(array $meldinger, string $fra, string $til, ?int $side
 			$fylker[$fylke] ??= [];
 			leggTilStatistikk($total, $dato, $rader, $bidrag, $dager);
 			leggTilStatistikk($fylker[$fylke], $dato, $rader, $bidrag, $dager);
+			// Bruk samme korrigerte bidrag i kartboblen som i fylkessummen.
+			$demorader = [];
+			foreach ($rader as $rad) {
+				$id = $rad['leverandor_id'];
+				if (isset(DEMOLEVERANDORER[$id]) && DEMOLEVERANDORER[$id]['fylke'] === $fylke) {
+					$demorader[$id][] = $rad;
+				}
+			}
+			foreach ($demorader as $id => $grunnlag) {
+				$punkter[$id] ??= ['forste_dato' => $dato];
+				leggTilStatistikk($punkter[$id], $dato, $grunnlag, [$id => $bidrag[$id]], $dager);
+			}
 			if (isset($uker[$uke])) {
 				$uker[$uke]['fylker'][$fylke] ??= [];
 				leggTilStatistikk($uker[$uke]['fylker'][$fylke], $dato, $rader, $bidrag, $dager);
@@ -168,6 +181,14 @@ function beregnStatistikk(array $meldinger, string $fra, string $til, ?int $side
 	];
 	foreach (FYLKER as $fylke) {
 		$resultat['fylker'][$fylke] = oppsummerStatistikk($fylker[$fylke] ?? []);
+		// Bare fiktive leverandører som har meldt i perioden, har kjente kartpunkter.
+		$resultat['fylker'][$fylke]['kartpunkter'] = [];
+		foreach (DEMOLEVERANDORER as $id => $punkt) {
+			if ($punkt['fylke'] === $fylke && isset($punkter[$id])) {
+				$punkt['forste_dato'] = $punkter[$id]['forste_dato'];
+				$resultat['fylker'][$fylke]['kartpunkter'][] = $punkt + oppsummerStatistikk($punkter[$id]);
+			}
+		}
 	}
 	foreach ($uker as $uke => $data) {
 		$resultat['uker'][$uke]['fra_dato'] = $data['fra_dato'];
