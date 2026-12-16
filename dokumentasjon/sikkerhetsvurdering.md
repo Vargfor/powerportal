@@ -20,6 +20,7 @@ Ved kontroll av meldinger henter serveren avsender fra økten og leser fire obli
 | En rettelse endrer en annen leverandørs tall eller feil dato | Behold avsender fra økten. Beregn rettelser bare ved uttrykkelig valg for samme avsender, fylke og dato. | T45, T52, T54 |
 | Et åpent skjema fra utprøvingen blir sendt etter overgangen | Bruk ny engangskode for lagring av utvidede meldinger. Kontroller rolle og CSRF før skriving. | T54 |
 | Historikk går tapt ved filbytte | Valider alle rader, lås skriving før åpning, synkroniser den nye filen og bevar den gamle under eget navn før byttet. | T52, T53 |
+| Demodata forveksles med innsendte anslag eller gir utilsiktet tilgang | Hold demomeldinger i egen CSV utenfor webroten. Kontroller ID og fylke, merk hver demoleverandør og behold separat kontofil. | T55–T57 |
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
 | Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27 |
 | Ugyldige søkeverdier gir misvisende resultater eller tolkes som HTML | Kontroller dato, fylke og datatype før lesing. Kod fritekst, også leverandør-ID, ved visning. | T24, T29 |
@@ -39,6 +40,8 @@ Engangskoden til skjemaet hindrer ny lagring ved dobbeltklikk eller gjentatt POS
 CSV-filen, sikkerhetskopien, låsfilen og midlertidige filer ligger i `storage/` utenfor `public/` og utelates fra Git. Ved opprettelse bruker PHP en filmaske som normalt gir eieren lese- og skrivetilgang og gruppen lesetilgang (0640). Begrens gruppen til dem som trenger tilgang. CSRF-token og engangskode lagres ikke i CSV. Sikkerhetskopien beholder originalens tilgangsrettigheter. Den beskytter ved formatbytte. Ved diskhavari kan begge filer gå tapt.
 
 **Søk.** Søk endrer ingen meldinger. Dato og fylke inngår i nettadressen og kan bli stående i nettleserhistorikken. Opplysninger om konto og økt sendes ikke som søkefelt. Leverandør-ID vises bare i resultatene etter rollekontroll. Portalen sender `Cache-Control: no-store`.
+
+**Demodata.** Opprettingsprogrammet er bare tilgjengelig fra kommandolinjen. Det skriver aldri over eksisterende filer. Demofilen ligger i `storage/`, er utelatt fra Git og har lesetilgang for webserveren. Testinstallasjonen kombinerer begge datakilder. Bruk en installasjon uten demofil ved analyse av bare innsendte meldinger. De oppgitte posisjonene er fiktive og skal ikke tolkes som kontoradresser.
 
 ## Kartside
 

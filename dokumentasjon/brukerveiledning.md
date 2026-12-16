@@ -43,9 +43,22 @@ En korrigering erstatter bare dine egne tidligere opplysninger i samme fylke på
 2. Skriv **15/12/2026** i feltet **Dato**. Du kan også bruke **Kalender** når knappen vises. Uten JavaScript skriver du skråstrekene selv. Du kan søke på både tidligere og framtidige datoer.
 3. Velg **Telemark** i **Fylke**, og trykk **Vis meldinger**. Med tastatur bruker du Tab mellom feltene, piltaster i listen og Enter på knappen.
 4. Se etter meldingen fra `leverandor01` for 14.–16. desember med høyere forbruk enn vanlig. Både første og siste dag er med. Hver melding vises separat under fylkesnavnet.
-5. Endre dato til **17/12/2026** og søk på nytt. I eksemplet er Telemark tomt. Velg **Alle fylker** og søk igjen for å finne Vestfold.
+5. Endre dato til **17/12/2026** og søk på nytt. Meldingen for 14.–16. desember er ute av perioden. Andre meldinger kan fortsatt gjelde. Velg **Alle fylker** og søk igjen for å finne Vestfold.
 
 «Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige. Hvis datoen er ugyldig, rett feltet og søk igjen. Hvis meldingene ikke kan leses, prøv igjen senere. Logg ut før du bytter konto.
+
+### Finn demomeldingene
+
+Demomeldinger vises med navn, sted og «(demodata)». De fem leverandørene har ingen egen innlogging. Du kan se dem med begge leserkontoene.
+
+| Dato | Fylke | Hva du kan se |
+|---|---|---|
+| 16/12/2026 | Telemark | Grenland Energi i Skien og Fjellstrøm på Rjukan forventer høyere forbruk. Midtmark Kraft i Bø forventer lavere. De tre har til sammen 20 000 kWh normalt og 22 000 kWh forventet den dagen. |
+| 16/12/2026 | Buskerud | Dalstrøm i Drammen og Bergdal Energi i Kongsberg har til sammen 23 000 kWh normalt og 24 450 kWh forventet. |
+| 22/12/2026 | Telemark | Fjellstrøm har korrigert meldingen for denne dagen. Sammenlign med 21. og 23. desember. |
+| 04/01/2027 | Alle fylker | Tre av de fem demoleverandørene har oppgitt kWh. De to andre har bare oppgitt forventet nivå. |
+
+Tallene i tabellen gjelder bare demomeldingene. Oversikten viser også meldinger som er sendt inn via skjemaet.
 
 ## Åpne kartet
 

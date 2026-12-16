@@ -289,3 +289,15 @@ Manglende CSRF ga 403. Manglende eller brukt engangskode ga 409. Ufullstendig ta
 **Bytte fra åpent prøveskjema.** Forventet 409 når en gammel innsending nådde ny kode. Første forsøk ga fortsatt visningen fra utprøvingen med 200 og uendret fil. Etter omstart av den isolerte PHP-prosessen med ny kode, samme økt og samme åpne skjema ga innsendingen 409 og uendret fil. Ny innsending med kWh og korrigering ga 303 og riktig rad. Årsaken til at den gamle visningen først ble levert, er ikke fastslått.
 
 **Status.** T52–T54 besto i testmiljøet. Overgang på portalens egen fil og kandidatens egen test gjenstår.
+
+## Fem fiktive leverandører
+
+Codex testet del 6 den 16. desember 2026. T55 brukte midlertidige filer, T56 en isolert HTTPS-kopi med Chromium og T57 portalens filer på serveren.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T55 · `php tester/demodata.php` | Tre leverandører i Telemark og to i Buskerud i fire uker. Ingen duplikater. Avvis feil fylke uten å overskrive filer. | 21 rader inkludert én korrigering. Telemark ga 20 000 og 22 000 kWh (+10 %) 16/12. Buskerud ga 23 000 og 24 450 kWh. Telemark hadde to dager med økning og én med nedgang i uke 52. Tre av fem oppga tall 04/01. Endret fylke ble avvist og begge filer var uendret. |
+| T56 · Begge leserkontoene | Vis demonavn, sted, dagstall og korrigering sammen med innsendte meldinger. Behold tre kontoer og separat lagring. | Begge leserne så alle fem navn med «(demodata)», også norske tegn. Korrigeringen 22/12 viste gammel og ny melding. Januar viste fem leverandører og tre tallpar. Ingen vannrett rulling ved 320 piksler eller 200 % CSS-forstørring på 640 piksler. To kjøringer bevarte både kontofil og opprinnelig CSV. Leverandøren fikk 403 ved leseroppslag og kunne sende inn uten å endre demofilen. |
+| T57 · Portalserveren | Fem punkter innenfor riktig fylke. Bevar hovedfilen, gi lesetilgang til demofilen og kombiner resultatene riktig. | Alle fem punkter lå innenfor rett fylkesflate i den lokale GeoJSON-filen. To kjøringer ga 21 demomeldinger og uendret sjekksum for de fire opprinnelige radene. Verifisert lesetillatelse for www-data på demofilen. Samlet lesing i PHP ga 25 rader. Telemark 16/12 ga fem meldinger fra fire leverandører, tre med kWh og +10 %. |
+
+**Status.** T55–T57 besto. På portalserveren gjelder en eksisterende Telemark-melding 15.–26. desember. Derfor er det ett treff 17/12. I den isolerte prøven uten denne raden var Telemark tomt 17/12. Innlogget visning på selve portalserveren og kandidatens egen gjennomgang gjenstår.

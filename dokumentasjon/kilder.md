@@ -90,6 +90,14 @@ Eldre brukerkommentarer advarer om feil tegnsett og anførselstegn. PHP 8.4.27 h
 
 [Apache HTTP Server om MultiViews](https://httpd.apache.org/docs/2.4/content-negotiation.html#multiviews) beskriver hvordan serveren kan velge en fil med samme grunnnavn som den forespurte adressen. I [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side) bekreftet både `Content-Location` og sjekksummen hvilken fil portalserveren leverte.
 
+## Fiktive leverandører 16. desember 2026
+
+Navn, steder og tallene for 16. desember kommer fra [statistikkplanen](planer/2026-12-16-dag-04-statistikk.md). Codex laget resten av de fiktive anslagene, ID-ene og de omtrentlige visningspunktene. Ingen virkelige måledata eller kontoradresser ble hentet. Punktene ble kontrollert mot [det lokale fylkesutvalget fra Kartverket via robhop under CC BY 4.0](#fylkesgrenser). Se [T55–T57](testlogg.md#fem-fiktive-leverandører).
+
+Codex gjennomgikk PHP-manualen og brukerkommentarene for oppretting og lesing. Samme prinsipper for [filskriving og harde lenker](#lagring-av-kwh-og-korrigeringer-16-desember-2026) gjelder her. Registrene bruker faste stier. [is_file](https://www.php.net/manual/en/function.is-file.php) kan ifølge brukerkommentarer gi negativt svar ved manglende mappetilgang. [scandir](https://www.php.net/manual/en/function.scandir.php) brukes derfor til å bekrefte fravær. [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php) brukes ved visning av navn og sted. Brukerkommentarer peker på tegnsett. T56 kontrollerte norske tegn i navn og sted.
+
+Testen følger prosjektets mønster med [sys_get_temp_dir](https://www.php.net/manual/en/function.sys-get-temp-dir.php), [mkdir](https://www.php.net/manual/en/function.mkdir.php), [define](https://www.php.net/manual/en/function.define.php) og [rmdir](https://www.php.net/manual/en/function.rmdir.php). Brukerkommentarene om skilletegn, navnerom og rydding er relevante. Testen angir mappeskillet selv, setter konstanten i Gimles navnerom og rydder bare sine to kjente filer. [file_put_contents](https://www.php.net/manual/en/function.file-put-contents.php) og [file_get_contents](https://www.php.net/manual/en/function.file-get-contents.php) brukes bare i testmappen for å lage og sammenligne filer.
+
 ## Lagring av kWh og korrigeringer 16. desember 2026
 
 Codex gjennomgikk PHP-manualen og «User Contributed Notes» for overgangen fra fem til åtte felt. Tidligere gjennomgang av CSV-lesing og fillåser gjelder også her. Utgangspunktet var PHP 8.4.27 på Linux. Se [T52–T54](testlogg.md#lagring-av-kwh-og-korrigeringer).

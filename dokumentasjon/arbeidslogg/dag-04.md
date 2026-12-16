@@ -151,3 +151,17 @@
 **Faktisk.** Alle fire PHP-testprogrammer, syntakskontroller og Git-kontroll besto. Tolv samtidige skrivere ga tolv nye rader og én identisk kopi av den gamle filen. Tre simulerte feil før filbytte lot originalen stå urørt. Begge lesere så rettelsen bare på den valgte dagen. Testene brukte isolerte filer og kontoer. Codex oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, testlogg og kilder.
 
 **Gjenstår.** Kandidatens egen kontroll er ikke registrert. Portalens egen CSV ble ikke endret av testene. Den konverteres ved neste gyldige innsending hvis den har fem kolonner. Neste del er fem fiktive leverandører uten nye innlogginger, deretter statistikksiden. Kartarbeidet venter til statistikksiden er testet.
+
+### Statistikk del 6 – Fem fiktive leverandører
+
+**Kandidatens valg 16. desember 2026.** Tre fiktive leverandører i Telemark og to i Buskerud skal gi grunnlag for sammenligning på tvers av uker og senere kartvisning. Behold de tre eksisterende innloggingene.
+
+**Codex, `c71fa17`.** La inn fem navn, ID-er, steder og omtrentlige punkter i `lib/leverandorer.php`. Laget 21 fiktive meldinger for uke 50–52 og uke 1 i `cli/demodata.php`. Opprettet en separat, Git-ignorert `storage/demomeldinger.csv` med `cli/opprett-demomeldinger.php` for å bevare innsendte data. `lib/lagring.php` leser begge kildene før kandidatens uendrede datofilter. `template/oversikt.php` merker leverandørene med navn, sted og «(demodata)».
+
+**Problemer og løsninger.** En tidligere melding dekker Telemark fra 15. til 26. desember. Beholdt meldingen og dokumenterte hvorfor 17. desember har treff på serveren. Webserveren kjører med en annen bruker enn den som opprettet filen. Codex ga `www-data` egen lesetilgang til den nye demofilen og kontrollerte tilgangslisten. Sandkassen startet ikke ved flere kontroller. De ble kjørt med godkjent tilgang utenfor den.
+
+**Forventet.** To kjøringer skal gi samme 21 demomeldinger uten endringer i hovedfil eller kontoer. De tre i Telemark skal gi +10 % 16. desember. I januar skal tre av fem oppgi kWh.
+
+**Faktisk.** [T55–T57](../testlogg.md#fem-fiktive-leverandører) besto. Portalens fire tidligere meldinger ble bevart. Samlet lesing av 25 meldinger ga 20 000 mot 22 000 kWh i Telemark 16/12. Tre av fire rapporterende leverandører der hadde oppgitt tall. Begge leserkontoene ble prøvd i en isolert kopi. Alle fem PHP-testprogrammer, inkludert nye `tester/demodata.php`, og syntakskontrollene besto. Codex oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, kilder og testlogg.
+
+**Gjenstår.** Kandidatens egen gjennomgang er ikke registrert. Neste del er statistikksiden med periodevalg og uketabell. Kartet venter fortsatt.

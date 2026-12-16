@@ -88,13 +88,21 @@ Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og a
 
 ## Lesing av meldinger
 
-`lesMeldinger()` i `lib/lagring.php` bruker fylkene og endringene fra `lib/melding.php`. Funksjonen returnerer én liste i filrekkefølge. Hver rad har de åtte kolonnenavnene som nøkler. Periodene beholder CSV-formatet.
+`lesMeldinger()` i `lib/lagring.php` kombinerer innsendte meldinger og eventuelle demomeldinger. Rekkefølgen i hver fil beholdes. Hver rad har de åtte kolonnenavnene som nøkler. Periodene beholder CSV-formatet.
 
 Meldingsoversikten viser innrapporterte dagstall når de finnes. `sisteKorrigeringer()` finner siste korrigering per leverandør etter avgrensning til én dato og ett fylke. Tidligere meldinger fra samme leverandør får teksten «Erstattet for valgt dato». De vises fortsatt som historikk.
 
 Før første innsending, ved tom fil eller ved bare korrekt overskrift er listen tom. Funksjonen åpner en eksisterende fil i lesemodus og tar delt lås uten venting. Den kontrollerer overskrift, avsluttende linjeskift, felter og at lesingen nådde hele filens lengde. Ved feil forkastes alle radene. Låsen frigis når filen lukkes.
 
 Ruten kontrollerer rollen før lesing. Den håndterer både `RuntimeException` og `ErrorException` med HTTP 503 og en generell beskjed. Ved gjentatte feil kontrolleres lås, lesetilgang og filformat. Kjør `php tester/lagring.php` for å prøve lesing og skriving i en isolert mappe.
+
+### Fiktive leverandører og demodata
+
+`lib/leverandorer.php` gir hver demoleverandør en egen ID, navn, fylke, sted og et omtrentlig punkt til senere kartbruk. Innlogging er uavhengig av dette registeret. `cli/demodata.php` definerer fem meldinger i hver av periodene 7.–9., 14.–16. og 21.–23. desember 2026 og 4.–6. januar 2027. Fjellstrøm korrigerer 22. desember uten kWh. Til sammen blir det 21 meldinger.
+
+Kjør `php cli/opprett-demomeldinger.php` fra prosjektroten på en ny testinstallasjon. Programmet kontrollerer radene og skriver en låst midlertidig fil i `storage/`. Etter synkronisering gjør en hard lenke den komplette filen tilgjengelig som `storage/demomeldinger.csv`. Kjøring på nytt godtar samme meldinger og stopper ved avvik. Programmet endrer verken `meldinger.csv` eller kontofil. PHP-prosessen må ha lesetilgang til demofilen. På portalserveren har brukeren `www-data` en egen lesetillatelse på den opprettede filen.
+
+`lesMeldingsfil()` bruker de samme kontrollene for begge filene. Demomeldinger sjekkes i tillegg mot ID og fylke i registeret. En ugyldig fil gir lesefeil. Uten demofil brukes bare vanlige meldinger. Det er bare `meldinger.csv` som skrives ved innsending fra en leverandør. Kjør `php tester/demodata.php` for en isolert kontroll av opprettelse, filskille og statistikk.
 
 ## Søke etter meldinger
 
@@ -122,7 +130,7 @@ Unngå offentlige filer med samme grunnnavn som en rute. Apache med MultiViews k
 
 ### Videre arbeid med fylker og meldinger
 
-I senere deler skal kartet bruke det samme grupperte resultatet som tekstlisten. Fylkesgrensene skal kunne velges også ved null treff. Hver melding i utvalget skal få én markør.
+Ifølge [revidert plan](planer/2026-12-16-dag-04-statistikk-v2.md) skal kartet flyttes til statistikksiden og vise dager med meldt økning. Leverandørpunktene er klargjort i `lib/leverandorer.php`. Markørene skal vises etter valg av fylke i en senere del.
 
 CSV inneholder bare fylke som sted. Codex har kontrollert følgende visningspunkter mot [fylkesgrensene](kilder.md#fylkesgrenser). Leaflet bruker breddegrad først for markører. GeoJSON lagrer lengdegrad først.
 
