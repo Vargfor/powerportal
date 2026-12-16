@@ -73,10 +73,13 @@ Hver dato telles én gang per meldt nivå. To meldinger om økning samme dato gi
 
 ## Åpne kartet
 
-Kartet vises automatisk til høyre for meldingene. På smale skjermer finner du kartet under meldingene. Velg dato og fylke og trykk **Vis meldinger** for å oppdatere listen.
+På **Statistikk** finner du kartet ved siden av diagrammet. På smale skjermer står diagrammet under kartet. Begge gjelder perioden du sist hentet med **Vis statistikk**.
 
-Dra kartet for å flytte det. Bruk **+** og **−** for å zoome. Med tastatur kan du bruke Tab til kartet, piltastene for å flytte det og pluss og minus for å zoome. Hvis kartet mangler, kan du fortsatt søke og lese meldingene på samme side.
+1. Velg **Alle fylker** og hent perioden 14.–20. desember 2026. Tallene i sirklene viser antall dager med meldt økning. I Vestfold betyr 0 at det finnes meldinger, men ingen dager med økning. En strek betyr ingen meldinger.
+2. Klikk på Telemark eller tallet i fylket. Med tastatur kan du bruke Tab og Enter på tallet eller fylkesnavnet i diagrammet. Kartet zoomer inn. Perioden beholdes mens sammendrag, diagram og uketabell avgrenses til Telemark.
+3. Velg et punkt eller søk etter **Grenland** og trykk Enter. Du får antall meldinger, forbruk og avvik for den fiktive leverandøren. En gruppe merket «stk.» samler flere punkter. Lenken i detaljene åpner alle fylkets meldinger den første dagen leverandøren har en melding i perioden.
+4. Velg **Hele Norge** for å se alle 15 fylker. Knappen endrer bare utsnittet. Bruk **Vis alle fylker** i diagrammet for å fjerne fylkesfilteret. Buskerud, Telemark og Vestfold er de tre fylkene med rapportering.
 
-De mørke linjene viser grensene til Buskerud, Telemark og Vestfold. Når du zoomer langt ut, skjules fylkesnavnene for å unngå at de overlapper. Zoom inn for å vise navnene igjen.
+Blått betyr lavere forventet forbruk, grønt 0 % avvik og oransje høyere. Den mørkere nyansen betyr minst 10 % avvik i den retningen. Hvitt med stiplet grense betyr at prosenten mangler. Les årsaken og de nøyaktige tallene i diagrammet. Grått skiller områder uten meldinger fra områdene utenfor rapporteringen.
 
-Alle tre fylker vises også når søket er tomt. Bruk feltet **Fylke** for å velge fylke og les meldingene i listen. Fylkene er foreløpig ikke klikkbare. Hvis grensene mangler, kan du fortsatt bruke bakgrunnskartet og listen.
+Søylene starter på null og bruker samme skala i hele diagrammet. Manglende kWh vises uten søyler. Du kan bruke skjemaet, diagrammet, leverandørlisten og uketabellen selv om kartet ikke lastes. Bare de fem demoleverandørene har kartpunkter. Andre meldinger inngår fortsatt i statistikken.

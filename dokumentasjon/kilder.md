@@ -50,11 +50,11 @@ Kandidaten foreslo [robhop/fylker-og-kommuner](https://github.com/robhop/fylker-
 
 16. desember hentet Codex [Fylker-S.geojson](https://github.com/robhop/fylker-og-kommuner/blob/main/Fylker-S.geojson). [Råfilen](https://raw.githubusercontent.com/robhop/fylker-og-kommuner/main/Fylker-S.geojson) hadde samme SHA-256 som i del 1, `3f5c0219f5813e064eb937d11477f27b91107dc2969ac724ce0728522f7f3af5`.
 
-Det [lokale utvalget](../public/fylkesgrenser.geojson) beholder objektene med fylkesnummer 33, 39 og 40 med uendrede koordinater. Kilde og lisens ble lagt til i samlingen. Lokal SHA-256 er `24a0741f7eb2debe1fc31dcaa630aabe4bf486f311219b09266c920621980f53`. Under kartet står «© Kartverket via [robhop](https://github.com/robhop/fylker-og-kommuner) · Utvalg av tre fylker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no)».
+Det tidligere utvalget i del 3 beholdt objektene med fylkesnummer 33, 39 og 40 med uendrede koordinater. Kilde og lisens ble lagt til i samlingen. Lokal SHA-256 var `24a0741f7eb2debe1fc31dcaa630aabe4bf486f311219b09266c920621980f53`. Under kartet sto «© Kartverket via [robhop](https://github.com/robhop/fylker-og-kommuner) · Utvalg av tre fylker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no)».
 
 ### Bakgrunnskart
 
-Kartet viser [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) med lenke til opplysningene om ODbL. Krediteringen ble kontrollert ved forstørring og på mobilbredde.
+Bakgrunnskartet i del 2 og 3 viste [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) med lenke til opplysningene om ODbL. Krediteringen ble kontrollert ved forstørring og på mobilbredde.
 
 [Vilkårene for standardflisene](https://operations.osmfoundation.org/policies/tiles/) gjelder i tillegg til datalisensen. Bruk `https://tile.openstreetmap.org/{z}/{x}/{y}.png` for det synlige utsnittet, gyldig Referer og vanlig nettleserlagring etter HTTP-hodene. Unngå forhåndshenting og massenedlasting. Tjenesten gir ingen tilgjengelighetsgaranti.
 
@@ -64,7 +64,7 @@ Kartet viser [© OpenStreetMap contributors](https://www.openstreetmap.org/copyr
 |---|---|---|
 | [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) | Kandidatens valg for kart, GeoJSON og markører | [BSD-2-Clause](https://unpkg.com/leaflet@1.9.4/LICENSE), Volodymyr Agafonkin og CloudMade |
 | [Leaflet.PinSearch 1.0.5](https://github.com/MokahalA/Leaflet.PinSearch) | Kandidatens valg for søk. Codex låser versjonen som den oppgitte lenken leverte. | [MIT](https://unpkg.com/leaflet.pinsearch@1.0.5/LICENSE), Ahmad El Mokahal |
-| [Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster/tree/v1.5.3) | Codex foreslår én gruppe per fylke for sammenfallende markører | [MIT](https://unpkg.com/leaflet.markercluster@1.5.3/MIT-LICENCE.txt), David Leaver |
+| [Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster/tree/v1.5.3) | Grupperer nærliggende punkter i valgt fylke | [MIT](https://unpkg.com/leaflet.markercluster@1.5.3/MIT-LICENCE.txt), David Leaver |
 
 Behold opphavsrettsmerknader, fullstendige lisensvilkår og ansvarsfraskrivelser ved distribusjon av bibliotekene. Tabellen viser de kontrollerte filene på UNPKG. Sjekksummene gjelder de eksakte filene og kan brukes med `integrity` og `crossorigin="anonymous"`.
 
@@ -129,3 +129,11 @@ Tellereglene kommer fra [kandidatens reviderte plan](planer/2026-12-16-dag-04-st
 - [count](https://www.php.net/manual/en/function.count.php) teller elementer i flate tabeller med unike nøkler. Vi unngår rekursiv telling og sender tom tabell ved manglende verdier. [round](https://www.php.net/manual/en/function.round.php) avrunder bare prosent. Brukere omtaler presisjon og negativ null. Hele Wh reduserer avrundingsfeil ved summering. Svært store datasett og visning av svært små negative prosenter er ikke testet.
 - [isset](https://www.php.net/manual/en/function.isset.php) og [array_key_exists](https://www.php.net/manual/en/function.array-key-exists.php) skiller mellom null og manglende nøkkel på ulik måte. Dette trekkes også frem i brukerkommentarene. Testene krever at resultatnøkkelen finnes selv når prosent er `null`. Tallet 0 er en gyldig mengde.
 - [is_file](https://www.php.net/manual/en/function.is-file.php) og [exit](https://www.php.net/manual/en/function.exit.php) brukes i testprogrammet før beregningsfilen lastes. Kommentarer om tilgang til overordnet mappe og avslutning før opprydding er relevante ved feilsøking. Testen bruker en lokal filsti og avslutter før noen filer åpnes for skriving. Manglende tilgang kan også gi negativ filsjekk.
+
+### Kart og diagram i del 8
+
+Den [lokale filen](../public/fylkesgrenser.geojson) bruker nå alle 15 objektene fra [Fylker-S](https://github.com/robhop/fylker-og-kommuner/blob/main/Fylker-S.geojson) med samme råfilkontroll som over. Codex kontrollerte at alle objekter og koordinater var identiske etter komprimering av mellomrom og tillegg av kilde og lisens. Ny lokal SHA-256 er `b4bf8cb1a03d1e55226fd29b9ef525c0a7cf43c36c7570aba77f40932ae6ca21`. Kartet krediterer Kartverket via robhop under CC BY 4.0. Ingen bakgrunnsfliser hentes i del 8.
+
+[Leaflet](https://leafletjs.com/reference-1.9.4.html) viser fylkesflater og punkter. [MarkerCluster](https://github.com/Leaflet/Leaflet.markercluster/blob/v1.5.3/src/MarkerClusterGroup.js) åpner en gruppe ved søk. [PinSearch 1.0.5](https://unpkg.com/leaflet.pinsearch@1.0.5/src/Leaflet.PinSearch.js) leser titler ved oppstart og lytter etter tastetrykk i hele dokumentet. Prosjektet oppgir alle titlene i fylket, begrenser tastene til søkefeltet og bruker egen stil. Se [programvare og lisenser](#programvare).
+
+Codex leste beskrivelse og «User Contributed Notes» for [max](https://www.php.net/manual/en/function.max.php). Manualen beskriver hvordan ulike typer sammenlignes. Brukere peker på overraskende resultater ved nullverdier og tekst. Diagrammet sammenligner bare tall og hopper over manglende par. Når største verdi er null, brukes null bredde uten divisjon. [T62–T65](testlogg.md#kart-og-diagram-på-statistikksiden) omfatter manglende verdier, null normalforbruk og norsk tallvisning i PHP 8.4.27.

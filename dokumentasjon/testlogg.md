@@ -314,3 +314,17 @@ Codex testet 16. desember 2026 med PHP 8.4.27 og Chromium. Innloggede nettleserp
 | T61 · Portalserver | Beskyttet rute og riktig stilark. Beregningen skal også telle de ekstra ordinære meldingene på serveren. | Ruten ga 303 uten innlogging og stilarket var identisk med den lokale filen. Lesing av serverens CSV-filer i PHP ga fem meldinger for Telemark 16/12, hvorav tre fra demoleverandører. 14.–20/12 ga sju dager med økning, tre dager med tall og 60 000 mot 66 000 kWh. For alle fylker 04.–06/01 ble det +6,82 %. |
 
 **Status.** T58–T61 og de fem PHP-testprogrammene besto. Innlogget gjennomgang på selve portalserveren og kandidatens egen testing gjenstår.
+
+## Kart og diagram på statistikksiden
+
+Codex testet 16. desember 2026 med PHP 8.4.27 og Chromium i den isolerte HTTPS-kopien fra T59. Kartet er nå et analyseverktøy. T62–T65 erstatter de tidligere målene for T36–T38 om et kart med enkeltmeldinger. T66 gjelder portalserveren.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T62 · Periode og fylkesvalg | Uke 51 skal gi skissens summer. Klikk på flate eller tall og Enter på fylkestall skal beholde datoene. | 14.–20/12 viste 129 000 og 139 350 kWh, +10 350 kWh og +8,02 %. 15 fylkesflater ble tegnet. Sirklene viste 3, 3 og 0 for Buskerud, Telemark og Vestfold. Valg av Telemark beholdt datoene og viste bare Telemark i diagram og tabell med 60 000 og 66 000 kWh. Buskerud ga 69 000 og 73 350 kWh. Begge lesere åpnet Telemark fra kartet i januar. |
+| T63 · Punkter og søk | Tre og to separate punkter i de respektive fylkene. En gruppe skal kunne åpnes med søk. Korrigering uten kWh skal fjerne tidligere tall den dagen. | Telemark viste tre og Buskerud to. «Hele Norge» samlet punktene i valgt fylke. Enter åpnet Fjellstrøm fra gruppen. Musevalg av Grenland Energi viste 30 000 og 36 000 kWh og +20 %. Lenken åpnet Telemark 14/12. PHP-testen fant to meldinger og ingen kWh for Fjellstrøm 22/12. |
+| T64 · Datamangler og avvik | Skille mellom ingen meldinger, ingen økning, 0 % og manglende prosent. | 17/12 viste strek i Telemark og Buskerud, 0 i Vestfold. Telemark manglet punkter og uketabell. Vestfold viste nedgang uten kWh. Telemark fikk fargen for 0 % den 22/12. 04/01 fikk Buskerud blå og Telemark mørk oransje flate. Normalforbruk 0 og forventet 500,125 kWh ga «Kan ikke beregnes». |
+| T65 · Tilgang og reservevisning | Begge lesere skal kunne veksle mellom én dag og meldinger. Ugyldige søk og andre roller skal avvises. Tekst og diagram skal fungere uten kart. | Begge lesere fikk 20 000 og 22 000 kWh i Telemark 16/12 og fire meldinger uten kart i kopien. Eldre kartlenke beholdt dagen. Uinnlogget fikk 303, leverandør 403, ugyldige søk 422 og skadet CSV 503. Skjema uten JavaScript, blokkert UNPKG, manglende GeoJSON og enkeltpunkter uten tilleggsbiblioteker fungerte. Eksterne kall gikk bare til UNPKG uten henvisningsadresse. Ingen vannrett siderulling ved 320–1280 piksler eller 200 % CSS-forstørring fra 640 piksler. |
+| T66 · Portalserver | Beskytt tre ruter, lever oppdaterte filer og behold eksisterende meldinger i analysen. | Alle tre rutene ga 303 uten innlogging. Begge berørte stilark, kartfil og lokalt skript var identiske med prosjektfilene. PHP-lesing av portalens data for 14.–20/12 ga åtte meldinger og samme kWh-summer som T62. Telemark hadde fem meldinger, sju dager med økning og tre med kWh på grunn av den ekstra meldingen i T61. |
+
+**Status.** T62–T66 og fem PHP-testprogrammer besto. Skjermleser, nettleserens egen zoom, innlogget visning på portalserveren og kandidatens egen gjennomgang gjenstår.

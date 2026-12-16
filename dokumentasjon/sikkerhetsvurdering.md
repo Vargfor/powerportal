@@ -51,12 +51,11 @@ CSV-filen, sikkerhetskopien, låsfilen og midlertidige filer ligger i `storage/`
 
 ## Kartside
 
-Begge leserrutene kontrollerer rolle og søkeverdier før meldinger vises. Kartet lastes automatisk etter vellykket lesing, også ved null treff. Det betyr at eksterne ressurser nå hentes når leseren åpner oversikten. Filnavnene er endret etter at serveren leverte et offentlig stilark ved oppslag på `kart`. Den observerte responsen inneholdt bare CSS. Se [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side).
+`statistikk` og den eldre adressen `kart` krever leserrolle og validerer periode og fylke på serveren. Ugyldig søk eller lesefeil gir ingen kartdata. Bare disse sidene bruker eksterne kartbiblioteker. [T62–T66](testlogg.md#kart-og-diagram-på-statistikksiden) dekker rolle, nettverk og bortfall.
 
-- UNPKG og flistjenesten kan se nettleserens IP-adresse. Flisene røper også kartutsnittet. `strict-origin-when-cross-origin` begrenser henvisningen til nettstedets opprinnelse. I [T41](testlogg.md#t41--bakgrunnskart) inneholdt eksterne henvisninger verken sti eller søkevalg.
-- Tredjepartsskript på siden kan lese synlige meldinger. Leaflets skript og stilark bruker [fast versjon og sjekksummer](kilder.md#programvare). Disse kontrollerer at filene er uendret. Ved bortfall av kartet er meldingene fortsatt tilgjengelige på samme side.
-- Den offentlige GeoJSON-filen inneholder bare fylkesdata, kilde og lisens. Den hentes lokalt uten søkeparametre. Skriptet godtar bare de tre avtalte fylkesnavnene før Leaflet viser dem. Ved feil i utvalget eller manglende fil får leseren en beskjed. Se [T43](testlogg.md#t43--fylkesgrenser).
-- Ved tilkobling av meldinger må dataene fortsatt holdes adskilt fra offentlig GeoJSON. Bruk tekstnoder i kartbobler og søkeresultater. Kjør markørsøket lokalt og kontroller nettverkstrafikken på nytt med fiktive meldinger.
+- UNPKG mottar IP-adressen ved henting. `Referrer-Policy: no-referrer` hindrer at søkeadressen sendes i henvisningen. Lokale vektorflater erstatter bakgrunnsfliser. Kartutsnitt og leverandørsøk behandles i nettleseren.
+- Eksterne skript kan lese innhold på statistikksiden. [Versjoner og sjekksummer](kilder.md#programvare) er låst med SRI og anonym CORS. Kontroller kode og lisens ved oppgradering. Hvis ressursene faller bort, finnes fylkeslenker og tall i HTML.
+- Offentlig GeoJSON inneholder bare geografi og kildeinformasjon. Den beskyttede HTML-siden inneholder fylkessummer for de tre valgbare fylkene og eventuelle kartdetaljer for valgte demoleverandører. Ingen ordinære kontoer får kartpunkt. Kartet bruker tekstnoder og kopier av serverens HTML-kodede detaljer. En lenke til meldinger krever ny tilgangskontroll.
 
 ## Før bruk av reelle data
 

@@ -179,3 +179,17 @@
 **Faktisk.** [T58–T61](../testlogg.md#statistikksiden) besto. 30 sammenligningsperioder ga samme tall som den tidligere daglige beregningen. Begge testlesere fikk forventet resultat i HTTPS-kopien. På serveren ga de eksisterende filene fem meldinger i Telemark 16/12. I hele uke 51 hadde sju dager meldt økning og tre dager kWh. Alle fem PHP-testprogrammer besto, inkludert utvidet `tester/statistikk.php`. Codex oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, testlogg og kilder.
 
 **Gjenstår.** Kandidatens egen gjennomgang og innlogget visning på selve portalserveren er ikke registrert. Kartet ligger fortsatt ved meldingsoversikten. Flytting og fylkestall hører til del 8.
+
+### Statistikk del 8 – Kart og diagram i samme analyse
+
+**Kandidatens valg 16. desember 2026.** Den opprinnelige planen la kartet ved meldingsoversikten. Etter kundens endringsbestilling vurderte kandidaten kartet som mer nyttig til geografisk analyse sammen med statistikken. Dette skiller innrapporterte meldinger fra analysen, reduserer navigasjon og unngår dobbelt funksjonalitet. Kandidaten ønsket filter ved fylkesklikk, tydelig datadekning, farger etter prosent, norsk tallformat og mobilvisning. Se [første plan](../planer/2026-12-16-dag-04-statistikk.md) og [revisjon 2](../planer/2026-12-16-dag-04-statistikk-v2.md).
+
+**Codex, `0558a41`.** Flyttet kartet etter at beregningene og statistikksiden var testet. Oppdaterte `public/index.php`, `lib/statistikk.php`, `lib/statistikkside.php`, `template/statistikk.php`, `template/oversikt.php`, `template/kart.php` og ny `template/diagram.php`. Oppdaterte `public/fylkesgrenser.geojson`, `public/leserkart.js`, `public/leserkart.css`, ny `public/meldingsliste.css` og `tester/demodata.php`. Beholdt kandidatens datofilter, meldinger og kontoer uendret. Oppdaterte systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder og testlogg.
+
+**Valg og problemer.** Codex valgte lokale vektorflater uten bakgrunnsfliser, standardutsnitt rundt de tre rapporterende fylkene og egen knapp for alle 15. Etter første skjermkontroll fikk avvik fra og med 10 % i begge retninger en mørkere nyanse. Grensen er en visuell inndeling. Kartets tall viser unike dager med økning. Nære leverandører grupperes først etter fylkesvalg. PinSearch fikk begrenset tastaturstyring til søkefeltet. På 320 piksler lå kartboblen tett på zoomkontrollene. Økt avstand og ny skjermkontroll løste det.
+
+**Forventet.** Ett fylkesvalg skal bevare perioden, filtrere hele analysen og vise rapporterende demoleverandører. Eksempeluka skal gi 129 000 mot 139 350 kWh. Manglende grunnlag må være forståelig uten farge eller kart.
+
+**Faktisk.** [T62–T66](../testlogg.md#kart-og-diagram-på-statistikksiden) besto. Begge lesere åpnet kartet i HTTPS-kopien. Testkopien og portalens filer ga +10 350 kWh og +8,02 %. Den ekstra meldingen uten kWh på serveren ga sju dager med økning i Telemark mot tre i kopien. Fem PHP-testprogrammer, syntakskontroller og Git-kontroll besto.
+
+**Gjenstår.** Kandidatens egen gjennomgang er ikke registrert. Innlogget prøve på portalserveren, skjermleser og nettleserens egen zoom gjenstår.

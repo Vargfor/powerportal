@@ -19,9 +19,9 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 |---|---|---|
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
 | `leverandor` | GET og POST | Vis skjema eller valider og lagre en melding for innlogget leverandør |
-| `oversikt` | GET og HEAD | Meldingsoversikt med kart for `fornybar01` og `statlig01` |
-| `statistikk` | GET og HEAD | Periode, fylke, oppsummering og uketabell for de samme leserkontoene |
-| `kart` | GET og HEAD | Eldre lenker gir samme visning og søkevalg som `oversikt` |
+| `oversikt` | GET og HEAD | Meldingsoversikt for `fornybar01` og `statlig01` |
+| `statistikk` | GET og HEAD | Periode, fylke, oppsummering, kart, diagram og uketabell for de samme leserkontoene |
+| `kart` | GET og HEAD | Eldre kartlenker åpner statistikk med samme dato og fylke |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
 Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Bare leverandøren får sende inn meldinger. Begge leserkontoene har samme søkemuligheter.
@@ -106,7 +106,7 @@ Ruten kontrollerer rollen før lesing. Den håndterer både `RuntimeException` o
 
 ### Fiktive leverandører og demodata
 
-`lib/leverandorer.php` gir hver demoleverandør en egen ID, navn, fylke, sted og et omtrentlig punkt til senere kartbruk. Innlogging er uavhengig av dette registeret. `cli/demodata.php` definerer fem meldinger i hver av periodene 7.–9., 14.–16. og 21.–23. desember 2026 og 4.–6. januar 2027. Fjellstrøm korrigerer 22. desember uten kWh. Til sammen blir det 21 meldinger.
+`lib/leverandorer.php` gir hver demoleverandør en egen ID, navn, fylke, sted og et omtrentlig punkt i kartet. Innlogging er uavhengig av dette registeret. `cli/demodata.php` definerer fem meldinger i hver av periodene 7.–9., 14.–16. og 21.–23. desember 2026 og 4.–6. januar 2027. Fjellstrøm korrigerer 22. desember uten kWh. Til sammen blir det 21 meldinger.
 
 Kjør `php cli/opprett-demomeldinger.php` fra prosjektroten på en ny testinstallasjon. Programmet kontrollerer radene og skriver en låst midlertidig fil i `storage/`. Etter synkronisering gjør en hard lenke den komplette filen tilgjengelig som `storage/demomeldinger.csv`. Kjøring på nytt godtar samme meldinger og stopper ved avvik. Programmet endrer verken `meldinger.csv` eller kontofil. PHP-prosessen må ha lesetilgang til demofilen. På portalserveren har brukeren `www-data` en egen lesetillatelse på den opprettede filen.
 
@@ -126,21 +126,13 @@ Skriv en kort kommentar på bokmål rett over hver funksjon i prosjektets PHP- o
 
 ## Kartside
 
-Kandidaten endret [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) etter del 2. Rutene `oversikt` og `kart` bruker samme søk og mal. Ved vellykket lesing inkluderer `template/oversikt.php` kartet fra `template/kart.php`, også når søkeresultatet er tomt. Ved feltfeil eller lesefeil vises feilmeldingen uten kart.
+Etter endringsbestillingen valgte kandidaten å samle geografisk analyse og statistikk på samme side. [Revidert plan](planer/2026-12-16-dag-04-statistikk-v2.md) beskriver tellereglene. Meldingsoversikten viser enkeltmeldinger og laster bare det lokale stilarket `meldingsliste.css` i tillegg til felles utforming. Eldre lenker til `kart` går gjennom samme rollekontroll og visning som `statistikk`. Parameteren `dato` brukes da som både start og slutt.
 
-`public/leserkart.css` plasserer kartet til høyre med 42 % av bredden når innholdet har minst 48 rem tilgjengelig. Ellers følger kartet etter meldingene. `public/leserkart.js` viser bakgrunnskartet med Leaflet 1.9.4 og OpenStreetMap. Startutsnittet dekker de tre fylkene med yttergrenser avrundet utover fra Fylker-S.
+Et gyldig søk med vellykket lesing viser fire nøkkeltall, dekning, kart og diagram. Uketabellen vises ved treff. `template/diagram.php` lager fylkeslenker med `statistikkLenke()`, validerte datoer og første tabellside. Kartet bruker de samme lenkene og dagstallene. Et fylkesvalg oppdaterer hele utvalget på serveren. Fylkene i kartet beholder fargene for samme periode for å gjøre det mulig å sammenligne og bytte. Ved nytt søk regnes alle tall på nytt. Søylenes bredde bygger på den største synlige verdien. Alle starter på null, også ved normalforbruk lik null. Tomme verdier tegnes uten søyle.
 
-I del 3 henter `visFylker()` [lokale fylkesgrenser](../public/fylkesgrenser.geojson) fra samme mappe som skriptet. Den kontrollerer at alle tre fylkesnavnene forekommer én gang hver og at hvert fylke har en MultiPolygon med gyldig utstrekning. Leaflet tegner fylkene som ett kartlag uten klikk. Navnene skjules under zoomnivå 6. Laget er uavhengig av valgt fylke, dato og antall treff.
+`public/leserkart.js` leser [15 fylkesgrenser](../public/fylkesgrenser.geojson) og kontrollerer antall, unike navn, Polygon eller MultiPolygon, utstrekning og at de tre valgbare fylkene finnes. Kartet bruker Leaflet 1.9.4 med lokale vektorflater. Startutsnittet er rapporteringsområdet eller valgt fylke. «Hele Norge» endrer bare utsnittet. Tallene skjules under zoomnivå 5,5 og erstattes av leverandørpunkter etter fylkesvalg. Tomt fylke får strek, meldt forbruk uten økning får 0. Fargene følger avrundet prosent med skille ved −10 %, 0 % og +10 %. Se [kilde og lisens](kilder.md#fylkesgrenser).
 
-Ved feil vises en egen beskjed uten å avbryte bakgrunnskartet eller tekstlisten. Ved oppdatering av grensene må [kilde, utvalg og sjekksummer](kilder.md#fylkesgrenser) kontrolleres på nytt. Se [T43](testlogg.md#t43--fylkesgrenser).
-
-Unngå offentlige filer med samme grunnnavn som en rute. Apache med MultiViews kunne velge `kart.css` ved oppslag på `kart` før Gimle behandlet forespørselen. Kontroller rutene på portalserveren i tillegg til den isolerte testkopien. Se [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side).
-
-### Videre arbeid med fylker og meldinger
-
-Ifølge [revidert plan](planer/2026-12-16-dag-04-statistikk-v2.md) skal kartet flyttes til statistikksiden og vise dager med meldt økning. Leverandørpunktene er klargjort i `lib/leverandorer.php`. Markørene skal vises etter valg av fylke i en senere del.
-
-CSV inneholder bare fylke som sted. Codex har kontrollert følgende visningspunkter mot [fylkesgrensene](kilder.md#fylkesgrenser). Leaflet bruker breddegrad først for markører. GeoJSON lagrer lengdegrad først.
+`beregnStatistikk()` gjenbruker bidragene etter korrigering for hver delperiode i `kartpunkter`. Fylkets punkter inneholder bare registrerte demoleverandører med treff. Antall meldinger inkluderer erstattede meldinger. Forbruket i boblen og tekstlisten er summert for dager med kWh. Lenken til meldinger gjelder fylket på første treffdato i utvalget. Koordinatene for leverandører i `lib/leverandorer.php` er omtrentlige. Følgende punkter viser fylkestallene i Leaflets rekkefølge.
 
 | Fylke | Nummer | Breddegrad | Lengdegrad |
 |---|---|---:|---:|
@@ -148,7 +140,9 @@ CSV inneholder bare fylke som sted. Codex har kontrollert følgende visningspunk
 | Telemark | 40 | 59,50 | 8,60 |
 | Vestfold | 39 | 59,30 | 10,16 |
 
-Bruk en egen markørgruppe per fylke slik at zoom aldri slår sammen ulike fylker. [PinSearch](https://unpkg.com/leaflet.pinsearch@1.0.5/src/Leaflet.PinSearch.js) henter titlene når kontrollen legges til. Den vanlige fokuseringen leter etter en markør på kartet. En markør kan være skjult i en gruppe. Knytt derfor hver unike søketittel til markøren, bruk `focusOnMarker: false` og la [gruppens zoomToShowLayer](https://github.com/Leaflet/Leaflet.markercluster/blob/v1.5.3/src/MarkerClusterGroup.js) åpne markøren før boblen vises. Kontroller i T37 at hele utvalget er søkbart uansett kartutsnitt.
+Bare valgt fylke har en gruppe med leverandørpunkter. PinSearch får titlene til alle punktene i gruppen. Med `focusOnMarker: false` kan `zoomToShowLayer` åpne en lukket gruppe før boblen vises. Tilpasningen til PinSearch 1.0.5 bruker `markerLabels` og `_onDocumentKeyup` for å begrense tastaturhåndteringen til søket. Kontroller dette ved oppgradering. Uten utvidelser vises enkeltpunkter. Uten kart brukes diagram, lenker, leverandørdetaljer og uketabell. Ved bredde under 61 rem legges diagrammet under kartet.
+
+Unngå offentlige filer med samme grunnnavn som en rute. Apache med MultiViews kunne velge `kart.css` før Gimle behandlet forespørselen. Se [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side) og [T62–T66](testlogg.md#kart-og-diagram-på-statistikksiden).
 
 ## Forventet fil etter første gyldige innsending
 
