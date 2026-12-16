@@ -35,6 +35,12 @@ try {
 	if (!lagreMelding($melding) || file_get_contents($fil) !== $forventet) {
 		throw new \RuntimeException('Andre melding ble ikke lagt til som forventet.');
 	}
+	$normal = ['endring' => 'normalt'] + $melding;
+	$forventet .= "leverandor01,Telemark,2026-12-14,2026-12-16,normalt\n";
+	if (!lagreMelding($normal) || file_get_contents($fil) !== $forventet
+		|| lesMeldinger() != [['endring' => 'hoyere'] + $melding, $melding, $normal]) {
+		throw new \RuntimeException('Som vanlig må kunne lagres og leses sammen med de to andre valgene.');
+	}
 	foreach (["feil,overskrift\n", $forventet . 'ufullstendig'] as $skadet) {
 		file_put_contents($fil, $skadet);
 		if (lagreMelding($melding) || file_get_contents($fil) !== $skadet) {

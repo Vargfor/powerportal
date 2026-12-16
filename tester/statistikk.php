@@ -39,11 +39,26 @@ sjekkStatistikk('Gammel melding', $uke['Telemark'], [
 	'normal_kwh' => null, 'forventet_kwh' => null, 'avvik_kwh' => null, 'prosent' => null,
 ]);
 sjekkStatistikk('Avgrenset uke', $uke['Vestfold'], ['hoyere' => 0, 'lavere' => 7, 'meldinger' => 1]);
-sjekkStatistikk('Ingen meldinger', $uke['Buskerud'], ['meldinger' => 0, 'leverandorer' => 0]);
+sjekkStatistikk('Ingen meldinger', $uke['Buskerud'], ['meldinger' => 0, 'leverandorer' => 0, 'normalt' => 0]);
 sjekkStatistikk('Tom periode', beregnStatistikk([$a], '2027-01-01', '2027-01-01')['totalt'],
 	['meldinger' => 0, 'normal_kwh' => null]);
 
 $medTall = ['normal_kwh' => '10000', 'forventet_kwh' => '12000'] + $a;
+$somVanlig = ['endring' => 'normalt', 'fra_dato' => $midt, 'til_dato' => $midt] + $a;
+$tall = beregnStatistikk([$somVanlig, ['leverandor_id' => 'B'] + $somVanlig], $fra, $til);
+sjekkStatistikk('To meldinger om normalt forbruk samme dag', $tall['uker']['2026-51']['fylker']['Telemark'], [
+	'meldinger' => 2, 'leverandorer' => 2, 'hoyere' => 0, 'normalt' => 1, 'lavere' => 0,
+	'dager_med_kwh' => 0, 'normal_kwh' => null,
+]);
+$likeTall = ['normal_kwh' => '10000', 'forventet_kwh' => '10000,000'] + $somVanlig;
+sjekkStatistikk('Normalt med tall', beregnStatistikk([$likeTall], $midt, $midt)['totalt'], [
+	'normalt' => 1, 'normal_kwh' => 10000, 'forventet_kwh' => 10000, 'avvik_kwh' => 0, 'prosent' => 0.0,
+]);
+$rettetTilNormalt = ['korrigering' => '1'] + $somVanlig;
+$tall = beregnStatistikk([$medTall, $rettetTilNormalt], $fra, $til);
+sjekkStatistikk('Bare midtdagen korrigert til normalt', $tall['fylker']['Telemark'], [
+	'hoyere' => 2, 'normalt' => 1, 'lavere' => 0, 'dager_med_kwh' => 2, 'forventet_kwh' => 24000,
+]);
 $b = ['leverandor_id' => 'B', 'normal_kwh' => '6000', 'forventet_kwh' => '6600'] + $a;
 $c = ['leverandor_id' => 'C', 'normal_kwh' => '4000', 'forventet_kwh' => '3400', 'endring' => 'lavere'] + $a;
 $d = ['leverandor_id' => 'D'] + $a;
@@ -58,6 +73,11 @@ sjekkStatistikk('Fem innsendinger samme dag', beregnStatistikk([$a, $a, $a, $a, 
 	['meldinger' => 5, 'hoyere' => 1, 'leverandorer' => 1]);
 
 $lavere = ['fra_dato' => $midt, 'til_dato' => $midt, 'endring' => 'lavere'] + $a;
+$motvekt = ['leverandor_id' => 'B', 'normal_kwh' => '10000', 'forventet_kwh' => '8000'] + $lavere;
+sjekkStatistikk('Netto null uten melding om normalt nivå', beregnStatistikk([$medTall, $motvekt], $midt, $midt)['totalt'],
+	['hoyere' => 1, 'normalt' => 0, 'lavere' => 1, 'avvik_kwh' => 0]);
+sjekkStatistikk('Tre nivåer samme dag', beregnStatistikk([$medTall, $somVanlig, $lavere], $midt, $midt)['totalt'],
+	['hoyere' => 1, 'normalt' => 1, 'lavere' => 1, 'meldinger' => 3, 'forventet_kwh' => 12000]);
 $rettelse = ['korrigering' => '1'] + $lavere;
 $tall = beregnStatistikk([$medTall, $lavere], $fra, $til);
 sjekkStatistikk('Vanlig overlapp beholder tidligere kWh', $tall['totalt'], [

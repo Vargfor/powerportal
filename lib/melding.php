@@ -3,7 +3,11 @@ declare(strict_types=1);
 namespace gimle;
 
 const FYLKER = ['Buskerud', 'Telemark', 'Vestfold'];
-const ENDRINGER = ['hoyere' => 'Høyere enn vanlig', 'lavere' => 'Lavere enn vanlig'];
+const ENDRINGER = [
+	'hoyere' => 'Høyere enn vanlig',
+	'normalt' => 'Som vanlig',
+	'lavere' => 'Lavere enn vanlig',
+];
 
 // Gjør om en gyldig dato fra dd/mm/åååå til åååå-mm-dd. Gir null hvis datoen er ugyldig.
 function lesDato(string $dato): ?string
@@ -27,7 +31,7 @@ function lesWattimer(string $kwh): ?int
 	return (int) $deler[1] * 1000 + (int) str_pad($deler[2] ?? '', 3, '0');
 }
 
-// Kontrollerer at begge dagstall er oppgitt sammen og stemmer med valgt retning.
+// Kontrollerer at begge dagstall er oppgitt sammen og stemmer med valgt forbruksnivå.
 function validerForbruk(array $data, string $endring): array
 {
 	$verdier = [];
@@ -51,6 +55,8 @@ function validerForbruk(array $data, string $endring): array
 			$feil['forventet_kwh'] = 'Oppgi også forventet forbruk per dag.';
 		} elseif ($endring === 'hoyere' && $wh['forventet_kwh'] <= $wh['normal_kwh']) {
 			$feil['forventet_kwh'] = 'Forventet forbruk må være høyere enn normalforbruket.';
+		} elseif ($endring === 'normalt' && $wh['forventet_kwh'] !== $wh['normal_kwh']) {
+			$feil['forventet_kwh'] = 'Når du velger «Som vanlig», må forventet forbruk være likt normalforbruket.';
 		} elseif ($endring === 'lavere' && $wh['forventet_kwh'] >= $wh['normal_kwh']) {
 			$feil['forventet_kwh'] = 'Forventet forbruk må være lavere enn normalforbruket.';
 		}
@@ -86,7 +92,7 @@ function validerMelding(array $data, string $leverandorId): array
 		$feil['til_dato'] = 'Sluttdatoen kan ikke være før startdatoen.';
 	}
 	if (!isset(ENDRINGER[$verdier['endring']])) {
-		$feil['endring'] = 'Velg om strømforbruket ventes å bli høyere eller lavere enn vanlig.';
+		$feil['endring'] = 'Velg «Høyere enn vanlig», «Som vanlig» eller «Lavere enn vanlig».';
 	}
 	[$forbruk, $forbruksfeil] = validerForbruk($data, $verdier['endring']);
 	$verdier += $forbruk;

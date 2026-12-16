@@ -45,21 +45,35 @@ foreach ($ugyldige as $felt => $verdier) {
 		}
 	}
 }
+[, $feil, $melding] = validerMelding(['endring' => 'normalt'] + $eksempel, 'A');
+if ($feil || array_values($melding) !== ['A', 'Telemark', '2026-12-14', '2026-12-16', 'normalt']) {
+	throw new \RuntimeException('Som vanlig uten tall skal gi en melding med fem felt.');
+}
 foreach ([
 	['0', '0,001', 'hoyere', '0'],
+	['10000', '10000,000', 'normalt', '0'],
+	['10.125', '10,125', 'normalt', '1'],
+	['0', '0', 'normalt', '0'],
 	['10000', '12000', 'hoyere', '1'],
 	['4000.125', '0', 'lavere', '0'],
 	['', '', 'lavere', '1'],
 ] as [$normal, $forventet, $retning, $rettelse]) {
 	$nye = ['normal_kwh' => $normal, 'forventet_kwh' => $forventet, 'korrigering' => $rettelse];
 	[$verdier, $feil, $melding] = validerMelding($nye + ['endring' => $retning] + $eksempel, 'A');
-	if ($feil || $melding === null || $melding['leverandor_id'] !== 'A') {
+	if ($feil || $melding === null || $melding['leverandor_id'] !== 'A' || $melding['endring'] !== $retning) {
 		throw new \RuntimeException('Gyldig forbruk eller korrigering ble avvist.');
 	}
 	foreach ($nye as $felt => $verdi) {
 		if ($melding[$felt] !== $verdi || $verdier[$felt] !== $verdi) {
 			throw new \RuntimeException("Feil verdi i $felt.");
 		}
+	}
+}
+foreach (['9,999', '10.001'] as $forventet) {
+	$nye = ['endring' => 'normalt', 'normal_kwh' => '10', 'forventet_kwh' => $forventet];
+	[, $feil, $melding] = validerMelding($nye + $eksempel, 'A');
+	if ($melding !== null || !isset($feil['forventet_kwh'])) {
+		throw new \RuntimeException('Som vanlig må avvise selv én Wh i avvik.');
 	}
 }
 foreach ([

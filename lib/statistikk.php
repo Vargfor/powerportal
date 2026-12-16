@@ -55,8 +55,11 @@ function leggTilStatistikk(array &$sum, string $dato, array $meldinger, array $l
 function oppsummerStatistikk(array $sum): array
 {
 	$resultat = [];
-	foreach (['meldinger', 'leverandorer', 'leverandorer_med_kwh', 'dager_med_kwh', 'hoyere', 'lavere'] as $felt) {
+	foreach (['meldinger', 'leverandorer', 'leverandorer_med_kwh', 'dager_med_kwh'] as $felt) {
 		$resultat[$felt] = count($sum[$felt] ?? []);
+	}
+	foreach (ENDRINGER as $nivaa => $tekst) {
+		$resultat[$nivaa] = count($sum[$nivaa] ?? []);
 	}
 	$normal = $sum['normal_wh'] ?? null;
 	$forventet = $sum['forventet_wh'] ?? null;

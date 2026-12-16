@@ -5,7 +5,7 @@ namespace gimle;
 ?>
 <h1>Meld inn forventet strømforbruk</h1>
 <p>Innlogget som <strong><?=htmlspecialchars($_SESSION['konto'])?></strong></p>
-<p>Velg fylke, periode og forventet endring for kundene dine.</p>
+<p>Velg fylke, periode og forventet strømforbruk for kundene dine.</p>
 
 <?php if ($feil): ?>
 	<p class="feil" tabindex="-1" autofocus>Rett feltene som er merket med feil, og send inn meldingen på nytt.</p>
@@ -64,7 +64,7 @@ namespace gimle;
 
 	<fieldset class="forbruk">
 		<legend>Forbruk per dag (valgfritt)</legend>
-		<p id="kwh-hjelp">Tallene gjelder hver dag i perioden. Fyll ut begge felt eller la begge stå tomme. Bruk inntil tre desimaler.</p>
+		<p id="kwh-hjelp">Tallene gjelder hver dag i perioden. Fyll ut begge felt eller la begge stå tomme. Bruk inntil tre desimaler. Ved «Som vanlig» må tallene være like.</p>
 		<?php foreach (['normal_kwh' => 'Normalforbruk (kWh)', 'forventet_kwh' => 'Forventet forbruk (kWh)'] as $felt => $etikett): ?>
 			<label for="<?=$felt?>"><?=$etikett?></label>
 			<?php if (isset($feil[$felt])): ?>
