@@ -1,0 +1,46 @@
+body {
+	max-width: none;
+	padding-bottom: 1rem;
+}
+main > p { margin: 0 0 .75rem; }
+.kartmeny {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin: .75rem 0;
+}
+.kartmeny h1 { margin: 0; }
+#kartstatus:empty { margin: 0; }
+#kart {
+	height: max(20rem, 70vh);
+	height: max(20rem, 100dvh - 14rem);
+	border: 1px solid #555;
+}
+#kart .leaflet-bar {
+	box-shadow: none;
+	border: 1px solid #555;
+}
+#kart .leaflet-bar a {
+	width: 2.75rem;
+	height: 2.75rem;
+	line-height: 2.75rem;
+}
+#kart .leaflet-control-attribution {
+	max-width: 100%;
+	box-sizing: border-box;
+	font-size: .875rem;
+	color: #181818;
+	background: #fff;
+}
+#kart .leaflet-control-attribution a {
+	color: inherit;
+	text-decoration: underline;
+}
+#kart a:hover { background: #ddd; }
+#kart a:active { background: #181818; color: #fff; }
+#kart:focus-visible, #kart a:focus-visible {
+	outline: 3px solid #181818;
+	outline-offset: -3px;
+}

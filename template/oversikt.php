@@ -36,6 +36,7 @@ namespace gimle;
 		<?php endforeach; ?>
 	</select>
 	<button type="submit">Vis meldinger</button>
+	<button type="submit" formaction="<?=htmlspecialchars(BASE_PATH)?>kart">Vis kart</button>
 </form>
 
 <?php if (!$feil && !$lesefeil): ?>

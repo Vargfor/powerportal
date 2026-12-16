@@ -77,13 +77,13 @@ $router->bind('pc', 'logg-ut', static function () use ($visSide): void {
 	omdiriger();
 }, [], Router::R_POST);
 
-foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav) {
+foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'] as $sti => $krav) {
 	$metoder = Router::R_GET | Router::R_HEAD;
 	if ($krav === 'leverandor') {
 		$metoder |= Router::R_POST;
 	}
-	// Sjekker tilgangen før leseren får se meldinger eller leverandøren får fylle ut og sende inn skjemaet.
-	$router->bind('pc', $sti, static function () use ($router, $rolle, $krav, $visSide): void {
+	// Sjekker tilgangen før brukeren får åpne kartet, lese meldinger eller sende inn skjemaet.
+	$router->bind('pc', $sti, static function () use ($router, $rolle, $sti, $krav, $visSide): void {
 		if ($rolle === null) {
 			omdiriger();
 		}
@@ -93,6 +93,12 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 		}
 		if ($rolle === 'leser') {
 			[$verdier, $feil, $dato] = validerSok($_GET);
+			if ($sti === 'kart' && !$feil) {
+				header('Referrer-Policy: strict-origin-when-cross-origin');
+				Canvas::title('Kart – Powerportal');
+				$router->setTemplate('kart', $verdier);
+				return;
+			}
 			$grupper = [];
 			$lesefeil = false;
 			if ($feil) {
