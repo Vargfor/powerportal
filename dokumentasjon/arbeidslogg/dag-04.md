@@ -193,3 +193,9 @@
 **Faktisk.** [T62–T66](../testlogg.md#kart-og-diagram-på-statistikksiden) besto. Begge lesere åpnet kartet i HTTPS-kopien. Testkopien og portalens filer ga +10 350 kWh og +8,02 %. Den ekstra meldingen uten kWh på serveren ga sju dager med økning i Telemark mot tre i kopien. Fem PHP-testprogrammer, syntakskontroller og Git-kontroll besto.
 
 **Gjenstår.** Kandidatens egen gjennomgang er ikke registrert. Innlogget prøve på portalserveren, skjermleser og nettleserens egen zoom gjenstår.
+
+## Dagsavslutning 16. desember 2026
+
+Kunden ba om statistikk over forventet strømforbruk. Kandidaten prioriterte derfor statistikken og flyttet kartet fra meldingsoversikten til analysen. Ved dagens slutt bruker kart, diagram og uketabell samme periode. Koden for siste del er lagret i `0558a41` og dokumentasjonen i `27e77c6`.
+
+Codex kontrollerte at arbeidsområdet var rent før dagsavslutningen. Ingen nye funksjonstester ble kjørt ved avslutningen. Ved neste gjennomgang kan kandidaten prøve begge leserkontoene på portalserveren og sammenligne Telemark 16. desember med meldingene for samme dato. Forventet resultat er 20 000 kWh normalt og 22 000 kWh forventet, et avvik på +10 %.
