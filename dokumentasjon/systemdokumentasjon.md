@@ -89,6 +89,10 @@ Kandidaten endret [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) etter del 
 
 `public/leserkart.css` plasserer kartet til høyre med 42 % av bredden når innholdet har minst 48 rem tilgjengelig. Ellers følger kartet etter meldingene. `public/leserkart.js` viser bakgrunnskartet med Leaflet 1.9.4 og OpenStreetMap. Startutsnittet dekker de tre fylkene med yttergrenser avrundet utover fra Fylker-S.
 
+I del 3 henter `visFylker()` [lokale fylkesgrenser](../public/fylkesgrenser.geojson) fra samme mappe som skriptet. Den kontrollerer at alle tre fylkesnavnene forekommer én gang hver og at hvert fylke har en MultiPolygon med gyldig utstrekning. Leaflet tegner fylkene som ett kartlag uten klikk. Navnene skjules under zoomnivå 6. Laget er uavhengig av valgt fylke, dato og antall treff.
+
+Ved feil vises en egen beskjed uten å avbryte bakgrunnskartet eller tekstlisten. Ved oppdatering av grensene må [kilde, utvalg og sjekksummer](kilder.md#fylkesgrenser) kontrolleres på nytt. Se [T43](testlogg.md#t43--fylkesgrenser).
+
 Unngå offentlige filer med samme grunnnavn som en rute. Apache med MultiViews kunne velge `kart.css` ved oppslag på `kart` før Gimle behandlet forespørselen. Kontroller rutene på portalserveren i tillegg til den isolerte testkopien. Se [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side).
 
 ### Videre arbeid med fylker og meldinger

@@ -40,4 +40,6 @@ Kartet vises automatisk til høyre for meldingene. På smale skjermer finner du 
 
 Dra kartet for å flytte det. Bruk **+** og **−** for å zoome. Med tastatur kan du bruke Tab til kartet, piltastene for å flytte det og pluss og minus for å zoome. Hvis kartet mangler, kan du fortsatt søke og lese meldingene på samme side.
 
-Foreløpig vises bare bakgrunnskartet med steder og veier. Fylkesvalget endrer ikke kartutsnittet ennå. Bruk tekstoversikten for å sjekke om det finnes meldinger.
+De mørke linjene viser grensene til Buskerud, Telemark og Vestfold. Når du zoomer langt ut, skjules fylkesnavnene for å unngå at de overlapper. Zoom inn for å vise navnene igjen.
+
+Alle tre fylker vises også når søket er tomt. Bruk feltet **Fylke** for å velge fylke og les meldingene i listen. Fylkene er foreløpig ikke klikkbare. Hvis grensene mangler, kan du fortsatt bruke bakgrunnskartet og listen.

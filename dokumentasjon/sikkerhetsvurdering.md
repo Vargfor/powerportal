@@ -42,7 +42,8 @@ Begge leserrutene kontrollerer rolle og søkeverdier før meldinger vises. Karte
 
 - UNPKG og flistjenesten kan se nettleserens IP-adresse. Flisene røper også kartutsnittet. `strict-origin-when-cross-origin` begrenser henvisningen til nettstedets opprinnelse. I [T41](testlogg.md#t41--bakgrunnskart) inneholdt eksterne henvisninger verken sti eller søkevalg.
 - Tredjepartsskript på siden kan lese synlige meldinger. Leaflets skript og stilark bruker [fast versjon og sjekksummer](kilder.md#programvare). Disse kontrollerer at filene er uendret. Ved bortfall av kartet er meldingene fortsatt tilgjengelige på samme side.
-- Ved tilkobling av meldinger må dataene holdes adskilt fra offentlig GeoJSON. Bruk tekstnoder i kartbobler og søkeresultater. Kjør markørsøket lokalt og kontroller nettverkstrafikken på nytt med fiktive meldinger.
+- Den offentlige GeoJSON-filen inneholder bare fylkesdata, kilde og lisens. Den hentes lokalt uten søkeparametre. Skriptet godtar bare de tre avtalte fylkesnavnene før Leaflet viser dem. Ved feil i utvalget eller manglende fil får leseren en beskjed. Se [T43](testlogg.md#t43--fylkesgrenser).
+- Ved tilkobling av meldinger må dataene fortsatt holdes adskilt fra offentlig GeoJSON. Bruk tekstnoder i kartbobler og søkeresultater. Kjør markørsøket lokalt og kontroller nettverkstrafikken på nytt med fiktive meldinger.
 
 ## Før bruk av reelle data
 

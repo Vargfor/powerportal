@@ -220,3 +220,17 @@ Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-
 | Betjening og bortfall | Piltast og zoom virker. Meldinger er lesbare uten kart. | Panorering og zoom med tastatur besto. Ved blokkert skript, stilark eller kartfliser viste siden en beskjed og beholdt meldingen. Uten JavaScript var Vestfold-meldingen synlig. Eksterne henvisninger i den kontrollerte søkeflyten inneholdt bare nettstedets opprinnelse. |
 
 **Status.** Bestått av Codex. Innlogget visning ble kontrollert i testkopien. Kandidatens kontroll på portalserveren gjenstår.
+
+### T43 – Fylkesgrenser
+
+16. desember 2026 kontrollerte Codex filene på portalserveren uten innlogging. Innlogget visning ble prøvd med Playwright og Chromium i en isolert HTTPS-kopi under `/powerportal/` med egne kontoer og fiktive meldinger.
+
+| Kontroll | Forventet | Faktisk |
+|---|---|---|
+| Lokalt utvalg | Bare fylkene 33, 39 og 40, med uendrede koordinater | Sjekksummen for kilden stemte med del 1. Buskerud hadde 1 polygon, Telemark 9 og Vestfold 10. Alle ringene var lukket. |
+| Portalserver | Lokale filer leveres uendret og leserrutene krever innlogging | GeoJSON ga HTTP 200, typen `application/geo+json` og 26 695 byte. GeoJSON, CSS og JavaScript var identiske med de lokale filene. Begge leserruter ga 303 uten innlogging. |
+| Begge lesere | Tre tydelige fylker og navn, også ved null treff | Tre separate, ikke-klikkbare flater med navn og kreditering. Også synlige for Telemark 17/12 med tom liste. Begge leserne fikk 200, leverandøren fikk 403. |
+| Bevegelse og plass | Grensene følger kartet ved panorering og zoom. Navnene skal kunne leses hver for seg. | Piltast flyttet grensen og zoom endret størrelsen. Tre navn uten overlapp i startutsnittet på PC og mobil. Ved utzooming på mobil forsvant navnene mens grensene ble stående. Navnene kom tilbake ved innzooming. Ingen vannrett rulling ved 320–1100 piksler eller 200 % CSS-forstørring. |
+| Feil i fylkesfilen | Gi beskjed og behold meldingene og bakgrunnskartet uten delvise grenser | Blokkert forespørsel, tom geometri, tom samling og HTML i stedet for GeoJSON ga forventet beskjed. Bakgrunnskart og melding var fortsatt synlige. |
+
+**Status.** Bestått av Codex. Syntakskontroll av kartmalen og JavaScript, tre PHP-testprogrammer og Git-kontrollen besto. Kandidatens visuelle kontroll på portalserveren gjenstår. T43 dekker visning av grenser. Klikk og markører testes i senere deler.

@@ -55,3 +55,15 @@
 **Faktisk.** [T42](../testlogg.md#t42--kart-og-meldinger-på-samme-side) besto etter justering for forstørring. Syntakskontroller, alle tre PHP-testprogrammene og Git-kontrollen besto. Codex kontrollerte portalserveren uten innlogging og testet innlogget visning i en isolert kopi. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
 
 **Gjenstår.** Kandidatens vurdering av den samlede visningen før del 3. Kartet viser foreløpig bare bakgrunnen.
+
+## Del 3 – Fylkesgrenser på kartet
+
+**Kandidatens beslutning.** Kandidaten ba om å gjennomføre del 3. Målet er å kontrollere geografien for Buskerud, Telemark og Vestfold før Telemark kobles til meldingene. Kartet står fortsatt ved siden av tekstlisten.
+
+**Codex.** I `04f4960` lagret Codex de tre fylkene i `public/fylkesgrenser.geojson`. `public/leserkart.js` tegner grensene med Leaflet. `public/leserkart.css` og `template/kart.php` viser navn, kilde, lisens og melding ved feil. Codex valgte mørke grenser, svakt fyll og synlige navn som skjules ved sterk utzooming for å unngå overlapp. Oppdaterte kilder, brukerveiledning, systemdokumentasjon, sikkerhetsvurdering og testlogg.
+
+**Forventet.** Begge lesere ser tre fylker uavhengig av antall treff. Kart og meldingsliste skal fortsatt fungere ved feil i fylkesfilen.
+
+**Faktisk.** [T43](../testlogg.md#t43--fylkesgrenser) besto. Codex kontrollerte ressursene på portalserveren og testet innlogget visning i en isolert kopi. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Stoppunkt.** Kandidatens egen kontroll av grensene gjenstår. Del 4 med klikk på Telemark og første markør er ikke startet.

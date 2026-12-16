@@ -42,15 +42,15 @@ Codex sammenholdt PHP-manualen og «User Contributed Notes» med PHP 8.4.27 CLI 
 
 ## Kartgrunnlag og lisenser 16. desember 2026
 
-Kildene gjelder [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md). Codex kontrollerte filene før bruk. Del 2 bruker Leaflet 1.9.4 og standardflisene fra OpenStreetMap. Startutsnittet er beregnet fra yttergrensene til de tre fylkene i Fylker-S. Selve fylkesflatene, PinSearch og MarkerCluster er ikke koblet til.
+Kildene gjelder [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md). Codex kontrollerte filene før bruk. Del 2 bruker Leaflet 1.9.4 og standardflisene fra OpenStreetMap. Startutsnittet er beregnet fra yttergrensene til de tre fylkene i Fylker-S. I del 3 tegner [Leaflet GeoJSON](https://leafletjs.com/reference-1.9.4.html#geojson) fylkesflatene. PinSearch og MarkerCluster gjenstår.
 
 ### Fylkesgrenser
 
 Kandidaten foreslo [robhop/fylker-og-kommuner](https://github.com/robhop/fylker-og-kommuner). Utgiveren beskriver dataene som oppdatert i 2024, klippet etter kystlinjen og basert på Kartverkets data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no). Kilden identifiserer ikke den nøyaktige originalfilen hos Kartverket. Grensene er til oversiktsvisning.
 
-Codex foreslår å hente [Fylker-S.geojson](https://github.com/robhop/fylker-og-kommuner/blob/main/Fylker-S.geojson) én gang og lagre bare fylke 33, 39 og 40 lokalt i del 3. Den kontrollerte [råfilen](https://raw.githubusercontent.com/robhop/fylker-og-kommuner/main/Fylker-S.geojson) har SHA-256 `3f5c0219f5813e064eb937d11477f27b91107dc2969ac724ce0728522f7f3af5`. Kontroller filen på nytt ved endring.
+16. desember hentet Codex [Fylker-S.geojson](https://github.com/robhop/fylker-og-kommuner/blob/main/Fylker-S.geojson). [Råfilen](https://raw.githubusercontent.com/robhop/fylker-og-kommuner/main/Fylker-S.geojson) hadde samme SHA-256 som i del 1, `3f5c0219f5813e064eb937d11477f27b91107dc2969ac724ce0728522f7f3af5`.
 
-Vis kilde, bearbeiding og lisens med lenker på kartet. Foreslått tekst er «© Kartverket, via [robhop](https://github.com/robhop/fylker-og-kommuner), utvalg av tre fylker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no)».
+Det [lokale utvalget](../public/fylkesgrenser.geojson) beholder objektene med fylkesnummer 33, 39 og 40 med uendrede koordinater. Kilde og lisens ble lagt til i samlingen. Lokal SHA-256 er `24a0741f7eb2debe1fc31dcaa630aabe4bf486f311219b09266c920621980f53`. Under kartet står «© Kartverket via [robhop](https://github.com/robhop/fylker-og-kommuner) · Utvalg av tre fylker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no)».
 
 ### Bakgrunnskart
 
