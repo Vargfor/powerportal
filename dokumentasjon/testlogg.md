@@ -182,3 +182,11 @@ Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-
 | T37 Grupper og søk | Finn og åpne to like meldinger hver for seg med mus og tastatur, også fra en lukket gruppe utenfor utsnittet. Ett valg åpner én boble. | Ikke kjørt | Gjenstår |
 | T38 Tilgjengelighet og bortfall | Synlig fokus og kreditering ved 320 piksler og 200 % zoom. Tekstsøk fungerer uten kartressurser. | Ikke kjørt | Gjenstår |
 | T39 Tilgang og personvern | Avvis feil rolle, håndter utlogging og ugyldige søk. Vis spesialtegn som tekst. Ingen meldingsdata eller søkeverdier til tredjeparter. | Ikke kjørt | Gjenstår |
+
+### T40 – Funksjonskommentarer 16. desember 2026
+
+**Forventet.** Hver funksjon i prosjektets PHP og JavaScript har en forklaring rett over seg. Kjørbar kode skal være uendret.
+
+**Faktisk.** Første tekstsøk mistolket kall til `function_exists()` som definisjoner. Etter at søket ble avgrenset til hele nøkkelord, fant Codex kommentarer ved alle 22 PHP-funksjonene og 4 JavaScript-funksjonene. Sammenligning med `2746d09` viste identiske filer når linjer med bare kommentarer ble utelatt.
+
+**Bestått av Codex.** `php -l` for de seks endrede PHP-filene, `node --check public/dato.js`, `php tester/melding.php`, `php tester/oversikt.php`, `php tester/lagring.php` og `git diff --check` besto. Ingen ny nettlesertest ble kjørt.

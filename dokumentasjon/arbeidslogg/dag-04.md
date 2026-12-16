@@ -19,3 +19,15 @@
 **Gjenstår.** Kandidatens gjennomgang av del 1. Neste del er en beskyttet kartside med Leaflet og bakgrunnskart. T36–T39 og kandidatens egen karttest er ikke kjørt.
 
 **Git og dokumentkontroll.** Utgangspunktet var `246151a`. Del 1 er lagret i `f348843`. Alle tre plantekstene stemte med originalene. Filene som de lokale lenkene viser til, finnes. Kodehenvisningen i versjon 2 er bevart fra prosjektroten og har en egen relativ lenke over planen. Alle sju sjekksummene for skript og stilark stemte ved ny henting. `git diff --cached --check` fant ingen formateringsfeil.
+
+## Før del 2 – Kommentarer i koden
+
+**Kandidatens ønske.** Forklar kort hva hver funksjon gjør og hva som skjer. Dette arbeidet ble prioritert før del 2. Kartplanen og karttestene er uendret.
+
+**Codex.** La til eller presiserte kommentarer i `lib/lagring.php`, `lib/melding.php`, `lib/oversikt.php`, `lib/tilgang.php`, `public/dato.js`, `public/index.php` og `tester/lagring.php` i `e0987dc`. Tok også med anonyme funksjoner og beskrev praksisen i [systemdokumentasjonen](../systemdokumentasjon.md#funksjonskommentarer).
+
+**Forventet.** En kort forklaring før hver funksjon og uendret programlogikk.
+
+**Faktisk.** Etter retting av et falskt treff i kontrollen besto [T40](../testlogg.md#t40--funksjonskommentarer-16-desember-2026). Alle 26 funksjonene har kommentarer. Bare kommentarer ble endret i kodefilene. Sandkassen feilet ved oppstart, og kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Gjenstår.** Kandidatens gjennomgang. Del 2 er ikke startet.

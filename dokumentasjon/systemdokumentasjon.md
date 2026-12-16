@@ -78,6 +78,10 @@ GET-skjemaet sender `dato` i formatet `dd/mm/åååå` og `fylke` til `oversikt`
 
 `template/oversikt.php` viser gruppene i alfabetisk rekkefølge fra `FYLKER`. Et gyldig søk uten treff viser dato, fylkesvalg og en tommelding med HTTP 200. Kjør `php tester/oversikt.php` for å kontrollere datofilter, norsk midnatt, feltkontroll og fylkesutvalg.
 
+## Funksjonskommentarer
+
+Skriv en kort kommentar på bokmål rett over hver funksjon i prosjektets PHP- og JavaScript-kode, også i testene. Forklar hva funksjonen gjør og hva resultatet blir. For anonyme funksjoner står kommentaren over linjen som registrerer eller bruker funksjonen.
+
 ## Planlagt kartside
 
 [Plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) beskriver en egen leserside på `/kart`. Den er ikke opprettet i del 1. Begge sidene skal bruke samme validerte `dato`, `fylke` og grupperte resultat. Fylkesgrensene vises også ved null treff. Hver melding i utvalget får én markør.
