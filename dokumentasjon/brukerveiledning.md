@@ -13,7 +13,7 @@ Ved feil passord kan du rette brukernavnet eller skrive passordet på nytt. Hvis
 
 ## Send inn en melding som strømleverandør
 
-Startdato og sluttdato kan være opptil to år før eller etter dagens dato i Norge. Begge grensedatoene er tillatt. Du ser det gjeldende intervallet over datofeltene. Hvis du får en feilmelding, velg en dato innenfor intervallet og prøv på nytt.
+Du kan velge både tidligere og framtidige datoer. Skriv årstallet med fire sifre. Kontroller årstallene før du sender inn.
 
 1. Logg inn med testkontoen `leverandor01`.
 2. Velg **Telemark**. Skriv **14/12/2026** i «Fra og med» og **16/12/2026** i «Til og med». Begge dagene er med i perioden. Du kan også taste åtte sifre, for eksempel `14122026`, så setter skjemaet inn skråstrekene. Hvis knappen **Kalender** vises, kan du velge dato der.
@@ -35,7 +35,7 @@ Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om a
 ## Finn meldinger som leser
 
 1. Logg inn med `fornybar01` eller `statlig01`. Oversikten viser dagens dato i Norge og alle fylker.
-2. Skriv **15/12/2026** i feltet **Dato**. Du kan også bruke **Kalender** når knappen vises. Uten JavaScript skriver du skråstrekene selv. Du kan søke på eldre datoer. Toårsgrensen gjelder bare ved innsending.
+2. Skriv **15/12/2026** i feltet **Dato**. Du kan også bruke **Kalender** når knappen vises. Uten JavaScript skriver du skråstrekene selv. Du kan søke på både tidligere og framtidige datoer.
 3. Velg **Telemark** i **Fylke**, og trykk **Vis meldinger**. Med tastatur bruker du Tab mellom feltene, piltaster i listen og Enter på knappen.
 4. Se etter meldingen fra `leverandor01` for 14.–16. desember med høyere forbruk enn vanlig. Både første og siste dag er med. Hver melding vises separat under fylkesnavnet.
 5. Endre dato til **17/12/2026** og søk på nytt. I eksemplet er Telemark tomt. Velg **Alle fylker** og søk igjen for å finne Vestfold.

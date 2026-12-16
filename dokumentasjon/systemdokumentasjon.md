@@ -35,11 +35,9 @@ Ved **Send inn melding** sjekker serveren rolle og CSRF-token før `lib/melding.
 
 Kjør `php tester/melding.php` fra prosjektroten for å gjenta feltkontrollene uten nettleser eller skriving til fil. Rolle og CSRF må testes separat via HTTPS.
 
-### Toårsgrense for meldinger
+### Datoer for meldinger
 
-Serveren beregner tidligste og seneste dato på nytt ved visning og kontroll av skjemaet. Begge datoene må ligge innenfor to kalenderår før og etter dagens dato i `Europe/Oslo`. Begge grenser er inkludert. Regelen gjelder hvert felt. En periode kan derfor strekke seg fra den tidligste til den seneste datoen.
-
-`datogrenser()` i `lib/melding.php` leverer de samme datoene til serverkontrollen, hjelpeteksten og kalendernes `min` og `max`. Først sjekkes datoformat og kalenderdato, deretter intervallet og til slutt rekkefølgen. En feil ved en grense vises ved det aktuelle feltet uten en ekstra feil om rekkefølgen. CSV-formatet er uendret.
+Innmelding og søk bruker samme datoformat og kalenderkontroll i `lesDato()`. Datoene kan ligge fritt i fortid og framtid innenfor formatet med fire årssifre (0001–9999). Kalenderen har ingen grenser knyttet til dagens dato. Sluttdatoen må være lik eller senere enn startdatoen.
 
 ### Utprøving av daglig forbruk og korrigering
 
@@ -80,7 +78,7 @@ Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og a
 
 ## Lesing av meldinger
 
-`lesMeldinger()` i `lib/lagring.php` bruker fylkene og endringene fra `lib/melding.php`. Funksjonen returnerer én liste i filrekkefølge. Hver rad har de fem kolonnenavnene som nøkler. Periodene beholder CSV-formatet. Toårsgrensen gjelder kun for nye innsendinger.
+`lesMeldinger()` i `lib/lagring.php` bruker fylkene og endringene fra `lib/melding.php`. Funksjonen returnerer én liste i filrekkefølge. Hver rad har de fem kolonnenavnene som nøkler. Periodene beholder CSV-formatet.
 
 Før første innsending, ved tom fil eller ved bare korrekt overskrift er listen tom. Funksjonen åpner en eksisterende fil i lesemodus og tar delt lås uten venting. Den kontrollerer overskrift, avsluttende linjeskift, felter og at lesingen nådde hele filens lengde. Ved feil forkastes alle radene. Låsen frigis når filen lukkes.
 

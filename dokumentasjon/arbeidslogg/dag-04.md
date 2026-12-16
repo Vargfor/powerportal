@@ -111,3 +111,15 @@
 **Dokumentasjon.** Codex oppdaterte `arbeidslogg/dag-04.md`, `testlogg.md`, `systemdokumentasjon.md`, `brukerveiledning.md`, `sikkerhetsvurdering.md` og `kilder.md` i `dokumentasjon/`.
 
 **Stoppunkt.** Kandidatens egen gjennomgang av skjemaet gjenstår. Neste del er å bevare gamle rader ved overgang til åtte felt. Deretter følger fem fiktive datakilder uten nye innlogginger og en statistikkside for begge lesere. Kartarbeidet venter til statistikksiden er testet. Vanlig leseroversikt skal kontrolleres igjen etter endringene.
+
+### Skjemagjennomgang 16. desember 2026 – Fjernet toårsgrensen
+
+**Kandidatens ønske.** Tillat innmelding også mer enn to år tilbake eller fram i tid.
+
+**Codex.** I `6d2e970` fjernet Codex beregningen av datogrenser og kontrollen mot dagens dato i `lib/melding.php` og `public/index.php`. Oppdaterte hjelpetekst og kalender i `template/melding.php` og `public/dato.js`, fjernet en foreldet kommentar i `lib/lagring.php` og erstattet grensetestene i `tester/melding.php`. Beholdt kontroll av datoformat, kalender og rekkefølge. Kandidatens datofilter og CSV-formatet er uendret. Oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, testlogg og kilder.
+
+**Forventet.** Meldinger fra 2000 til 2040 skal kunne registreres og finnes av begge lesere. Ugyldige kalenderdatoer og omvendte perioder skal fortsatt avvises.
+
+**Faktisk.** [T48 og T49](../testlogg.md#datoer-uten-toårsgrense) besto i en isolert kopi, også med innsending uten JavaScript. Begge lesere fikk treff på start- og sluttdagen og tomt treff dagen etter. Alle fire PHP-testprogrammer, syntakskontroller og Git-kontroll besto. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Gjenstår.** Kandidatens egen gjennomgang av skjemaet. Valget «Som vanlig» er fortsatt et forslag. Lagring av nye felt er ikke koblet til.

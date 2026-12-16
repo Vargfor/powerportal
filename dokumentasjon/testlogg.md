@@ -53,6 +53,8 @@ Ingen CSV-fil fantes før eller etter testene. Kjør `php tester/melding.php` fo
 
 ## Grensetester for meldingsdatoer
 
+**Historikk.** Disse testene gjelder den tidligere toårsgrensen. Se [T48 og T49](#datoer-uten-toårsgrense) for gjeldende regler fra 16. desember 2026.
+
 Codex kjørte testene 14. desember 2026. Kjør `php tester/melding.php` fra prosjektroten for å gjenta PHP-testene. De bruker faste tidspunkter slik at resultatene kan gjentas etter at kalenderen har gått videre. Ved manuell test i portalen brukes intervallet som står over datofeltene.
 
 | Kontroll | Forventet resultat | Faktisk resultat |
@@ -249,3 +251,14 @@ Codex kjørte T44–T47 16. desember 2026. PHP 8.4.27, fiktive meldinger i minne
 Tab flyttet fokus til korrigering med synlig omriss. Mellomrom endret valget. Ingen vannrett rulling ved 1100 eller 320 piksler eller ved 200 % CSS-forstørring i et vindu på 640 piksler. Ingen JavaScript-feil. På portalserveren stemte CSS og det nye skriptet byte for byte med arbeidskopien. Skjemaet ga 303 uten innlogging.
 
 **Status.** T44–T47 besto. Kandidatens egen gjennomgang av skjemaet gjenstår. Ny CSV, fiktive datakilder, statistikkside med lesertilgang og kart på statistikksiden er ikke testet.
+
+## Datoer uten toårsgrense
+
+Codex gjennomførte disse kontrollene 16. desember 2026 med PHP 8.4.27 og Chromium i en isolert HTTPS-kopi med egne testkontoer og egen CSV.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T48 · `php tester/melding.php` | Tillat gamle og framtidige datoer, enkeltdager og lange perioder. Avvis ugyldige datoer og omvendt rekkefølge. | 01/01/0001, 31/12/9999 og perioden 29/02/2000–29/02/2040 ble godtatt. År 0000, 29/02/2100 og omvendt rekkefølge ble avvist. |
+| T49 · Innmelding og leseroppslag | Kalender og tekstfelt skal godta perioden i T48. Begge lesere skal finne meldingen på begge ender av perioden og få tomt treff dagen etter. | Ingen nedre eller øvre grense i kalenderfeltene. Automatisk datoformat og endring i kalenderfeltet virket. kWh-prøven ga 200 uten lagring. Vanlig innsending ga 303 og korrekt CSV-rad. Begge lesere fant meldingen på start- og sluttdatoen. 01/03/2040 ga ingen treff. |
+
+Uten JavaScript ga 29/02/2100 og omvendt rekkefølge HTTP 422 og uendret fil. Én dag 01/01/2050 ga 303 og treff for begge lesere. Ingen vannrett rulling ved 320 piksler eller 200 % CSS-forstørring i et vindu på 640 piksler. T48 og T49 besto.

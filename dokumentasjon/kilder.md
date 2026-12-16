@@ -92,6 +92,8 @@ Eldre brukerkommentarer advarer om feil tegnsett og anførselstegn. PHP 8.4.27 h
 
 ## Statistikk og innmeldingsskjema 16. desember 2026
 
+**Datokontroll etter fjerning av toårsgrensen.** [PHP-manualen om checkdate](https://www.php.net/manual/en/function.checkdate.php) beskriver kontroll av kalenderdager og skuddår og godtar år fra 1 til 32767. Portalens firesifrede format gir år 0001–9999. Brukerkommentaren foreslår en alternativ kontroll med DateTime for flere formater. Eksisterende `lesDato()` dekker portalens ene format. [T48 og T49](testlogg.md#datoer-uten-toårsgrense) bekreftet blant annet skuddår i 2000 og avvisning av 29. februar 2100 på PHP 8.4.27.
+
 Tellereglene kommer fra [kandidatens reviderte plan](planer/2026-12-16-dag-04-statistikk-v2.md). Codex gjennomgikk beskrivelsene og «User Contributed Notes» i PHP-manualen. Brukerkommentarene gir mulige feilkilder. [T44–T47](testlogg.md#dag-4--statistikk) viser hva som ble prøvd med PHP 8.4.27.
 
 - [DateTimeImmutable](https://www.php.net/manual/en/datetimeimmutable.construct.php), [modify](https://www.php.net/manual/en/datetimeimmutable.modify.php) og [format](https://www.php.net/manual/en/datetime.format.php) beskriver tidssone, nytt datoobjekt og ISO-ukeår. Brukere peker på tidssone i datostrengen og feil år ved bruk av kalenderår med ukenummer. Koden angir Europe/Oslo og bruker `o-W`. Årsskifte og sommertid besto. Siden for `modify` hadde ingen brukerkommentarer.

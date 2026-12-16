@@ -22,7 +22,7 @@ Ved kontroll av meldinger henter serveren avsender fra økten og leser fire obli
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
 | Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27 |
 | Ugyldige søkeverdier gir misvisende resultater eller tolkes som HTML | Kontroller dato, fylke og datatype før lesing. Kod fritekst, også leverandør-ID, ved visning. | T24, T29 |
-| Et feiltastet årstall kan være en gyldig dato og likevel gi en misvisende oversikt | Kontroller kalenderdatoer, toårsgrensen, rekkefølge, fylke og endring på serveren. Ignorer grenser oppgitt av nettleseren. | T01, T02, T05–T07 og [grensetestene](testlogg.md#grensetester-for-meldingsdatoer) |
+| Et feiltastet årstall kan være en gyldig dato og likevel gi en misvisende oversikt | Kontroller firesifret årstall, kalenderdatoer og rekkefølge på serveren. Alle gyldige årstall i formatet tillates. Be leverandøren se over årstallene før innsending. | T48, T49 |
 | Et annet nettsted utløser en handling i en aktiv økt | Kontroller CSRF-token på serveren. | T11 |
 | Neste bruker på samme maskin får tilgang | Avslutt økten og kontroller tilgang på nytt. | T12 |
 | Samtidige innsendinger eller sideoppdatering skader datagrunnlaget | Lås filen mens den skrives og omdiriger etter lagring. | T08 og separat kontroll med samtidige innsendinger |
