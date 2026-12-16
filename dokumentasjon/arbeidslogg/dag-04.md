@@ -18,4 +18,4 @@
 
 **Gjenstår.** Kandidatens gjennomgang av del 1. Neste del er en beskyttet kartside med Leaflet og bakgrunnskart. T36–T39 og kandidatens egen karttest er ikke kjørt.
 
-**Git.** Utgangspunktet var `246151a`.
+**Git og dokumentkontroll.** Utgangspunktet var `246151a`. Del 1 er lagret i `f348843`. Alle tre plantekstene stemte med originalene. Filene som de lokale lenkene viser til, finnes. Kodehenvisningen i versjon 2 er bevart fra prosjektroten og har en egen relativ lenke over planen. Alle sju sjekksummene for skript og stilark stemte ved ny henting. `git diff --cached --check` fant ingen formateringsfeil.
