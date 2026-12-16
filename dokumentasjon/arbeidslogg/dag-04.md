@@ -1,0 +1,21 @@
+# Arbeidslogg for onsdag 16. desember 2026
+
+[Opprinnelig plan](../planer/2026-12-16-dag-04-fylkeskart.md) · [Versjon 2](../planer/2026-12-16-dag-04-fylkeskart-v2.md) · [Gjeldende plan, versjon 3](../planer/2026-12-16-dag-04-fylkeskart-v3.md) · [Testlogg](../testlogg.md#dag-4--kartgrunnlag)
+
+## Del 1 – Kartdata, biblioteker og lisenser
+
+**Mål og kandidatens valg.** Kartet utgjør minst halvparten av leveransen. Begge leserne skal finne de samme meldingene på en egen kartside og i tekstoversikten. Dato og fylke skal følge med ved sidebytte. Kandidaten valgte Leaflet, PinSearch, én søkbar markør per melding gruppert etter fylke og et bakgrunnskart med veier, steder og fylkesgrenser. Kandidaten foreslo data fra robhop.
+
+**Endring i planen.** Første forslag lot kartet betjene skjemaet. Versjon 2 foreslo sidefelt og én markør per fylke. Kandidatens avklaringer i versjon 3 gjør kartet til en egen side. Derfor prioriteres kartgrunnlag og visning før tilkobling av Telemark. Testene må også dekke sidebytte og individuelle treff i grupper. Ingen separat endringsbestilling er mottatt i denne økten.
+
+**Codex.** Lagret de tre planene over og opprettet denne loggen. Dokumenterte utvalg, versjoner, lisenser og kreditering i [kilder](../kilder.md#kartgrunnlag-og-lisenser-16-desember-2026), visningspunkter i [systemdokumentasjonen](../systemdokumentasjon.md#planlagt-kartside) og planlagte kontroller i [sikkerhetsvurderingen](../sikkerhetsvurdering.md#planlagt-kartside) og testloggen. [Brukerveiledningen](../brukerveiledning.md#planlagt-kartvisning) forklarer hva et punkt betyr. Codex foreslår OpenStreetMap, Leaflet.markercluster 1.5.3 og tre fylker fra Fylker-S.geojson.
+
+**Problemer og tiltak.** Sandkassen startet ikke. Kontroller ble kjørt med godkjent tilgang utenfor den. PinSearch finner ikke nødvendigvis en skjult markør ved vanlig fokusering. Systemdokumentasjonen beskriver hvordan gruppen kan åpne riktig melding. T37 skal prøve dette i nettleseren.
+
+**Forventet.** Tre separate fylker, ett visningspunkt innenfor hvert fylke og tilgjengelige bibliotekfiler med dokumenterte lisenser.
+
+**Faktisk.** T33–T35 besto. Ingen kartkode, PHP, CSV eller filer i Gimle ble endret. Ingen kartfliser ble lastet ned.
+
+**Gjenstår.** Kandidatens gjennomgang av del 1. Neste del er en beskyttet kartside med Leaflet og bakgrunnskart. T36–T39 og kandidatens egen karttest er ikke kjørt.
+
+**Git.** Utgangspunktet var `246151a`.

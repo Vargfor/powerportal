@@ -28,7 +28,7 @@ Kandidaten skrev datofilteret og bestemte søkeflyten. Codex koblet filteret til
 
 ## Bidrag
 
-OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. Codex har også laget skjemaet, servervalideringen, CSV-lagringen og PHP-tester av felt og lagring. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført. Kartdata er ennå ikke valgt. Oppgi utgiver, datasett, lisens og påkrevd kreditering før bruk.
+OpenAI Codex har undersøkt prosjektet, laget utkast til planer og dokumentasjon, implementert testkontoer, innlogging, utlogging og rollesider og testet disse. Codex har også laget skjemaet, servervalideringen, CSV-lagringen og PHP-tester av felt og lagring. [Arbeidsloggen](arbeidslogg/dag-02.md) skiller kandidatens valg fra det Codex har utført.
 
 ## CSV-lesing 15. desember 2026
 
@@ -39,3 +39,41 @@ Codex sammenholdt PHP-manualen og «User Contributed Notes» med PHP 8.4.27 CLI 
 - [is_file](https://www.php.net/manual/en/function.is-file.php), [is_readable](https://www.php.net/manual/en/function.is-readable.php) og [scandir](https://www.php.net/manual/en/function.scandir.php) brukes til å skille fravær fra feil. En bruker påpeker at manglende tilgang til mappen kan skjule en eksisterende fil. Derfor kontrolleres mappens innhold ved negativ filtest.
 - [fseek](https://www.php.net/manual/en/function.fseek.php), [ftell](https://www.php.net/manual/en/function.ftell.php), [fgetc](https://www.php.net/manual/en/function.fgetc.php) og [rewind](https://www.php.net/manual/en/function.rewind.php) gjelder her en søkbar fil i lesemodus. Kommentarer om posisjon i tilføyningsmodus gjelder andre åpnemåter.
 - [count](https://www.php.net/manual/en/function.count.php) og [array_combine](https://www.php.net/manual/en/function.array-combine.php) brukes med fem faste, unike nøkler. Feil antall felt avvises før kobling. [preg_match](https://www.php.net/manual/en/function.preg-match.php), [checkdate](https://www.php.net/manual/en/function.checkdate.php) og [in_array](https://www.php.net/manual/en/function.in-array.php) kontrollerer format, kalender og fylke. Brukerkommentarer om løs sammenligning er relevante ved fylkeskontrollen, som bruker streng sammenligning.
+
+## Kartgrunnlag og lisenser 16. desember 2026
+
+Kildene gjelder [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md). Codex kontrollerte filene før bruk. Portalen laster foreløpig ingen kartressurser.
+
+### Fylkesgrenser
+
+Kandidaten foreslo [robhop/fylker-og-kommuner](https://github.com/robhop/fylker-og-kommuner). Utgiveren beskriver dataene som oppdatert i 2024, klippet etter kystlinjen og basert på Kartverkets data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no). Kilden identifiserer ikke den nøyaktige originalfilen hos Kartverket. Grensene er til oversiktsvisning.
+
+Codex foreslår å hente [Fylker-S.geojson](https://github.com/robhop/fylker-og-kommuner/blob/main/Fylker-S.geojson) én gang og lagre bare fylke 33, 39 og 40 lokalt i del 3. Den kontrollerte [råfilen](https://raw.githubusercontent.com/robhop/fylker-og-kommuner/main/Fylker-S.geojson) har SHA-256 `3f5c0219f5813e064eb937d11477f27b91107dc2969ac724ce0728522f7f3af5`. Kontroller filen på nytt ved endring.
+
+Vis kilde, bearbeiding og lisens med lenker på kartet. Foreslått tekst er «© Kartverket, via [robhop](https://github.com/robhop/fylker-og-kommuner), utvalg av tre fylker · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.no)».
+
+### Bakgrunnskart
+
+Codex anbefaler OpenStreetMap til prototypen. Vis [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) på kartet med lenke til opplysningene om ODbL. Hold krediteringen synlig også ved forstørring og på mobil.
+
+[Vilkårene for standardflisene](https://operations.osmfoundation.org/policies/tiles/) gjelder i tillegg til datalisensen. Bruk `https://tile.openstreetmap.org/{z}/{x}/{y}.png` for det synlige utsnittet, gyldig Referer og vanlig nettleserlagring etter HTTP-hodene. Unngå forhåndshenting og massenedlasting. Tjenesten gir ingen tilgjengelighetsgaranti.
+
+### Programvare
+
+| Bibliotek | Valg og bruksområde | Lisens og rettighetshavere |
+|---|---|---|
+| [Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) | Kandidatens valg for kart, GeoJSON og markører | [BSD-2-Clause](https://unpkg.com/leaflet@1.9.4/LICENSE), Volodymyr Agafonkin og CloudMade |
+| [Leaflet.PinSearch 1.0.5](https://github.com/MokahalA/Leaflet.PinSearch) | Kandidatens valg for søk. Codex låser versjonen som den oppgitte lenken leverte. | [MIT](https://unpkg.com/leaflet.pinsearch@1.0.5/LICENSE), Ahmad El Mokahal |
+| [Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster/tree/v1.5.3) | Codex foreslår én gruppe per fylke for sammenfallende markører | [MIT](https://unpkg.com/leaflet.markercluster@1.5.3/MIT-LICENCE.txt), David Leaver |
+
+Behold opphavsrettsmerknader, fullstendige lisensvilkår og ansvarsfraskrivelser ved distribusjon av bibliotekene. Tabellen viser de kontrollerte filene på UNPKG. Sjekksummene gjelder de eksakte filene og kan brukes med `integrity` og `crossorigin="anonymous"`.
+
+| Ressurs | SHA-256 i SRI-format |
+|---|---|
+| [Leaflet JS](https://unpkg.com/leaflet@1.9.4/dist/leaflet.js) | `sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=` |
+| [Leaflet CSS](https://unpkg.com/leaflet@1.9.4/dist/leaflet.css) | `sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=` |
+| [PinSearch JS](https://unpkg.com/leaflet.pinsearch@1.0.5/src/Leaflet.PinSearch.js) | `sha256-P+62Vjvl6o+74zSpLWwH51LXkNIqWn6awkGuHzwKQNY=` |
+| [PinSearch CSS](https://unpkg.com/leaflet.pinsearch@1.0.5/src/Leaflet.PinSearch.css) | `sha256-a53OnxFrHpK6TxHlGu7Eq4kt13K/vBD3+LKLNtmF2pk=` |
+| [MarkerCluster JS](https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js) | `sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=` |
+| [MarkerCluster CSS](https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css) | `sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=` |
+| [MarkerCluster standardstil](https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css) | `sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=` |

@@ -36,6 +36,14 @@ CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker P
 
 **Søk.** Søk endrer ingen meldinger. Dato og fylke inngår i nettadressen og kan bli stående i nettleserhistorikken. Opplysninger om konto og økt sendes ikke som søkefelt. Leverandør-ID vises bare i resultatene etter rollekontroll. Portalen sender `Cache-Control: no-store`.
 
+## Planlagt kartside
+
+Ingen kartressurser er koblet til i del 1. Følgende tiltak skal kontrolleres når siden bygges.
+
+- Krev leserrolle ved hvert oppslag. Hold meldingene adskilt fra den offentlige GeoJSON-filen. Gi kartet bare det validerte søkeresultatet. Bruk tekstnoder for meldinger i kartbobler og søkeresultater.
+- UNPKG og flistjenesten kan se nettleserens IP-adresse. Flisene røper også kartutsnittet. Begrens eksterne henvisninger til nettstedets opprinnelse med `strict-origin-when-cross-origin`. Kontroller i nettleseren at søkeverdier, meldinger og øktdata ikke følger med til tredjepart. Kjør markørsøket lokalt.
+- Tredjepartsskript kan lese innholdet på siden. Last dem bare på kartsiden med [faste versjoner og sjekksummer](kilder.md#programvare). Kontroller tekstoversikten ved bortfall av skript og kartfliser. Skill kartfeil fra et gyldig søk med null treff.
+
 ## Før bruk av reelle data
 
 Avklar hvem som tildeler og fjerner tilgang, hvor lenge rapporter lagres, hvordan feil rettes og hvordan data gjenopprettes ved tap. Undersøk om en rapport kan avsløre forhold hos enkeltkunder i små områder. Vurder behovet for database ved flere samtidige brukere.

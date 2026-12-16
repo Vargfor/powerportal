@@ -78,6 +78,20 @@ GET-skjemaet sender `dato` i formatet `dd/mm/åååå` og `fylke` til `oversikt`
 
 `template/oversikt.php` viser gruppene i alfabetisk rekkefølge fra `FYLKER`. Et gyldig søk uten treff viser dato, fylkesvalg og en tommelding med HTTP 200. Kjør `php tester/oversikt.php` for å kontrollere datofilter, norsk midnatt, feltkontroll og fylkesutvalg.
 
+## Planlagt kartside
+
+[Plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) beskriver en egen leserside på `/kart`. Den er ikke opprettet i del 1. Begge sidene skal bruke samme validerte `dato`, `fylke` og grupperte resultat. Fylkesgrensene vises også ved null treff. Hver melding i utvalget får én markør.
+
+CSV inneholder bare fylke som sted. Codex har kontrollert følgende visningspunkter mot [fylkesgrensene](kilder.md#fylkesgrenser). Leaflet bruker breddegrad først for markører. GeoJSON lagrer lengdegrad først.
+
+| Fylke | Nummer | Breddegrad | Lengdegrad |
+|---|---|---:|---:|
+| Buskerud | 33 | 60,25 | 9,15 |
+| Telemark | 40 | 59,50 | 8,60 |
+| Vestfold | 39 | 59,30 | 10,16 |
+
+Bruk en egen markørgruppe per fylke slik at zoom aldri slår sammen ulike fylker. [PinSearch](https://unpkg.com/leaflet.pinsearch@1.0.5/src/Leaflet.PinSearch.js) henter titlene når kontrollen legges til. Den vanlige fokuseringen leter etter en markør på kartet. En markør kan være skjult i en gruppe. Knytt derfor hver unike søketittel til markøren, bruk `focusOnMarker: false` og la [gruppens zoomToShowLayer](https://github.com/Leaflet/Leaflet.markercluster/blob/v1.5.3/src/MarkerClusterGroup.js) åpne markøren før boblen vises. Kontroller i T37 at hele utvalget er søkbart uansett kartutsnitt.
+
 ## Forventet fil etter første gyldige innsending
 
 ```csv

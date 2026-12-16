@@ -33,3 +33,7 @@ Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om a
 5. Endre dato til **17/12/2026** og søk på nytt. I eksemplet er Telemark tomt. Velg **Alle fylker** og søk igjen for å finne Vestfold.
 
 «Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige. Hvis datoen er ugyldig, rett feltet og søk igjen. Hvis meldingene ikke kan leses, prøv igjen senere. Logg ut før du bytter konto.
+
+## Planlagt kartvisning
+
+Kartet er under forberedelse. Bruk meldingsoversikten inntil videre. En markør skal vise hvilket fylke meldingen gjelder. Plasseringen i fylket sier ingenting om hvor leverandøren eller kundene holder til.

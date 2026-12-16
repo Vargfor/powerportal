@@ -168,3 +168,17 @@ Første T30 med bokstavtasten T beholdt «Alle fylker». Med piltaster valgte te
 **Faktisk resultat og status.** Kandidaten bekreftet samlet at alle testene besto. Tilbakemeldingen inneholdt ingen separate målinger per test. HTTP-kodene og nettleserobservasjonene i tabellen kommer fra Codex.
 
 Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-leser) for oppslagene. For T31 kan du sende inn en éndagsmelding for Buskerud i en separat kopi og kontrollere samme melding med begge leserkontoene.
+
+## Dag 4 – Kartgrunnlag
+
+16. desember 2026 kontrollerte Codex [kildene](kilder.md#kartgrunnlag-og-lisenser-16-desember-2026) i minnet. Ingen av bibliotekene ble kjørt. Kandidatens gjennomgang gjenstår.
+
+| Test | Forventet resultat | Faktisk resultat | Status |
+|---|---|---|---|
+| T33 Fylkesutvalg | Én MultiPolygon per fylke med riktig nummer og lukkede ringer | Buskerud 33, Telemark 40 og Vestfold 39 forekom én gang hver med henholdsvis 1, 9 og 10 polygoner. Alle ringer var lukket med minst fire koordinatpar. | Bestått av Codex |
+| T34 Visningspunkter | Hvert punkt ligger i eget fylke, utenfor eventuelle hull | Alle tre [punktene](systemdokumentasjon.md#planlagt-kartside) lå innenfor ved kontroll med strålekryssing. | Bestått av Codex |
+| T35 Bibliotekfiler | Versjonsfestede skript, stilark og lisenser er tilgjengelige | HTTP 200 for tre skript, fire stilark og tre lisensfiler. Sjekksummer beregnet. | Bestått av Codex |
+| T36 Fylkesvalg og sidebytte | Begge lesere får samme dato, fylke og meldinger på begge sider. Telemark har treff 14.–16. desember, bare Vestfold har treff den 17. Buskerud er tomt. | Ikke kjørt | Gjenstår |
+| T37 Grupper og søk | Finn og åpne to like meldinger hver for seg med mus og tastatur, også fra en lukket gruppe utenfor utsnittet. Ett valg åpner én boble. | Ikke kjørt | Gjenstår |
+| T38 Tilgjengelighet og bortfall | Synlig fokus og kreditering ved 320 piksler og 200 % zoom. Tekstsøk fungerer uten kartressurser. | Ikke kjørt | Gjenstår |
+| T39 Tilgang og personvern | Avvis feil rolle, håndter utlogging og ugyldige søk. Vis spesialtegn som tekst. Ingen meldingsdata eller søkeverdier til tredjeparter. | Ikke kjørt | Gjenstår |
