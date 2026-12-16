@@ -55,6 +55,7 @@ try {
 		throw new \RuntimeException('Feil ved lesing av perioder eller felt.');
 	}
 
+	// Sjekker at lesingen blir avvist og at innholdet i testfilen er uendret.
 	$avvis = static function () use ($fil): void {
 		$innhold = file_get_contents($fil);
 		try {

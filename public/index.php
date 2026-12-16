@@ -32,12 +32,14 @@ if ($rolle === null) {
 $router = Router::getInstance();
 $router->setCanvas('portal');
 
+// Viser en side med tittel og beskjed og sender den valgte HTTP-statuskoden.
 $visSide = static function (string $tittel, string $beskjed, int $status = 200) use ($router): void {
 	http_response_code($status);
 	Canvas::title($tittel . ' – Powerportal');
 	$router->setTemplate('start', $tittel, $beskjed);
 };
 
+// Viser innloggingsskjemaet, sjekker innloggingen og sender brukeren til siden for sin rolle.
 $router->bind('pc', '', static function () use ($router, $rolle, $kontoer, $visSide): void {
 	if (!$kontoer) {
 		$visSide('Innlogging er utilgjengelig', 'Kontakt den som har satt opp testkontoene.', 503);
@@ -65,6 +67,7 @@ $router->bind('pc', '', static function () use ($router, $rolle, $kontoer, $visS
 	$router->setTemplate('innlogging', $feil, $id);
 }, [], Router::R_GET | Router::R_HEAD | Router::R_POST);
 
+// Sjekker sikkerhetskoden før brukeren logges ut og sendes tilbake til startsiden.
 $router->bind('pc', 'logg-ut', static function () use ($visSide): void {
 	if (!gyldigToken()) {
 		$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
@@ -79,6 +82,7 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser'] as $sti => $krav)
 	if ($krav === 'leverandor') {
 		$metoder |= Router::R_POST;
 	}
+	// Sjekker tilgangen før leseren får se meldinger eller leverandøren får fylle ut og sende inn skjemaet.
 	$router->bind('pc', $sti, static function () use ($router, $rolle, $krav, $visSide): void {
 		if ($rolle === null) {
 			omdiriger();

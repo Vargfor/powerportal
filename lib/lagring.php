@@ -4,6 +4,7 @@ namespace gimle;
 
 const MELDINGSFELT = ['leverandor_id', 'fylke', 'fra_dato', 'til_dato', 'endring'];
 
+// Sjekker at en lagret rad har gyldig leverandør-ID, fylke, periode og forventet endring.
 function gyldigLagretMelding(array $melding): bool
 {
 	if (!preg_match('/\A[^\x00-\x1F]+\z/u', $melding['leverandor_id'])
@@ -22,6 +23,7 @@ function gyldigLagretMelding(array $melding): bool
 	return $melding['fra_dato'] <= $melding['til_dato'];
 }
 
+// Leser alle meldingene fra CSV-filen. Hvis én rad er ugyldig, avvises hele oversikten.
 function lesMeldinger(): array
 {
 	$sti = STORAGE_DIR . 'meldinger.csv';
@@ -72,7 +74,7 @@ function lesMeldinger(): array
 	}
 }
 
-// Bygg raden i minnet slik at vi kan sjekke antall byte skrevet til filen.
+// Lager én CSV-rad i minnet slik at vi kan sjekke om hele raden ble skrevet til filen.
 function csvLinje(array $felt): string
 {
 	$buffer = fopen('php://memory', 'w+b');
@@ -90,9 +92,11 @@ function csvLinje(array $felt): string
 	}
 }
 
+// Låser CSV-filen og legger til meldingen. Hvis filen er tom, skrives overskriften først.
 function lagreMelding(array $melding): bool
 {
 	$overskrift = csvLinje(MELDINGSFELT);
+	// Henter hver feltverdi i samme rekkefølge som kolonnene i overskriften.
 	$rad = csvLinje(array_map(static fn($felt) => $melding[$felt], MELDINGSFELT));
 	$maske = umask(0027);
 	try {

@@ -5,6 +5,7 @@ namespace gimle;
 const FYLKER = ['Buskerud', 'Telemark', 'Vestfold'];
 const ENDRINGER = ['hoyere' => 'Høyere enn vanlig', 'lavere' => 'Lavere enn vanlig'];
 
+// Beregner hvilke datoer leverandøren kan velge, fra to år før til to år etter dagens dato i Norge.
 function datogrenser(?\DateTimeImmutable $naa = null): array
 {
 	$oslo = new \DateTimeZone('Europe/Oslo');
@@ -21,6 +22,7 @@ function datogrenser(?\DateTimeImmutable $naa = null): array
 	];
 }
 
+// Gjør om en gyldig dato fra dd/mm/åååå til åååå-mm-dd. Gir null hvis datoen er ugyldig.
 function lesDato(string $dato): ?string
 {
 	if (!preg_match('~^([0-9]{2})/([0-9]{2})/([0-9]{4})$~D', $dato, $deler)) {
@@ -33,6 +35,7 @@ function lesDato(string $dato): ?string
 	return "$aar-$maaned-$dag";
 }
 
+// Sjekker fylke, periode og forventet forbruk. Lager meldingen bare hvis alle feltene er gyldige.
 function validerMelding(array $data, string $leverandorId, array $grenser): array
 {
 	$verdier = [];

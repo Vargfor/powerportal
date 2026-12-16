@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace gimle;
 
+// Beholder meldinger som gjelder på valgt dato, også på første og siste dag i perioden.
 // Alle datoene er validert og har formatet YYYY-MM-DD.
 function filtrerDato(array $meldinger, string $dato): array
 {
@@ -16,6 +17,7 @@ function filtrerDato(array $meldinger, string $dato): array
 	return $resultat;
 }
 
+// Sjekker dato og fylke. Uten søkevalg brukes dagens dato i Norge og alle fylker.
 function validerSok(array $data, ?\DateTimeImmutable $naa = null): array
 {
 	$idag = ($naa ?? new \DateTimeImmutable())->setTimezone(new \DateTimeZone('Europe/Oslo'));
@@ -36,6 +38,7 @@ function validerSok(array $data, ?\DateTimeImmutable $naa = null): array
 	return [$verdier, $feil, $sokedato];
 }
 
+// Samler meldingene etter fylke. Har leseren valgt ett fylke, tas bare det fylket med.
 function grupperEtterFylke(array $meldinger, string $valgtFylke): array
 {
 	$grupper = [];
@@ -48,6 +51,7 @@ function grupperEtterFylke(array $meldinger, string $valgtFylke): array
 	return $grupper;
 }
 
+// Gjør om datoen fra åååå-mm-dd i CSV-filen til dd/mm/åååå i oversikten.
 function norskDato(string $dato): string
 {
 	[$aar, $maaned, $dag] = explode('-', $dato);
