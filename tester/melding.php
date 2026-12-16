@@ -63,4 +63,42 @@ foreach ($ugyldige as $felt => $verdier) {
 		}
 	}
 }
+foreach ([
+	['0', '0,001', 'hoyere', '0'],
+	['10000', '12000', 'hoyere', '1'],
+	['4000.125', '0', 'lavere', '0'],
+	['', '', 'lavere', '1'],
+] as [$normal, $forventet, $retning, $rettelse]) {
+	$nye = ['normal_kwh' => $normal, 'forventet_kwh' => $forventet, 'korrigering' => $rettelse];
+	[$verdier, $feil, $melding] = validerMelding($nye + ['endring' => $retning] + $eksempel, 'A', $grenser);
+	if ($feil || $melding === null || $melding['leverandor_id'] !== 'A') {
+		throw new \RuntimeException('Gyldig forbruk eller korrigering ble avvist.');
+	}
+	foreach ($nye as $felt => $verdi) {
+		if ($melding[$felt] !== $verdi || $verdier[$felt] !== $verdi) {
+			throw new \RuntimeException("Feil verdi i $felt.");
+		}
+	}
+}
+foreach ([
+	['', '12', '0', 'normal_kwh'],
+	['10', '', '0', 'forventet_kwh'],
+	['10', '10', '0', 'forventet_kwh'],
+	['10', '9', '0', 'forventet_kwh'],
+	['-1', '0', '0', 'normal_kwh'],
+	['0', '1.2345', '0', 'forventet_kwh'],
+	['0', '1e5', '0', 'forventet_kwh'],
+	['0', '10000000000', '0', 'forventet_kwh'],
+	['0', "2\n", '0', 'forventet_kwh'],
+	[[], '', '0', 'normal_kwh'],
+	['', [], '0', 'forventet_kwh'],
+	['', '', [], 'korrigering'],
+	['', '', 'ja', 'korrigering'],
+] as [$normal, $forventet, $rettelse, $felt]) {
+	$nye = ['normal_kwh' => $normal, 'forventet_kwh' => $forventet, 'korrigering' => $rettelse];
+	[, $feil, $melding] = validerMelding($nye + $eksempel, 'A', $grenser);
+	if ($melding !== null || !isset($feil[$felt])) {
+		throw new \RuntimeException("Manglende feil i $felt.");
+	}
+}
 echo "Alle kontrollene av meldingsfeltene besto.\n";

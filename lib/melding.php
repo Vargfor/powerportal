@@ -44,6 +44,42 @@ function lesWattimer(string $kwh): ?int
 	return (int) $deler[1] * 1000 + (int) str_pad($deler[2] ?? '', 3, '0');
 }
 
+// Kontrollerer at begge dagstall er oppgitt sammen og stemmer med valgt retning.
+function validerForbruk(array $data, string $endring): array
+{
+	$verdier = [];
+	$feil = [];
+	$wh = [];
+	foreach (['normal_kwh', 'forventet_kwh'] as $felt) {
+		$verdi = $data[$felt] ?? '';
+		$verdier[$felt] = is_string($verdi) ? $verdi : '';
+		if ($verdi === '') {
+			continue;
+		}
+		$wh[$felt] = lesWattimer($verdier[$felt]);
+		if ($wh[$felt] === null) {
+			$feil[$felt] = 'Skriv et tall fra 0 og oppover med maks 10 heltallssifre og 3 desimaler.';
+		}
+	}
+	if (!$feil && $wh) {
+		if (!isset($wh['normal_kwh'])) {
+			$feil['normal_kwh'] = 'Oppgi også normalforbruket per dag.';
+		} elseif (!isset($wh['forventet_kwh'])) {
+			$feil['forventet_kwh'] = 'Oppgi også forventet forbruk per dag.';
+		} elseif ($endring === 'hoyere' && $wh['forventet_kwh'] <= $wh['normal_kwh']) {
+			$feil['forventet_kwh'] = 'Forventet forbruk må være høyere enn normalforbruket.';
+		} elseif ($endring === 'lavere' && $wh['forventet_kwh'] >= $wh['normal_kwh']) {
+			$feil['forventet_kwh'] = 'Forventet forbruk må være lavere enn normalforbruket.';
+		}
+	}
+	$rettelse = $data['korrigering'] ?? '0';
+	$verdier['korrigering'] = $rettelse === '1' ? '1' : '0';
+	if ($rettelse !== '0' && $rettelse !== '1') {
+		$feil['korrigering'] = 'Velg om meldingen er en korrigering.';
+	}
+	return [$verdier, $feil];
+}
+
 // Sjekker fylke, periode og forventet forbruk. Lager meldingen bare hvis alle feltene er gyldige.
 function validerMelding(array $data, string $leverandorId, array $grenser): array
 {
@@ -71,6 +107,9 @@ function validerMelding(array $data, string $leverandorId, array $grenser): arra
 	if (!isset(ENDRINGER[$verdier['endring']])) {
 		$feil['endring'] = 'Velg om strømforbruket ventes å bli høyere eller lavere enn vanlig.';
 	}
+	[$forbruk, $forbruksfeil] = validerForbruk($data, $verdier['endring']);
+	$verdier += $forbruk;
+	$feil += $forbruksfeil;
 
 	// Behold norsk dato i skjemaet. Bare en gyldig melding får datoer i CSV-format.
 	$melding = $feil ? null : [
@@ -80,5 +119,8 @@ function validerMelding(array $data, string $leverandorId, array $grenser): arra
 		'til_dato' => $til,
 		'endring' => $verdier['endring'],
 	];
+	if ($melding !== null && ($forbruk['normal_kwh'] !== '' || $forbruk['korrigering'] === '1')) {
+		$melding += $forbruk;
+	}
 	return [$verdier, $feil, $melding];
 }
