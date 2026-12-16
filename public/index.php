@@ -82,8 +82,8 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 	if ($krav === 'leverandor') {
 		$metoder |= Router::R_POST;
 	}
-	// Sjekker tilgangen før brukeren får åpne kartet, lese meldinger eller sende inn skjemaet.
-	$router->bind('pc', $sti, static function () use ($router, $rolle, $sti, $krav, $visSide): void {
+	// Sjekker tilgangen før brukeren får se oversikten med kart eller sende inn skjemaet.
+	$router->bind('pc', $sti, static function () use ($router, $rolle, $krav, $visSide): void {
 		if ($rolle === null) {
 			omdiriger();
 		}
@@ -92,13 +92,9 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 			return;
 		}
 		if ($rolle === 'leser') {
+			// Eldre lenker til kartet bruker samme visning og søkevalg som oversikten.
+			header('Referrer-Policy: strict-origin-when-cross-origin');
 			[$verdier, $feil, $dato] = validerSok($_GET);
-			if ($sti === 'kart' && !$feil) {
-				header('Referrer-Policy: strict-origin-when-cross-origin');
-				Canvas::title('Kart – Powerportal');
-				$router->setTemplate('kart', $verdier);
-				return;
-			}
 			$grupper = [];
 			$lesefeil = false;
 			if ($feil) {

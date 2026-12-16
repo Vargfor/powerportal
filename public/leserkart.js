@@ -3,7 +3,7 @@ const kartstatus = document.getElementById('kartstatus');
 
 // Kontroller at Leaflets stilark faktisk avgrenser kartflisene til kartfeltet.
 if (!window.L || getComputedStyle(kartfelt).overflow !== 'hidden') {
-	kartstatus.textContent = 'Kartet kunne ikke lastes. Bruk meldingsoversikten eller prøv igjen senere.';
+	kartstatus.textContent = 'Kartet kunne ikke lastes. Du kan fortsatt lese meldingene på siden.';
 } else {
 	kartfelt.hidden = false;
 	kartstatus.textContent = '';
@@ -28,7 +28,7 @@ if (!window.L || getComputedStyle(kartfelt).overflow !== 'hidden') {
 			hendelse.tile.classList.add('kartfeil');
 		}
 		kartstatus.textContent = kartfelt.querySelector('.kartfeil')
-			? 'Hele eller deler av kartet mangler. Bruk meldingsoversikten eller prøv igjen senere.'
+			? 'Hele eller deler av kartet mangler. Prøv igjen senere.'
 			: '';
 	});
 	bakgrunn.addTo(kart);

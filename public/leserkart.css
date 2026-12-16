@@ -1,21 +1,32 @@
-body {
-	max-width: none;
-	padding-bottom: 1rem;
-}
-main > p { margin: 0 0 .75rem; }
-.kartmeny {
+body { max-width: 68rem; }
+main { container-type: inline-size; }
+.overskrift {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: .5rem;
-	margin: .75rem 0;
+	margin: 1rem 0;
 }
-.kartmeny h1 { margin: 0; }
+.overskrift h1, .overskrift p { margin: 0; }
+.sok, .oversikt {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+.sok { align-items: end; }
+.sok .dato, .sok select { margin: .25rem 0 0; }
+#datoformat { margin-left: .5rem; }
+.oversikt { margin-top: 1.5rem; }
+.oversikt .treff { margin: 0; }
+.oversikt h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+@container (min-width: 48rem) {
+	.sok { grid-template-columns: minmax(18rem, 22rem) minmax(12rem, 18rem) auto; justify-content: start; }
+	.oversikt { grid-template-columns: minmax(0, 1fr) 42%; gap: 2rem; }
+}
 #kartstatus:empty { margin: 0; }
 #kart {
-	height: max(20rem, 70vh);
-	height: max(20rem, 100dvh - 14rem);
+	height: clamp(18rem, 38cqi, 25rem);
 	border: 1px solid #555;
 }
 #kart .leaflet-bar {
