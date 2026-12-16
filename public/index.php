@@ -118,14 +118,13 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 		$lagret = false;
 		$kontrollert = false;
 		$lagringsfeil = '';
-		$grenser = datogrenser();
 		$_SESSION['innsending'] ??= bin2hex(random_bytes(16));
 		if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 			if (!gyldigToken()) {
 				$visSide('Økten er utløpt', 'Åpne startsiden og prøv igjen.', 403);
 				return;
 			}
-			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto'], $grenser);
+			[$verdier, $feil, $melding] = validerMelding($_POST, $_SESSION['konto']);
 			if ($feil) {
 				http_response_code(422);
 			} elseif (($_POST['innsending'] ?? null) !== $_SESSION['innsending']) {
@@ -154,7 +153,7 @@ foreach (['leverandor' => 'leverandor', 'oversikt' => 'leser', 'kart' => 'leser'
 			unset($_SESSION['melding_lagret']);
 		}
 		Canvas::title(($feil || $lagringsfeil ? 'Feil – ' : '') . 'Meld inn forventet strømforbruk – Powerportal');
-		$router->setTemplate('melding', $verdier, $feil, $lagret, $grenser, $lagringsfeil, $kontrollert);
+		$router->setTemplate('melding', $verdier, $feil, $lagret, $lagringsfeil, $kontrollert);
 	}, [], $metoder);
 }
 

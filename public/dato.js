@@ -2,8 +2,6 @@
 for (const felt of document.querySelectorAll('.dato input[type="text"]')) {
 	const kalender = document.createElement('input');
 	kalender.type = 'date';
-	if (felt.dataset.min) kalender.min = felt.dataset.min;
-	if (felt.dataset.max) kalender.max = felt.dataset.max;
 	felt.inputMode = 'numeric';
 
 	// Oppdaterer kalenderen fra tekstfeltet og setter eller fjerner feilmeldingen for datoen.
@@ -13,8 +11,6 @@ for (const felt of document.querySelectorAll('.dato input[type="text"]')) {
 		let feil = '';
 		if (felt.value && !kalender.value) {
 			feil = 'Skriv en gyldig dato i formatet dd/mm/åååå.';
-		} else if (kalender.validity.rangeUnderflow || kalender.validity.rangeOverflow) {
-			feil = document.getElementById('datoformat').textContent;
 		}
 		felt.setCustomValidity(feil);
 	}

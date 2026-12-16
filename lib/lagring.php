@@ -13,7 +13,6 @@ function gyldigLagretMelding(array $melding): bool
 		return false;
 	}
 
-	// Toårsgrensen gjelder ved innsending. Historiske perioder er fortsatt gyldige.
 	foreach (['fra_dato', 'til_dato'] as $felt) {
 		if (!preg_match('/\A([0-9]{4})-([0-9]{2})-([0-9]{2})\z/', $melding[$felt], $deler)
 			|| !checkdate((int) $deler[2], (int) $deler[3], (int) $deler[1])) {
