@@ -16,7 +16,7 @@ Ved kontroll av meldinger henter serveren avsender fra økten og leser fire obli
 
 | Risiko og konsekvens | Tiltak | Kontroll |
 |---|---|---|
-| Ufullstendige eller selvmotsigende tall gir feil summer | Kontroller begge tall sammen på serveren. Krev ikke-negative verdier, maksimalt ti heltallssifre og tre desimaler og samsvar med retningen. | T45, T46 |
+| Ufullstendige eller selvmotsigende tall gir feil summer | Kontroller begge tall sammen på serveren. Krev ikke-negative verdier, maksimalt ti heltallssifre og tre desimaler og samsvar med valgt nivå. Ved «Som vanlig» må oppgitte tall være like etter omregning til Wh. | T45, T46, T50, T51 |
 | En rettelse endrer en annen leverandørs tall eller feil dato | Behold avsender fra økten. Beregn rettelser bare ved uttrykkelig valg for samme avsender, fylke og dato. | T45 i minnet. Skriving gjenstår. |
 | En prøvemelding havner i historikken uten de nye opplysningene | Avslutt behandlingen før CSV-skriving ved tall eller korrigering. Håndhev rolle, CSRF og engangskode på serveren. | T46, T47 |
 | En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |

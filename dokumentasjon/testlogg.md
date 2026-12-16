@@ -262,3 +262,14 @@ Codex gjennomførte disse kontrollene 16. desember 2026 med PHP 8.4.27 og Chromi
 | T49 · Innmelding og leseroppslag | Kalender og tekstfelt skal godta perioden i T48. Begge lesere skal finne meldingen på begge ender av perioden og få tomt treff dagen etter. | Ingen nedre eller øvre grense i kalenderfeltene. Automatisk datoformat og endring i kalenderfeltet virket. kWh-prøven ga 200 uten lagring. Vanlig innsending ga 303 og korrekt CSV-rad. Begge lesere fant meldingen på start- og sluttdatoen. 01/03/2040 ga ingen treff. |
 
 Uten JavaScript ga 29/02/2100 og omvendt rekkefølge HTTP 422 og uendret fil. Én dag 01/01/2050 ga 303 og treff for begge lesere. Ingen vannrett rulling ved 320 piksler eller 200 % CSS-forstørring i et vindu på 640 piksler. T48 og T49 besto.
+
+## Som vanlig
+
+Codex gjennomførte kontrollene 16. desember 2026. Nettleserprøven brukte Chromium mot en isolert HTTPS-kopi med midlertidige kontoer og egen CSV.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T50 · Felter, CSV og statistikk | Godta like tall og to tomme felt. Tell unike dager med meldt normalt nivå. Skill dette fra null meldinger og fra null i samlet avvik. | Like tall med ulik skrivemåte og to nuller ble godtatt. Avvik på én Wh i begge retninger ble avvist. Alle tre nivåene ble lagret og lest fra samme femkolonners testfil. To normale meldinger på samme dato ga én dag. Tomt fylke og to motsatte avvik som utlignet hverandre ga begge null dager med meldt normalt forbruk. Korrigering av midtdagen ga to dager med økning og én som vanlig. |
+| T51 · Skjema og oversikt | La leverandøren velge med tastatur og oppgi valgfrie tall. Vis «Som vanlig» for begge lesere i perioden og tomt treff dagen etter. | Piltast valgte «Som vanlig» med synlig fokus. Med og uten JavaScript ble ulike tall avvist med 422 og like tall kontrollert med 200 uten skriving. Uten kWh eller korrigering ga innsending 303 og én rad med `normalt`. Begge leserne så «Som vanlig» i Telemark 14/12 og 16/12 og ingen melding 17/12. |
+
+T50 og T51 besto. Ingen vannrett rulling ved 320 piksler eller med 200 % CSS-forstørring i et vindu på 640 piksler. Statistikkberegningen er kontrollert i minnet. Visning i uketabell gjenstår.

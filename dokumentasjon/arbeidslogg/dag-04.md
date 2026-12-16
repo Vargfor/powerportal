@@ -123,3 +123,15 @@
 **Faktisk.** [T48 og T49](../testlogg.md#datoer-uten-toårsgrense) besto i en isolert kopi, også med innsending uten JavaScript. Begge lesere fikk treff på start- og sluttdagen og tomt treff dagen etter. Alle fire PHP-testprogrammer, syntakskontroller og Git-kontroll besto. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
 
 **Gjenstår.** Kandidatens egen gjennomgang av skjemaet. Valget «Som vanlig» er fortsatt et forslag. Lagring av nye felt er ikke koblet til.
+
+### Skjemagjennomgang 16. desember 2026 – Som vanlig
+
+**Kandidatens ønske.** Tilby et tredje valg for normalt forbruk. Da kan leseren skille en forventning om normalt forbruk fra manglende rapportering.
+
+**Codex.** I `3792e6d` ble «Som vanlig» lagt til mellom de to tidligere valgene i `lib/melding.php`. Codex valgte feltverdien `normalt`. Ved oppgitte tall kreves likhet i hele Wh. Skjema, CSV-lesing og oversikt deler samme liste. Hjelpeteksten i `template/melding.php` og opptellingen i `lib/statistikk.php` ble oppdatert sammen med `tester/melding.php`, `tester/lagring.php` og `tester/statistikk.php`. Brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, kilder og testlogg ble oppdatert.
+
+**Forventet.** Én dag per dato med meldt normalt forbruk. Ingen slik dag ved manglende meldinger eller når bare motsatte avvik summerer seg til null. Begge lesere skal se det nye valget i oversikten.
+
+**Faktisk.** [T50 og T51](../testlogg.md#som-vanlig) besto, inkludert én Wh i avvik og korrigering av én dag. Begge lesere fikk riktige treff i testkopien. Alle fire PHP-testprogrammer og syntakskontrollene besto. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Gjenstår.** Kandidatens egen kontroll av det oppdaterte skjemaet. kWh og korrigeringer er fortsatt bare til utprøving. Ta med «Som vanlig» som egen kolonne når statistikksiden bygges. Kartets planlagte hovedtall er fortsatt dager med meldt økning.

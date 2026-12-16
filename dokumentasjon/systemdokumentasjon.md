@@ -41,7 +41,7 @@ Innmelding og søk bruker samme datoformat og kalenderkontroll i `lesDato()`. Da
 
 ### Utprøving av daglig forbruk og korrigering
 
-`validerForbruk()` i `lib/melding.php` godtar to tomme felt eller to ikke-negative kWh-tall. Begge tall må stemme med valgt retning. Like tall passer ingen av retningene. Hvert tall kan ha opptil ti heltallssifre og tre desimaler med komma eller punktum. `lesWattimer()` gjør om til hele Wh før sammenligning og summering. Korrigering er av som standard.
+`validerForbruk()` i `lib/melding.php` godtar to tomme felt eller to ikke-negative kWh-tall. Ved «Som vanlig» må oppgitte tall være nøyaktig like. De to andre valgene krever henholdsvis høyere og lavere forventet forbruk enn normalforbruket. Hvert tall kan ha opptil ti heltallssifre og tre desimaler med komma eller punktum. `lesWattimer()` gjør om til hele Wh før sammenligning og summering. Korrigering er av som standard.
 
 `public/meldingsskjema.js` oppdaterer knappeteksten. Serveren i `public/index.php` kontrollerer også utvidede meldinger uten JavaScript. Ved gyldig kWh-par eller avkrysset korrigering vises en bekreftelse med HTTP 200. Feltene beholdes og lagringsfunksjonen kalles ikke. Bare ordinære meldinger med tomme kWh-felt går til dagens femkolonners CSV.
 
@@ -50,7 +50,7 @@ Innmelding og søk bruker samme datoformat og kalenderkontroll i `lesDato()`. Da
 `beregnStatistikk()` i `lib/statistikk.php` tar validerte meldinger i registreringsrekkefølge og to datoer i formatet `Y-m-d`. Kjør `php tester/statistikk.php` for å prøve beregningen i minnet. Ingen leserrute bruker den ennå.
 
 - Hver kalenderdag i valgt periode, fra og med start til og med slutt i norsk tid, behandles med eksisterende `filtrerDato()` og `grupperEtterFylke()`. Resultatet inneholder hele perioden, fylkessummer og fylker per ISO-uke. Første og siste uke avgrenses til den valgte perioden.
-- En innsending teller én gang i hver periode den berører. Fem meldinger samme dag kan gi én dag med økning. En dato kan telle i begge retninger. Tomme fylker har null meldinger. Eldre rader uten forbrukstall bidrar med retning.
+- En innsending teller én gang i hver periode den berører. Hvert av de tre forbruksnivåene telles én gang per dato i hver gruppe. Samme dato kan derfor telles under flere nivåer. Bare en melding med «Som vanlig» gir utslag i `normalt`. Et samlet kWh-avvik på null eller en dag uten meldinger gir i seg selv ingen slike dager. Rader uten tall bidrar med meldt nivå.
 - For samme leverandør, fylke og dag gjelder siste oppgitte kWh-par. En ordinær melding uten tall beholder tidligere tall. En rad med `korrigering=1` fjerner tidligere retninger og tall fra beregningen for akkurat denne kombinasjonen før den nye raden tas med. Historikken beholdes.
 - Normalforbruk og forventet forbruk summeres for de samme bidragene. Avvik i prosent regnes av samlet normalforbruk og avrundes til to desimaler. Manglende tall gir `null` for forbruk og avvik. Normalforbruk på null gir `null` bare for prosent. Resultatet teller unike leverandører, leverandører med tall og dager med tall.
 
@@ -74,7 +74,7 @@ Kjør `php tester/lagring.php` for å gjenta testen av første og neste rad og a
 | `fylke` | Telemark, Vestfold eller Buskerud |
 | `fra_dato` | Første gyldige kalenderdato i formatet ÅÅÅÅ-MM-DD |
 | `til_dato` | Siste dato, tidligst samme dag som startdatoen |
-| `endring` | `hoyere` eller `lavere`, sammenlignet med vanlig forbruk |
+| `endring` | `hoyere`, `normalt` eller `lavere`. Skjema og oversikt bruker etikettene fra `ENDRINGER`. |
 
 ## Lesing av meldinger
 

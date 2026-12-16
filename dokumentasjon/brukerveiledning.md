@@ -17,8 +17,8 @@ Du kan velge både tidligere og framtidige datoer. Skriv årstallet med fire sif
 
 1. Logg inn med testkontoen `leverandor01`.
 2. Velg **Telemark**. Skriv **14/12/2026** i «Fra og med» og **16/12/2026** i «Til og med». Begge dagene er med i perioden. Du kan også taste åtte sifre, for eksempel `14122026`, så setter skjemaet inn skråstrekene. Hvis knappen **Kalender** vises, kan du velge dato der.
-3. Velg **Høyere enn vanlig** når du forventer at egne kunder vil bruke mer strøm.
-4. Bruk Tab for å gå mellom feltene og piltastene for å skifte mellom høyere og lavere forbruk. Kontroller at du ser hvilket felt som har fokus.
+3. Velg **Høyere enn vanlig** i dette eksempelet. Du kan også velge **Som vanlig** når kundene ventes å bruke like mye strøm som normalt, eller **Lavere enn vanlig** ved nedgang.
+4. Bruk Tab for å gå mellom feltene og piltastene for å skifte mellom de tre valgene. Kontroller at du ser hvilket felt som har fokus.
 5. La begge kWh-feltene stå tomme og la korrigering være av. Velg **Send inn melding**. Hvis en dato er feil, les beskjeden ved feltet og rett datoen. Sluttdatoen kan være samme dag som startdatoen eller senere. Send inn på nytt etter retting.
 6. Se etter **Meldingen er lagret.** Skjemaet tømmes slik at du kan sende inn en ny melding. Logg ut når du er ferdig.
 
@@ -28,11 +28,14 @@ Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om a
 
 1. Velg Telemark, 14.–16. desember 2026 og **Høyere enn vanlig**. Skriv `10000` i normalforbruk og `12000` i forventet forbruk. Tallene gjelder per dag. Du kan bruke komma eller punktum og inntil tre desimaler.
 2. Velg **Kontroller uten å lagre**. Siden bekrefter at opplysningene er gyldige og at meldingen ikke er lagret. Prøv gjerne å tømme bare ett tallfelt for å se feilmeldingen.
-3. Kryss av for **Dette er en korrigering av tidligere melding**. Sett begge datoene til 15. desember, velg **Lavere enn vanlig** og tøm begge tallfeltene. Kontroller igjen. Når lagring av korrigeringer er på plass, vil dette erstatte dine tidligere opplysninger i Telemark bare den 15. desember, også tidligere kWh for den dagen.
+3. Velg **Som vanlig** og skriv `10000` i begge feltene. Velg **Kontroller uten å lagre**. Hvis tallene er ulike, får du en feilmelding ved forventet forbruk.
+4. Kryss av for **Dette er en korrigering av tidligere melding**. Sett begge datoene til 15. desember, velg **Lavere enn vanlig** og tøm begge tallfeltene. Kontroller igjen. Når lagring av korrigeringer er på plass, vil dette erstatte dine tidligere opplysninger i Telemark bare den 15. desember, også tidligere kWh for den dagen.
 
 **Viktig under utprøvingen.** Uten JavaScript står det «Send inn melding» på knappen hele tiden. Serveren kontrollerer meldinger med kWh eller korrigering uten å lagre dem. Hvis begge tallfeltene er tomme og korrigering er av, lagres en gyldig melding som vanlig.
 
 ## Finn meldinger som leser
+
+«Som vanlig» betyr at en leverandør har meldt normalt forbruk. «Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget.
 
 1. Logg inn med `fornybar01` eller `statlig01`. Oversikten viser dagens dato i Norge og alle fylker.
 2. Skriv **15/12/2026** i feltet **Dato**. Du kan også bruke **Kalender** når knappen vises. Uten JavaScript skriver du skråstrekene selv. Du kan søke på både tidligere og framtidige datoer.
