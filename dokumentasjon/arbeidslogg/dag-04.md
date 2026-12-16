@@ -8,7 +8,7 @@
 
 **Endring i planen.** Første forslag lot kartet betjene skjemaet. Versjon 2 foreslo sidefelt og én markør per fylke. Kandidatens avklaringer i versjon 3 gjør kartet til en egen side. Derfor prioriteres kartgrunnlag og visning før tilkobling av Telemark. Testene må også dekke sidebytte og individuelle treff i grupper. Ingen separat endringsbestilling er mottatt i denne økten.
 
-**Codex.** Lagret de tre planene over og opprettet denne loggen. Dokumenterte utvalg, versjoner, lisenser og kreditering i [kilder](../kilder.md#kartgrunnlag-og-lisenser-16-desember-2026), visningspunkter i [systemdokumentasjonen](../systemdokumentasjon.md#planlagt-kartside) og planlagte kontroller i [sikkerhetsvurderingen](../sikkerhetsvurdering.md#planlagt-kartside) og testloggen. [Brukerveiledningen](../brukerveiledning.md#planlagt-kartvisning) forklarer hva et punkt betyr. Codex foreslår OpenStreetMap, Leaflet.markercluster 1.5.3 og tre fylker fra Fylker-S.geojson.
+**Codex.** Lagret de tre planene over og opprettet denne loggen. Dokumenterte utvalg, versjoner, lisenser og kreditering i [kilder](../kilder.md#kartgrunnlag-og-lisenser-16-desember-2026), visningspunkter i [systemdokumentasjonen](../systemdokumentasjon.md#kartside) og planlagte kontroller i [sikkerhetsvurderingen](../sikkerhetsvurdering.md#kartside) og testloggen. [Brukerveiledningen](../brukerveiledning.md#åpne-kartet) beskrev hva et punkt betyr. Codex foreslår OpenStreetMap, Leaflet.markercluster 1.5.3 og tre fylker fra Fylker-S.geojson.
 
 **Problemer og tiltak.** Sandkassen startet ikke. Kontroller ble kjørt med godkjent tilgang utenfor den. PinSearch finner ikke nødvendigvis en skjult markør ved vanlig fokusering. Systemdokumentasjonen beskriver hvordan gruppen kan åpne riktig melding. T37 skal prøve dette i nettleseren.
 
@@ -31,3 +31,15 @@
 **Faktisk.** Etter retting av et falskt treff i kontrollen besto [T40](../testlogg.md#t40--funksjonskommentarer-16-desember-2026). Alle 26 funksjonene har kommentarer. Bare kommentarer ble endret i kodefilene. Sandkassen feilet ved oppstart, og kontrollene ble kjørt med godkjent tilgang utenfor den.
 
 **Gjenstår.** Kandidatens gjennomgang. Del 2 er ikke startet.
+
+## Del 2 – Egen kartside med Leaflet
+
+**Kandidatens beslutning.** Kandidaten ba om å gjennomføre del 2 av versjon 3. Målet er å vurdere bakgrunnskartet før fylkesgrensene tegnes.
+
+**Codex.** I `7d5938b` la Codex til leserruten i `public/index.php`, knappen «Vis kart» i `template/oversikt.php` og kartsiden i `template/kart.php`, `public/kart.css` og `public/kart.js`. Tekstoversikten er fortsatt startsiden. Enkel navigasjon med dato og fylke ble tatt med nå slik at kartet kan prøves fra portalen uten å miste søket. Meldinger og markørsøk følger senere. Oppdaterte systemdokumentasjon, brukerveiledning, sikkerhetsvurdering, kilder og testlogg.
+
+**Forventet.** Begge leserkontoene skal kunne vise kartet, zoome, flytte utsnittet og gå tilbake til samme søk. Uvedkommende skal avvises. Tekstoversikten skal fungere ved kartfeil.
+
+**Faktisk.** [T41](../testlogg.md#t41--bakgrunnskart) besto etter at kontrollen av manglende stilark ble rettet. Sandkassen startet ikke. Codex kjørte kontrollene med godkjent tilgang utenfor den og brukte en isolert kopi til nettlesertesten.
+
+**Stoppunkt.** Kandidatens vurdering av utsnitt, størrelse og navigasjon gjenstår. Del 3 med egne fylkesgrenser er ikke startet.

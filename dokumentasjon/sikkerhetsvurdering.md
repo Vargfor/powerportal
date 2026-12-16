@@ -36,13 +36,13 @@ CSV-filen ligger utenfor `public/` og utelates fra Git. Ved opprettelse bruker P
 
 **Søk.** Søk endrer ingen meldinger. Dato og fylke inngår i nettadressen og kan bli stående i nettleserhistorikken. Opplysninger om konto og økt sendes ikke som søkefelt. Leverandør-ID vises bare i resultatene etter rollekontroll. Portalen sender `Cache-Control: no-store`.
 
-## Planlagt kartside
+## Kartside
 
-Ingen kartressurser er koblet til i del 1. Følgende tiltak skal kontrolleres når siden bygges.
+Kartsiden kontrollerer leserrollen og søkeverdiene før den laster eksterne ressurser. Dato og fylke sendes tilbake i skjulte felt som kan endres i nettleseren. Serveren validerer dem på nytt. Del 2 leser ingen meldinger på kartsiden.
 
-- Krev leserrolle ved hvert oppslag. Hold meldingene adskilt fra den offentlige GeoJSON-filen. Gi kartet bare det validerte søkeresultatet. Bruk tekstnoder for meldinger i kartbobler og søkeresultater.
-- UNPKG og flistjenesten kan se nettleserens IP-adresse. Flisene røper også kartutsnittet. Begrens eksterne henvisninger til nettstedets opprinnelse med `strict-origin-when-cross-origin`. Kontroller i nettleseren at søkeverdier, meldinger og øktdata ikke følger med til tredjepart. Kjør markørsøket lokalt.
-- Tredjepartsskript kan lese innholdet på siden. Last dem bare på kartsiden med [faste versjoner og sjekksummer](kilder.md#programvare). Kontroller tekstoversikten ved bortfall av skript og kartfliser. Skill kartfeil fra et gyldig søk med null treff.
+- UNPKG og flistjenesten kan se nettleserens IP-adresse. Flisene røper også kartutsnittet. `strict-origin-when-cross-origin` begrenser henvisningen til nettstedets opprinnelse. I [T41](testlogg.md#t41--bakgrunnskart) inneholdt eksterne henvisninger verken sti eller søkevalg.
+- Tredjepartsskript kan lese innholdet på siden. Leaflets skript og stilark bruker [fast versjon og sjekksummer](kilder.md#programvare). Disse kontrollerer at filene er uendret. Ved bortfall av kartet kan leseren fortsatt åpne tekstoversikten.
+- Ved tilkobling av meldinger må dataene holdes adskilt fra offentlig GeoJSON. Bruk tekstnoder i kartbobler og søkeresultater. Kjør markørsøket lokalt og kontroller nettverkstrafikken på nytt med fiktive meldinger.
 
 ## Før bruk av reelle data
 

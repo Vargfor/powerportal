@@ -176,12 +176,12 @@ Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-
 | Test | Forventet resultat | Faktisk resultat | Status |
 |---|---|---|---|
 | T33 Fylkesutvalg | Én MultiPolygon per fylke med riktig nummer og lukkede ringer | Buskerud 33, Telemark 40 og Vestfold 39 forekom én gang hver med henholdsvis 1, 9 og 10 polygoner. Alle ringer var lukket med minst fire koordinatpar. | Bestått av Codex |
-| T34 Visningspunkter | Hvert punkt ligger i eget fylke, utenfor eventuelle hull | Alle tre [punktene](systemdokumentasjon.md#planlagt-kartside) lå innenfor ved kontroll med strålekryssing. | Bestått av Codex |
+| T34 Visningspunkter | Hvert punkt ligger i eget fylke, utenfor eventuelle hull | Alle tre [punktene](systemdokumentasjon.md#kartside) lå innenfor ved kontroll med strålekryssing. | Bestått av Codex |
 | T35 Bibliotekfiler | Versjonsfestede skript, stilark og lisenser er tilgjengelige | HTTP 200 for tre skript, fire stilark og tre lisensfiler. Sjekksummer beregnet. | Bestått av Codex |
-| T36 Fylkesvalg og sidebytte | Begge lesere får samme dato, fylke og meldinger på begge sider. Telemark har treff 14.–16. desember, bare Vestfold har treff den 17. Buskerud er tomt. | Ikke kjørt | Gjenstår |
+| T36 Fylkesvalg og sidebytte | Begge lesere får samme dato, fylke og meldinger på begge sider. Telemark har treff 14.–16. desember, bare Vestfold har treff den 17. Buskerud er tomt. | Se [T41](#t41--bakgrunnskart) for del 2 | Delvis testet |
 | T37 Grupper og søk | Finn og åpne to like meldinger hver for seg med mus og tastatur, også fra en lukket gruppe utenfor utsnittet. Ett valg åpner én boble. | Ikke kjørt | Gjenstår |
-| T38 Tilgjengelighet og bortfall | Synlig fokus og kreditering ved 320 piksler og 200 % zoom. Tekstsøk fungerer uten kartressurser. | Ikke kjørt | Gjenstår |
-| T39 Tilgang og personvern | Avvis feil rolle, håndter utlogging og ugyldige søk. Vis spesialtegn som tekst. Ingen meldingsdata eller søkeverdier til tredjeparter. | Ikke kjørt | Gjenstår |
+| T38 Tilgjengelighet og bortfall | Synlig fokus og kreditering ved 320 piksler og 200 % zoom. Tekstsøk fungerer uten kartressurser. | Se [T41](#t41--bakgrunnskart) for del 2 | Delvis testet |
+| T39 Tilgang og personvern | Avvis feil rolle, håndter utlogging og ugyldige søk. Vis spesialtegn som tekst. Ingen meldingsdata eller søkeverdier til tredjeparter. | Se [T41](#t41--bakgrunnskart) for del 2 | Delvis testet |
 
 ### T40 – Funksjonskommentarer 16. desember 2026
 
@@ -190,3 +190,19 @@ Ved ny test kan du følge [veiledningen](brukerveiledning.md#finn-meldinger-som-
 **Faktisk.** Første tekstsøk mistolket kall til `function_exists()` som definisjoner. Etter at søket ble avgrenset til hele nøkkelord, fant Codex kommentarer ved alle 22 PHP-funksjonene og 4 JavaScript-funksjonene. Sammenligning med `2746d09` viste identiske filer når linjer med bare kommentarer ble utelatt.
 
 **Bestått av Codex.** `php -l` for de seks endrede PHP-filene, `node --check public/dato.js`, `php tester/melding.php`, `php tester/oversikt.php`, `php tester/lagring.php` og `git diff --check` besto. Ingen ny nettlesertest ble kjørt.
+
+### T41 – Bakgrunnskart
+
+16. desember 2026 testet Codex del 2 i en isolert HTTPS-kopi med PHP 8.4.27, Gimle, Playwright og Chromium. Kopien hadde egne fiktive kontoer og ingen meldinger. Ingen endringer ble gjort i portalens lagringsmappe.
+
+| Kontroll | Forventet | Faktisk |
+|---|---|---|
+| GET og HEAD på kartet | Begge lesere får 200, leverandør 403 og utlogget bruker omdirigeres | Begge metoder ga 200, 403 og 303 som forventet. Også 303 etter utlogging. |
+| Dato og fylke | Bevar valgene ved retur, vis feltfeil ved ugyldige verdier | Telemark 16/12/2026 ble beholdt. Ugyldig kalenderdato, fylke som liste og dato med HTML ga 422 uten Leaflet. Anførselstegn og vinkelparenteser ble kodet og «før» bevart. |
+| Kart og henvisning | Vis kartfliser, uten søkevalg i eksterne henvisninger | 12 kartfliser, stilark og skript ga 200 ved 1100 × 800. Alle eksterne Referer-hoder inneholdt bare opprinnelsen. |
+| Tastatur og plass | Flytt og zoom kartet. Behold synlig kreditering uten vannrett rulling. | Høyre piltast flyttet kartet. Enter på «Zoom inn» endret nivå fra 7 til 8. Bredde og kreditering besto ved 320 × 640 og ved 200 % CSS-forstørring på 1100 × 800. |
+| Feil og tekstoversikt | Gi beskjed og la leseren gå tilbake | Etter retting ga blokkert Leaflet-skript, stilark og kartfliser hver sin kontroll med synlig beskjed og fungerende retur. Uten JavaScript ble Vestfold 17/12/2026 beholdt. |
+
+**Problem og løsning.** Første kjøring med blokkert Leaflet-stilark ga ingen feilmelding. En sjekk av stilarkobjektet var utilstrekkelig. Etter endring sjekkes det at stilarket faktisk avgrenser kartflisene i kartfeltet. Hele testen besto ved ny kjøring.
+
+**Status.** T41 bestått av Codex. Syntakskontroll av de tre endrede PHP-filene og `public/kart.js`, alle tre PHP-testprogrammene og Git-kontrollen besto. T36, T38 og T39 er delvis dekket. Kart med meldinger, markørsøk, full tastaturkontroll, skjermleser, nettleserens egen zoom og kandidatens gjennomgang gjenstår.

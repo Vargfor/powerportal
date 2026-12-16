@@ -20,6 +20,7 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
 | `leverandor` | GET og POST | Vis skjema eller valider og lagre en melding for innlogget leverandør |
 | `oversikt` | GET og HEAD | Meldingsoversikt for `fornybar01` og `statlig01` |
+| `kart` | GET og HEAD | Bakgrunnskart for de samme to leserkontoene |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
 Beskyttede sider sender utloggede brukere til innlogging og gir HTTP 403 ved feil rolle. Bare leverandøren får sende inn meldinger. Begge leserkontoene har samme søkemuligheter.
@@ -82,9 +83,15 @@ GET-skjemaet sender `dato` i formatet `dd/mm/åååå` og `fylke` til `oversikt`
 
 Skriv en kort kommentar på bokmål rett over hver funksjon i prosjektets PHP- og JavaScript-kode, også i testene. Forklar hva funksjonen gjør og hva resultatet blir. For anonyme funksjoner står kommentaren over linjen som registrerer eller bruker funksjonen.
 
-## Planlagt kartside
+## Kartside
 
-[Plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) beskriver en egen leserside på `/kart`. Den er ikke opprettet i del 1. Begge sidene skal bruke samme validerte `dato`, `fylke` og grupperte resultat. Fylkesgrensene vises også ved null treff. Hver melding i utvalget får én markør.
+Del 2 av [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) beholder meldingsoversikten som startside. «Vis kart» sender skjemaverdiene til `kart` med GET. Etter rollekontroll bruker begge sidene `validerSok()`. Ugyldige valg gir HTTP 422 og det vanlige skjemaet med feltfeil. Ved gyldig søk vises `template/kart.php` uten å lese CSV. Returknappen sender dato og fylke tilbake til `oversikt` for ny validering og søk.
+
+Bare kartsiden laster Leaflet 1.9.4 og de lokale filene `public/kart.css` og `public/kart.js`. Startutsnittet dekker de tre fylkene med yttergrenser avrundet utover fra Fylker-S. Leaflet tilpasser utsnittet til kartfeltet og henter kartfliser fra OpenStreetMap. En statusmelding forklarer hva leseren kan gjøre hvis kartet mangler.
+
+### Videre arbeid med fylker og meldinger
+
+I senere deler skal begge sidene bruke samme grupperte resultat. Fylkesgrensene skal kunne velges også ved null treff. Hver melding i utvalget skal få én markør.
 
 CSV inneholder bare fylke som sted. Codex har kontrollert følgende visningspunkter mot [fylkesgrensene](kilder.md#fylkesgrenser). Leaflet bruker breddegrad først for markører. GeoJSON lagrer lengdegrad først.
 

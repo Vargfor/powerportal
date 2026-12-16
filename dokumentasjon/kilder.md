@@ -42,7 +42,7 @@ Codex sammenholdt PHP-manualen og «User Contributed Notes» med PHP 8.4.27 CLI 
 
 ## Kartgrunnlag og lisenser 16. desember 2026
 
-Kildene gjelder [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md). Codex kontrollerte filene før bruk. Portalen laster foreløpig ingen kartressurser.
+Kildene gjelder [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md). Codex kontrollerte filene før bruk. Del 2 bruker Leaflet 1.9.4 og standardflisene fra OpenStreetMap. Startutsnittet er beregnet fra yttergrensene til de tre fylkene i Fylker-S. Selve fylkesflatene, PinSearch og MarkerCluster er ikke koblet til.
 
 ### Fylkesgrenser
 
@@ -54,7 +54,7 @@ Vis kilde, bearbeiding og lisens med lenker på kartet. Foreslått tekst er «©
 
 ### Bakgrunnskart
 
-Codex anbefaler OpenStreetMap til prototypen. Vis [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) på kartet med lenke til opplysningene om ODbL. Hold krediteringen synlig også ved forstørring og på mobil.
+Kartet viser [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) med lenke til opplysningene om ODbL. Krediteringen ble kontrollert ved forstørring og på mobilbredde.
 
 [Vilkårene for standardflisene](https://operations.osmfoundation.org/policies/tiles/) gjelder i tillegg til datalisensen. Bruk `https://tile.openstreetmap.org/{z}/{x}/{y}.png` for det synlige utsnittet, gyldig Referer og vanlig nettleserlagring etter HTTP-hodene. Unngå forhåndshenting og massenedlasting. Tjenesten gir ingen tilgjengelighetsgaranti.
 
@@ -77,3 +77,11 @@ Behold opphavsrettsmerknader, fullstendige lisensvilkår og ansvarsfraskrivelser
 | [MarkerCluster JS](https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js) | `sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=` |
 | [MarkerCluster CSS](https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css) | `sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=` |
 | [MarkerCluster standardstil](https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css) | `sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=` |
+
+### Kartsiden i del 2
+
+[Leaflet 1.9.4](https://leafletjs.com/reference-1.9.4.html) beskriver startutsnitt med `fitBounds`, zoomkontroller og hendelsene `tileerror` og `tileunload`. [T41](testlogg.md#t41--bakgrunnskart) dekker blant annet feil ved lasting.
+
+Codex leste PHP-manualen og «User Contributed Notes» for [header](https://www.php.net/manual/en/function.header.php) og [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php). Manualen krever at HTTP-hoder settes før utskrift. Kartsiden setter en fast henvisningsregel før malen vises. En bruker beskriver problemer med en hardkodet HTTP-versjon ved statusendring. Denne regelen endrer ingen statuslinje.
+
+Eldre brukerkommentarer advarer om feil tegnsett og anførselstegn. PHP 8.4.27 her bruker UTF-8 og standardflaggene koder begge typer anførselstegn. Malen bruker doble anførselstegn rundt feltverdiene. T41 kontrollerte norsk tekst, anførselstegn og vinkelparenteser ved ugyldig dato.

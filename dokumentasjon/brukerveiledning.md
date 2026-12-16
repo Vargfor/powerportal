@@ -34,6 +34,10 @@ Ved lagringsfeil beholdes feltene. Prøv igjen senere. Hvis du får beskjed om a
 
 «Ingen meldinger for valgt dato» betyr at det mangler meldinger for utvalget. Forbruket kan likevel avvike fra det vanlige. Hvis datoen er ugyldig, rett feltet og søk igjen. Hvis meldingene ikke kan leses, prøv igjen senere. Logg ut før du bytter konto.
 
-## Planlagt kartvisning
+## Åpne kartet
 
-Kartet er under forberedelse. Bruk meldingsoversikten inntil videre. En markør skal vise hvilket fylke meldingen gjelder. Plasseringen i fylket sier ingenting om hvor leverandøren eller kundene holder til.
+1. Logg inn som leser. Velg dato og fylke i meldingsoversikten, og trykk **Vis kart**.
+2. Kartet åpner med Buskerud, Telemark og Vestfold i samme utsnitt. Dra kartet for å flytte det. Bruk **+** og **−** for å zoome. Med tastatur kan du bruke Tab til kartet, piltastene for å flytte det og pluss og minus for å zoome.
+3. Trykk **Meldingsoversikt** for å se meldingene for datoen og fylket du valgte. Du kan også bruke denne knappen hvis kartet mangler eller bare vises delvis.
+
+Foreløpig vises bare bakgrunnskartet med steder og veier. Fylkesvalget endrer ikke kartutsnittet ennå. Bruk tekstoversikten for å sjekke om det finnes meldinger.
