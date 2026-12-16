@@ -301,3 +301,16 @@ Codex testet del 6 den 16. desember 2026. T55 brukte midlertidige filer, T56 en 
 | T57 · Portalserveren | Fem punkter innenfor riktig fylke. Bevar hovedfilen, gi lesetilgang til demofilen og kombiner resultatene riktig. | Alle fem punkter lå innenfor rett fylkesflate i den lokale GeoJSON-filen. To kjøringer ga 21 demomeldinger og uendret sjekksum for de fire opprinnelige radene. Verifisert lesetillatelse for www-data på demofilen. Samlet lesing i PHP ga 25 rader. Telemark 16/12 ga fem meldinger fra fire leverandører, tre med kWh og +10 %. |
 
 **Status.** T55–T57 besto. På portalserveren gjelder en eksisterende Telemark-melding 15.–26. desember. Derfor er det ett treff 17/12. I den isolerte prøven uten denne raden var Telemark tomt 17/12. Innlogget visning på selve portalserveren og kandidatens egen gjennomgang gjenstår.
+
+## Statistikksiden
+
+Codex testet 16. desember 2026 med PHP 8.4.27 og Chromium. Innloggede nettleserprøver brukte en isolert HTTPS-kopi med fiktive kontoer, to ordinære meldinger og de 21 demomeldingene. T61 gjelder portalserveren.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T58 · Beregning og ukegrenser | Samme resultater som daglig beregning. Sideskift skal bevare summene. | 30 perioder med 45 overlappende meldinger ga samme tidligere resultatfelt som `0a8b5f2` for totalsummer, fylker og hver uke. Testprogrammet bekreftet deluker, årsskifte, sommertid og 3 652 059 dager fra 01/01/0001 til 31/12/9999. Første side viste tolv uker. |
+| T59 · Begge lesere | Bevar dato og fylke mellom visninger ved enkeltdagssøk. Vis riktig dekning, avvik, korrigering og tomt treff. | Begge fikk 20 000 mot 22 000 kWh, +10 % og tre av fire med tall i Telemark 16/12. Lenken viste de fire meldingene i kopien. 17/12 var tomt der. 21.–23/12 ga 54 000 mot 55 800 kWh. Vestfold viste sju dager med nedgang uten kWh. 04/01 viste tre av fem med kWh. |
+| T60 · Tilgang, feil og bruk | Avvis feil rolle og ugyldige felt. Støtt tastatur, smale skjermer og søk uten JavaScript. | GET og HEAD ga 303 uten innlogging og 403 for leverandør. Begge lesere fikk 200. Ugyldige datoer, tabellverdier, omvendt periode, ukjent fylke, ugyldig side og HTML i datofelt ga 422. Skade i hver CSV ga 503 uten delsummer. Null i normalforbruk ga +500,125 kWh og «Kan ikke beregnes». Meny med tastatur, sideskift, søk uten JavaScript og bredder fra 320 til 1280 piksler besto. Ingen vannrett siderulling ved 200 % CSS-forstørring fra 640 piksler. |
+| T61 · Portalserver | Beskyttet rute og riktig stilark. Beregningen skal også telle de ekstra ordinære meldingene på serveren. | Ruten ga 303 uten innlogging og stilarket var identisk med den lokale filen. Lesing av serverens CSV-filer i PHP ga fem meldinger for Telemark 16/12, hvorav tre fra demoleverandører. 14.–20/12 ga sju dager med økning, tre dager med tall og 60 000 mot 66 000 kWh. For alle fylker 04.–06/01 ble det +6,82 %. |
+
+**Status.** T58–T61 og de fem PHP-testprogrammene besto. Innlogget gjennomgang på selve portalserveren og kandidatens egen testing gjenstår.

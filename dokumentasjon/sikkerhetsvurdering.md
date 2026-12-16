@@ -43,6 +43,12 @@ CSV-filen, sikkerhetskopien, låsfilen og midlertidige filer ligger i `storage/`
 
 **Demodata.** Opprettingsprogrammet er bare tilgjengelig fra kommandolinjen. Det skriver aldri over eksisterende filer. Demofilen ligger i `storage/`, er utelatt fra Git og har lesetilgang for webserveren. Testinstallasjonen kombinerer begge datakilder. Bruk en installasjon uten demofil ved analyse av bare innsendte meldinger. De oppgitte posisjonene er fiktive og skal ikke tolkes som kontoradresser.
 
+## Statistikk
+
+- Leserruten krever innlogging og riktig rolle for både GET og HEAD. Søk endrer ingen data. Lenker med datoer, fylke og sidenummer bygges med URL-koding og HTML-koding. Ugyldige felt avvises på serveren.
+- Lange perioder kan ellers kreve millioner av dagsberegninger. Nettsiden viser maksimalt tolv uker på hver side og behandler dager med uendret meldingsgrunnlag samlet. Kostnaden øker fortsatt med antall meldinger og ulike start- og sluttdatoer. Stor trafikk og store CSV-filer er ikke belastningstestet.
+- En skadet fil gir 503 uten delsummer. Antall demomeldinger, dekning og manglende kWh vises for å redusere risikoen for at anslag tolkes som målinger eller som hele fylkets forbruk. Se [T58–T61](testlogg.md#statistikksiden).
+
 ## Kartside
 
 Begge leserrutene kontrollerer rolle og søkeverdier før meldinger vises. Kartet lastes automatisk etter vellykket lesing, også ved null treff. Det betyr at eksterne ressurser nå hentes når leseren åpner oversikten. Filnavnene er endret etter at serveren leverte et offentlig stilark ved oppslag på `kart`. Den observerte responsen inneholdt bare CSS. Se [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side).

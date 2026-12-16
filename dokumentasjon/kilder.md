@@ -90,6 +90,14 @@ Eldre brukerkommentarer advarer om feil tegnsett og anførselstegn. PHP 8.4.27 h
 
 [Apache HTTP Server om MultiViews](https://httpd.apache.org/docs/2.4/content-negotiation.html#multiviews) beskriver hvordan serveren kan velge en fil med samme grunnnavn som den forespurte adressen. I [T42](testlogg.md#t42--kart-og-meldinger-på-samme-side) bekreftet både `Content-Location` og sjekksummen hvilken fil portalserveren leverte.
 
+## Statistikksiden 16. desember 2026
+
+Codex brukte [revidert plan](planer/2026-12-16-dag-04-statistikk-v2.md), eksisterende CSV-lesing og kandidatens datofilter. PHP-manualens funksjonsbeskrivelser og «User Contributed Notes» ble gjennomgått for PHP 8.4.27. Se [T58–T61](testlogg.md#statistikksiden).
+
+- [DateTimeZone](https://www.php.net/manual/en/datetimezone.construct.php), [setTimezone](https://www.php.net/manual/en/datetimeimmutable.settimezone.php), [modify](https://www.php.net/manual/en/datetimeimmutable.modify.php) og [diff](https://www.php.net/manual/en/datetime.diff.php) brukes til å finne norsk uke og lengden på delperioder. Sidene hadde ingen brukerkommentarer. Manualen omtaler sommertid ved beregning av differanser. Beregningene starter med kalenderdatoer og teller dager i UTC. Brukermerknaden om ISO-ukeår under [format](https://www.php.net/manual/en/datetime.format.php) ble kontrollert ved nyttår.
+- [ksort](https://www.php.net/manual/en/function.ksort.php) sorterer datoer i formatet ÅÅÅÅ-MM-DD som tekst. [array_values](https://www.php.net/manual/en/function.array-values.php) gir nye nummererte nøkler, slik en bruker påpeker. [array_sum](https://www.php.net/manual/en/function.array-sum.php) summerer bare heltall for antall dager. Kommentarene om ikke-numeriske verdier gjelder andre typer innhold. [intdiv](https://www.php.net/manual/en/function.intdiv.php) brukes med ikke-negativt dagantall og positiv sidestørrelse.
+- [number_format](https://www.php.net/manual/en/function.number-format.php) avrunder ved formatering, også omtalt av brukere. [rtrim](https://www.php.net/manual/en/function.rtrim.php) fjerner enkelttegn. Nuller i desimaldelen fjernes før kommaet for å bevare heltall. [http_build_query](https://www.php.net/manual/en/function.http-build-query.php) brukes med eksplisitt skilletegn og validerte strenger. Brukere bemerker at nullverdier utelates. Tomt fylkesvalg sendes som tom streng. [htmlspecialchars](https://www.php.net/manual/en/function.htmlspecialchars.php) koder ferdige lenker og innskrevne verdier.
+
 ## Fiktive leverandører 16. desember 2026
 
 Navn, steder og tallene for 16. desember kommer fra [statistikkplanen](planer/2026-12-16-dag-04-statistikk.md). Codex laget resten av de fiktive anslagene, ID-ene og de omtrentlige visningspunktene. Ingen virkelige måledata eller kontoradresser ble hentet. Punktene ble kontrollert mot [det lokale fylkesutvalget fra Kartverket via robhop under CC BY 4.0](#fylkesgrenser). Se [T55–T57](testlogg.md#fem-fiktive-leverandører).

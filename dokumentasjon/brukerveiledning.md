@@ -60,6 +60,17 @@ Demomeldinger vises med navn, sted og «(demodata)». De fem leverandørene har 
 
 Tallene i tabellen gjelder bare demomeldingene. Oversikten viser også meldinger som er sendt inn via skjemaet.
 
+## Se statistikk for meldt strømforbruk
+
+1. Logg inn med en leserkonto og velg **Statistikk** i menyen. Første visning gjelder inneværende uke. Har du søkt på en bestemt dato i meldingsoversikten, følger datoen og fylket med.
+2. Skriv **16/12/2026** i begge datofeltene, velg **Telemark** og trykk **Vis statistikk**. Du kan også velge en lengre periode i fortid eller framtid. Både første og siste dato er med.
+3. I eksemplet har tre av fire leverandører oppgitt tall. Disse tre forventer til sammen 22 000 kWh mot normalt 20 000 kWh. Avviket er +2 000 kWh eller +10 %. Tallene er anslag for kundene til leverandørene som har oppgitt kWh.
+4. Velg **Vis meldingene for valgt dato** for å se grunnlaget. Lenken vises når perioden er én dag. Velg **Statistikk** i menyen for å komme tilbake til samme dato og fylke.
+5. Prøv **14/12/2026** til **20/12/2026** i Telemark. I testgrunnlaget på serveren er det meldt høyere forbruk på sju dager, men bare tre dager har kWh-tall. En melding uten tall gjelder også etter 16. desember.
+6. Velg **Alle fylker** for å sammenligne ukene i Buskerud, Telemark og Vestfold. Hvis du velger mer enn tolv uker, kan du bla under tabellen. Oppsummeringen gjelder alltid hele perioden.
+
+Hver dato telles én gang per meldt nivå. To meldinger om økning samme dato gir én dag med økning. Hvis en annen leverandør melder nedgang samme dato, telles dagen også under «Lavere». En strek betyr at forbrukstall mangler. Når samlet normalforbruk er null, står det «Kan ikke beregnes» i prosentfeltet.
+
 ## Åpne kartet
 
 Kartet vises automatisk til høyre for meldingene. På smale skjermer finner du kartet under meldingene. Velg dato og fylke og trykk **Vis meldinger** for å oppdatere listen.

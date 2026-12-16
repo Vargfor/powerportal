@@ -20,6 +20,7 @@ Alle ruter er relative til portalens grunnadresse. Gimles ruter i `public/index.
 | Startsiden | GET og POST | Viser innlogging eller sender innlogget bruker til riktig side |
 | `leverandor` | GET og POST | Vis skjema eller valider og lagre en melding for innlogget leverandør |
 | `oversikt` | GET og HEAD | Meldingsoversikt med kart for `fornybar01` og `statlig01` |
+| `statistikk` | GET og HEAD | Periode, fylke, oppsummering og uketabell for de samme leserkontoene |
 | `kart` | GET og HEAD | Eldre lenker gir samme visning og søkevalg som `oversikt` |
 | `logg-ut` | POST | Avslutter økten og sender brukeren tilbake til innlogging |
 
@@ -45,11 +46,18 @@ Innmelding og søk bruker samme datoformat og kalenderkontroll i `lesDato()`. Da
 
 Alle gyldige meldinger går gjennom samme lagring med og uten JavaScript. `public/index.php` bruker en ny nøkkel for engangskoden i økten slik at et skjema fra utprøvingsfasen blir avvist med HTTP 409.
 
-## Beregning av meldt forbruk
+## Statistikksiden
 
-`beregnStatistikk()` i `lib/statistikk.php` tar validerte meldinger i registreringsrekkefølge og to datoer i formatet `Y-m-d`. Kjør `php tester/statistikk.php` for å prøve beregningen i minnet. Ingen leserrute bruker den ennå.
+`public/index.php` kontrollerer leserrollen før validering og lesing. `lib/statistikkside.php` bruker `lesDato()` for `fra_dato` og `til_dato` og godtar ett av de tre fylkene eller tomt valg for alle. Uten datoer velges mandag til søndag i inneværende uke i Europe/Oslo. Ugyldige verdier gir HTTP 422. Lesefeil gir 503 uten delresultater. Ved et gyldig søk uten treff vises en egen beskjed.
 
-- Hver kalenderdag i valgt periode, fra og med start til og med slutt i norsk tid, behandles med eksisterende `filtrerDato()` og `grupperEtterFylke()`. Resultatet inneholder hele perioden, fylkessummer og fylker per ISO-uke. Første og siste uke avgrenses til den valgte perioden.
+`template/lesermeny.php` lenker mellom de to sidene. Ved eksplisitt søk på én dato følger dato og fylke med. `template/statistikk.php` viser hele utvalget eller de valgte fylkessummene og tilhørende ukerader. `public/uketabell.css` viser hver rad med egne etiketter på smale skjermer.
+
+### Beregning av meldt forbruk
+
+`beregnStatistikk()` i `lib/statistikk.php` tar validerte meldinger fra `lesMeldinger()`, to datoer i formatet `Y-m-d` og et valgfritt sidenummer. Nettsiden sender alltid et sidenummer. Uten sidenummer returnerer funksjonen alle ukene til testene. Kjør `php tester/statistikk.php` for å prøve beregningene i minnet.
+
+- Perioden deles ved starten av en melding, dagen etter en melding slutter og grensene for de synlige ukene. Mellom to slike grenser gjelder de samme meldingene. Kandidatens `filtrerDato()` og `grupperEtterFylke()` brukes på første dato i hver del. Antall dager i delen brukes ved opptelling og summering. Datoene representeres ved midnatt i UTC under tellingen for å unngå variasjoner i døgnlengde ved sommertid.
+- Oppsummeringen og fylkessummene gjelder hele perioden. Ukene avgrenses til valgte datoer og vises tolv om gangen med ISO-ukeår og ukenummer. [T58](testlogg.md#statistikksiden) sammenligner opptellingen med den tidligere beregningen dag for dag.
 - En innsending teller én gang i hver periode den berører. Hvert av de tre forbruksnivåene telles én gang per dato i hver gruppe. Samme dato kan derfor telles under flere nivåer. Bare en melding med «Som vanlig» gir utslag i `normalt`. Et samlet kWh-avvik på null eller en dag uten meldinger gir i seg selv ingen slike dager. Rader uten tall bidrar med meldt nivå.
 - For samme leverandør, fylke og dag gjelder siste oppgitte kWh-par. En ordinær melding uten tall beholder tidligere tall. En rad med `korrigering=1` fjerner tidligere retninger og tall fra beregningen for akkurat denne kombinasjonen før den nye raden tas med. Historikken beholdes.
 - Normalforbruk og forventet forbruk summeres for de samme bidragene. Avvik i prosent regnes av samlet normalforbruk og avrundes til to desimaler. Manglende tall gir `null` for forbruk og avvik. Normalforbruk på null gir `null` bare for prosent. Resultatet teller unike leverandører, leverandører med tall og dager med tall.
@@ -118,7 +126,7 @@ Skriv en kort kommentar på bokmål rett over hver funksjon i prosjektets PHP- o
 
 ## Kartside
 
-Kandidaten endret [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) etter del 2. Begge leserrutene bruker nå samme søk og mal. Ved vellykket lesing inkluderer `template/oversikt.php` kartet fra `template/kart.php`, også når søkeresultatet er tomt. Ved feltfeil eller lesefeil vises feilmeldingen uten kart.
+Kandidaten endret [plan 3](planer/2026-12-16-dag-04-fylkeskart-v3.md) etter del 2. Rutene `oversikt` og `kart` bruker samme søk og mal. Ved vellykket lesing inkluderer `template/oversikt.php` kartet fra `template/kart.php`, også når søkeresultatet er tomt. Ved feltfeil eller lesefeil vises feilmeldingen uten kart.
 
 `public/leserkart.css` plasserer kartet til høyre med 42 % av bredden når innholdet har minst 48 rem tilgjengelig. Ellers følger kartet etter meldingene. `public/leserkart.js` viser bakgrunnskartet med Leaflet 1.9.4 og OpenStreetMap. Startutsnittet dekker de tre fylkene med yttergrenser avrundet utover fra Fylker-S.
 

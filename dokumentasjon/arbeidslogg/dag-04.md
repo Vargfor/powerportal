@@ -165,3 +165,17 @@
 **Faktisk.** [T55–T57](../testlogg.md#fem-fiktive-leverandører) besto. Portalens fire tidligere meldinger ble bevart. Samlet lesing av 25 meldinger ga 20 000 mot 22 000 kWh i Telemark 16/12. Tre av fire rapporterende leverandører der hadde oppgitt tall. Begge leserkontoene ble prøvd i en isolert kopi. Alle fem PHP-testprogrammer, inkludert nye `tester/demodata.php`, og syntakskontrollene besto. Codex oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, kilder og testlogg.
 
 **Gjenstår.** Kandidatens egen gjennomgang er ikke registrert. Neste del er statistikksiden med periodevalg og uketabell. Kartet venter fortsatt.
+
+### Statistikk del 7 – Statistikkside for begge lesere
+
+**Kandidatens valg 16. desember 2026.** Bygg statistikksiden med periodevalg, fylkesfilter, kWh og avvik. Vis dager med høyere, normalt og lavere meldt forbruk. Behold enkeltdagssøket og vent med kartflyttingen.
+
+**Codex, `aa2aad6`.** La til leserruten i `public/index.php`, validering og norsk tallvisning i `lib/statistikkside.php`, felles meny i `template/lesermeny.php` og siden i `template/statistikk.php`. Oppdaterte `template/oversikt.php`, `public/portal.css`, `public/leserkart.css` og `public/uketabell.css`. Et søk på én dato kan åpnes i begge visninger med samme fylke.
+
+**Problem og løsning.** Datoformatet tillater svært lange perioder. For å unngå en beregning per dag deler `lib/statistikk.php` perioden der meldingsgrunnlaget eller synlig uke skifter. Kandidatens datofilter er uendret. Codex valgte norsk kalenderuke som standard og tolv uker per tabellside med summer for hele perioden. Stilarket fikk et eget navn for å unngå tidligere problem med at webserveren leverte CSS på en rute. Sandkassen startet ikke, så kontrollene ble kjørt med godkjent tilgang utenfor den.
+
+**Forventet.** Begge lesere får samme tall. Telemark 16/12 gir 20 000 mot 22 000 kWh og +10 %. Tomme treff, manglende tall og null i normalforbruk skal skilles fra hverandre. Leverandøren skal avvises.
+
+**Faktisk.** [T58–T61](../testlogg.md#statistikksiden) besto. 30 sammenligningsperioder ga samme tall som den tidligere daglige beregningen. Begge testlesere fikk forventet resultat i HTTPS-kopien. På serveren ga de eksisterende filene fem meldinger i Telemark 16/12. I hele uke 51 hadde sju dager meldt økning og tre dager kWh. Alle fem PHP-testprogrammer besto, inkludert utvidet `tester/statistikk.php`. Codex oppdaterte brukerveiledning, systemdokumentasjon, sikkerhetsvurdering, testlogg og kilder.
+
+**Gjenstår.** Kandidatens egen gjennomgang og innlogget visning på selve portalserveren er ikke registrert. Kartet ligger fortsatt ved meldingsoversikten. Flytting og fylkestall hører til del 8.
