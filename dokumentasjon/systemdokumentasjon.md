@@ -1,6 +1,6 @@
 # Powerportal – systemdokumentasjon
 
-Prosjektet bruker PHP 8.4 og Gimle. PHP i kommandolinjen er kontrollert med versjon 8.4.27. Se arbeidsloggen for [dag 2](arbeidslogg/dag-02.md) og [dag 3](arbeidslogg/dag-03.md) for status.
+Prosjektet bruker PHP 8.4 og Gimle. PHP i kommandolinjen er kontrollert med versjon 8.4.27. Arbeidsloggene dekker [innsending og lagring](arbeidslogg/dag-02.md), [meldingsoversikten](arbeidslogg/dag-03.md), [statistikk og kart](arbeidslogg/dag-04.md) og [gjennomkjøringen på dag 5](arbeidslogg/dag-05.md).
 
 ## Utviklingsmiljø
 
@@ -62,6 +62,19 @@ Alle gyldige meldinger går gjennom samme lagring med og uten JavaScript. `publi
 - For samme leverandør, fylke og dag gjelder siste oppgitte kWh-par. En ordinær melding uten tall beholder tidligere tall. En rad med `korrigering=1` fjerner tidligere retninger og tall fra beregningen for akkurat denne kombinasjonen før den nye raden tas med. Historikken beholdes.
 - Normalforbruk og forventet forbruk summeres for de samme bidragene. Avvik i prosent regnes av samlet normalforbruk og avrundes til to desimaler. Manglende tall gir `null` for forbruk og avvik. Normalforbruk på null gir `null` bare for prosent. Resultatet teller unike leverandører, leverandører med tall og dager med tall.
 
+### Regneeksempel for Telemark 16. desember 2026
+
+På utviklingsserveren ga [T67](testlogg.md#dag-5--utviklingsserveren) fem meldinger fra fire leverandører. To meldinger fra samme leverandør manglet kWh. De teller i meldingshistorikken, og leverandøren teller én gang i datagrunnlaget. De tre andre leverandørene oppga disse dagstallene i [demodataene](../cli/demodata.php).
+
+| Leverandør | Normalt (kWh) | Forventet (kWh) | Avvik (kWh) |
+|---|---:|---:|---:|
+| Grenland Energi | 10 000 | 12 000 | +2 000 |
+| Fjellstrøm | 6 000 | 6 600 | +600 |
+| Midtmark Kraft | 4 000 | 3 400 | −600 |
+| **Sum** | **20 000** | **22 000** | **+2 000** |
+
+Avviket er (22 000 − 20 000) / 20 000 × 100 = **+10 %**. To leverandører melder økning og én melder nedgang blant dem som har tall. Datoen teller én gang under «Høyere» og én gang under «Lavere». Kartet viser én dag med økning.
+
 ## Dataflyt og lagring
 
 Leverandøren fyller ut fire obligatoriske felt og kan oppgi to dagstall og merke en korrigering. Serveren henter leverandør-ID fra den innloggede kontoen, kontrollerer tilgang og validerer feltene. Hver innsending, også en korrigering, gir én ny rad i `storage/meldinger.csv`. Leseren kan finne meldingen på fylke og dato.
@@ -71,6 +84,8 @@ CSV passer her fordi prototypen har få meldinger med faste felt. Filen bruker U
 PHP-prosessen må kunne opprette filer i `storage/` og lese og skrive den eksisterende filen. `lib/lagring.php` låser først `meldinger.lock` og åpner så CSV-filen uten å tømme den. Den faste låsfilen samordner skrivere også når selve CSV-filen byttes. Deretter tas eksklusiv lås på CSV-filen. Alle rader valideres før skriving, så kostnaden per innsending vokser med filen. Dette passer prototypens små datamengder.
 
 ### Overgang fra fem til åtte felt
+
+De fem opprinnelige feltene beskriver avsender, fylke, periode og forventet endring. Statistikken trenger også normalforbruk, forventet forbruk og et valg for korrigering. En eldre rad uten kWh gir fortsatt informasjon om retningen. Tomme felt betyr at forbruket er ukjent. Et oppgitt null er en tallverdi.
 
 1. Lesing av en gammel fil gir tomme kWh-felt og `korrigering=0` i minnet. Ingen fil endres ved oppslag. Ulike radlengder, ukjent overskrift og ugyldige verdier stopper både lesing og lagring.
 2. Ved første gyldige innsending mot en fil med fem kolonner skriver `oppgraderCsv()` ny overskrift, tidligere rader i opprinnelig rekkefølge og ny melding i en unik midlertidig fil i samme mappe. `fsync()` synkroniserer filen før byttet.

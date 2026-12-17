@@ -64,12 +64,20 @@ Tallene i tabellen gjelder bare demomeldingene. Oversikten viser også meldinger
 
 1. Logg inn med en leserkonto og velg **Statistikk** i menyen. Første visning gjelder inneværende uke. Har du søkt på en bestemt dato i meldingsoversikten, følger datoen og fylket med.
 2. Skriv **16/12/2026** i begge datofeltene, velg **Telemark** og trykk **Vis statistikk**. Du kan også velge en lengre periode i fortid eller framtid. Både første og siste dato er med.
-3. I eksemplet har tre av fire leverandører oppgitt tall. Disse tre forventer til sammen 22 000 kWh mot normalt 20 000 kWh. Avviket er +2 000 kWh eller +10 %. Tallene er anslag for kundene til leverandørene som har oppgitt kWh.
+3. Les av normalforbruk, forventet forbruk og avvik. Under **Datagrunnlag og rapporteringsdekning** ser du hvor mange leverandører og dager tallene dekker.
 4. Velg **Vis meldingene for valgt dato** for å se grunnlaget. Lenken vises når perioden er én dag. Velg **Statistikk** i menyen for å komme tilbake til samme dato og fylke.
 5. Prøv **14/12/2026** til **20/12/2026** i Telemark. I testgrunnlaget på serveren er det meldt høyere forbruk på sju dager, men bare tre dager har kWh-tall. En melding uten tall gjelder også etter 16. desember.
 6. Velg **Alle fylker** for å sammenligne ukene i Buskerud, Telemark og Vestfold. Hvis du velger mer enn tolv uker, kan du bla under tabellen. Oppsummeringen gjelder alltid hele perioden.
 
 Hver dato telles én gang per meldt nivå. To meldinger om økning samme dato gir én dag med økning. Hvis en annen leverandør melder nedgang samme dato, telles dagen også under «Lavere». En strek betyr at forbrukstall mangler. Når samlet normalforbruk er null, står det «Kan ikke beregnes» i prosentfeltet.
+
+### Sammenlign meldingene med statistikken
+
+1. Åpne **Meldingsoversikt**, søk på **16/12/2026** og **Telemark** og velg **Vis meldinger**. Med demogrunnlaget på utviklingsserveren får du fem meldinger fra fire leverandører. To meldinger er fra samme leverandør og mangler kWh.
+2. Velg **Statistikk**. Kontroller at begge datofeltene viser 16/12/2026 og at fylket fortsatt er Telemark. Under **Datagrunnlag og rapporteringsdekning** ser du at tre av fire leverandører oppga kWh.
+3. Sammenlign forventet forbruk med normalforbruket. Forskjellen er 22 000 − 20 000 = 2 000 kWh. Det er 10 % av 20 000 kWh. Prosenten gjelder de tre leverandørene som oppga tall.
+
+For å prøve et tomt søk, velg **Alle fylker**, skriv **01/02/2027** og **07/02/2027** og velg **Vis statistikk**. Med samme testgrunnlag får du «Ingen meldinger for valgt periode og fylke». Da vet vi ingenting om forventet forbruk i perioden.
 
 ## Åpne kartet
 

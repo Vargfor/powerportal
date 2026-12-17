@@ -21,13 +21,15 @@ Ved kontroll av meldinger henter serveren avsender fra økten og leser fire obli
 | Et åpent skjema fra utprøvingen blir sendt etter overgangen | Bruk ny engangskode for lagring av utvidede meldinger. Kontroller rolle og CSRF før skriving. | T54 |
 | Historikk går tapt ved filbytte | Valider alle rader, lås skriving før åpning, synkroniser den nye filen og bevar den gamle under eget navn før byttet. | T52, T53 |
 | Demodata forveksles med innsendte anslag eller gir utilsiktet tilgang | Hold demomeldinger i egen CSV utenfor webroten. Kontroller ID og fylke, merk hver demoleverandør og behold separat kontofil. | T55–T57 |
-| En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04 |
-| Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27 |
+| En leser sender inn en falsk melding | Kontroller leverandørrollen på serveren og hent avsender fra økten. | T03, T04, T72 |
+| Uvedkommende får se rapporter | Krev leserrolle ved hvert oppslag, også direkte GET og HEAD. Hold CSV-filen utenfor webroten. | T09, T26, T27, T72 |
 | Ugyldige søkeverdier gir misvisende resultater eller tolkes som HTML | Kontroller dato, fylke og datatype før lesing. Kod fritekst, også leverandør-ID, ved visning. | T24, T29 |
 | Et feiltastet årstall kan være en gyldig dato og likevel gi en misvisende oversikt | Kontroller firesifret årstall, kalenderdatoer og rekkefølge på serveren. Alle gyldige årstall i formatet tillates. Be leverandøren se over årstallene før innsending. | T48, T49 |
 | Et annet nettsted utløser en handling i en aktiv økt | Kontroller CSRF-token på serveren. | T11 |
 | Neste bruker på samme maskin får tilgang | Avslutt økten og kontroller tilgang på nytt. | T12 |
 | Samtidige innsendinger eller sideoppdatering skader datagrunnlaget | Lås filen mens den skrives og omdiriger etter lagring. | T08 og separat kontroll med samtidige innsendinger |
+
+**Kontroll 17. desember 2026.** På [utviklingsserveren](testlogg.md#dag-5--utviklingsserveren) fikk begge leserne samme tall. Avslagene ble prøvd i [testkopien](testlogg.md#dag-5--testkopien). Der fikk begge lesere HTTP 403 ved både åpning og innsending på leverandørsiden. Leverandøren fikk 403 på de tre leserrutene og ved innsending uten CSRF-token. Feil dato med riktig rolle og gyldig skjemaøkt ga 422. Bare den gyldige meldingen ble lagret.
 
 Se [testloggen](testlogg.md) for faktisk resultat. At Git ignorerer en fil, sier ikke om webserveren kan levere filen.
 
