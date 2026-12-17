@@ -53,3 +53,25 @@ Begge leserkontoene ble prøvd i en isolert kopi på dag 4. På portalserveren b
 **Faktisk.** Kartvalget beholdt perioden uten vannrett siderulling. Orca identifiserte blant annet startdato, valgt fylke, søkeknapp og kartområde. Ingen retting i portalen var nødvendig ut fra disse prøvene.
 
 **Gjenstår.** Kandidatens egen utprøving. Codex kontrollerte generert taletekst. Lydgjengivelse og full tabellnavigasjon er uprøvd.
+
+## Del 4 – Dokumentasjon
+
+**Kandidatens ønske.** Forklar CSV-overgangen, beregningene, veien fra meldinger til statistikk og hvilke tilganger som er prøvd. Skill egen gjennomgang fra Codex sine tester.
+
+**Codex.** Testresultatene fra del 1–3 er lagret i `259dee2`. Utvidet [systemdokumentasjonen](../systemdokumentasjon.md#overgang-fra-fem-til-åtte-felt) med betydningen av tomme felt og et [regneeksempel](../systemdokumentasjon.md#regneeksempel-for-telemark-16-desember-2026). Oppdaterte [brukerveiledningen](../brukerveiledning.md#sammenlign-meldingene-med-statistikken) og knyttet [sikkerhetsvurderingen](../sikkerhetsvurdering.md#risiko-og-kontroller-for-meldinger) til tilgangstestene i riktig miljø.
+
+**Forventet.** Eksemplet skal kunne etterregnes fra de fiktive meldingene og stemme med T67.
+
+**Faktisk.** Kontrollerte radene for Telemark 16. desember i begge CSV-filene. To meldinger uten kWh kom fra én leverandør. De tre andre oppga henholdsvis 10 000 mot 12 000, 6 000 mot 6 600 og 4 000 mot 3 400 kWh. Tallene stemte. En separat sletting av `template/welcome.php` ble holdt utenfor dokumentasjonsarbeidet.
+
+## Del 5 – Forberedelser til fremføring
+
+**Kandidatens mål.** Øve høyt på oppgave 1 innenfor 10–15 minutter. Vise innsending, oppslag, statistikk og kart i oppgave 2 og forklare valget etter kundens endringsbestilling.
+
+**Codex.** Foreslo en disposisjon på omtrent 12 minutter i [notatene til oppgave 1](../oppgave-1-notater.md). Laget [demoguiden til oppgave 2](../oppgave-2-demo.md) med marsmeldingen i testkopien, regnestykket for Telemark og begrunnelsen for å flytte kartet. Veiledningene fra del 4 og øvingsmateriellet er lagret i `13c283e`.
+
+**Forventet.** Eksemplene skal samsvare med de gjennomførte prøvene. Det skal være mulig å vise portalen uten å endre demogrunnlaget.
+
+**Faktisk.** T67–T69 dekker oppslagene på utviklingsserveren. T70–T73 dekker innsending og oppslag i testkopien. Codex kontrollerte 79 lokale lenker i fag- og øvingsdokumentene og denne loggen før siste loggføring. Git-kontrollen av de lagrede dokumentene besto. Dagens midlertidige testmiljø ble fjernet. Bruk en egen testkopi ved ny innsending.
+
+**Gjenstår for kandidaten.** Velge egne anonymiserte eksempler fra læretiden, øve høyt med tidtaking og gjennomføre demoen selv. Ingen egen gjennomgang er registrert for kandidaten. Gjennomkjøring på jobb-PC, siste fil- og lenkesjekk, PDF-eksport og levering er satt av til fredag.
