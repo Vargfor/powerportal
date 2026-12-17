@@ -328,3 +328,39 @@ Codex testet 16. desember 2026 med PHP 8.4.27 og Chromium i den isolerte HTTPS-k
 | T66 · Portalserver | Beskytt tre ruter, lever oppdaterte filer og behold eksisterende meldinger i analysen. | Alle tre rutene ga 303 uten innlogging. Begge berørte stilark, kartfil og lokalt skript var identiske med prosjektfilene. PHP-lesing av portalens data for 14.–20/12 ga åtte meldinger og samme kWh-summer som T62. Telemark hadde fem meldinger, sju dager med økning og tre med kWh på grunn av den ekstra meldingen i T61. |
 
 **Status.** T62–T66 og fem PHP-testprogrammer besto. Skjermleser, nettleserens egen zoom, innlogget visning på portalserveren og kandidatens egen gjennomgang gjenstår.
+
+## Dag 5 – Utviklingsserveren
+
+17. desember 2026 brukte Codex Chromium via Playwright over HTTPS på selve utviklingsserveren. Først `fornybar01`, så `statlig01`, i separate nettleserøkter. Resultatene gjelder begge kontoene. Se [arbeidsloggen](arbeidslogg/dag-05.md).
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T67 · Telemark 16/12/2026 | Fem meldinger, tre av fire leverandører med kWh, 20 000 normalt og 22 000 forventet | Begge fant fem meldinger. Dato og fylke fulgte med til statistikken. Tallene stemte, med +2 000 kWh og +10 %. Returlenken ga samme fem meldinger. |
+| T68 · Kartvalg 14.–20/12/2026 | Behold perioden og vis bare Telemark i diagram og uketabell | Alle fylker ga 129 000 mot 139 350 kWh. Kartet tegnet 15 fylker. Klikk med første konto og Enter på karttallet med andre beholdt datoene. Begge visninger viste bare Telemark, sju dager med økning og 60 000 mot 66 000 kWh. |
+| T69 · Alle fylker 01.–07/02/2027 | Beskjed om manglende meldinger uten tall i søyler og tabell | «Ingen meldinger for valgt periode og fylke.» Ingen søyler eller uketabell. |
+
+**Status.** T67–T69 besto. Begge øktene ble avsluttet med «Logg ut». Sjekksummene for de to CSV-filene var uendret.
+
+## Dag 5 – Testkopien
+
+17. desember 2026 brukte Codex Chromium og en lokal HTTPS-kopi med tre nye testkontoer, egen lagring og 21 demomeldinger. Ingen innsendinger ble gjort på utviklingsserveren.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T70 · Ugyldig periode før innsending | HTTP 422, feil ved riktig felt og ingen lagring | 31/02/2027 ga feil på startdato. 03/03 til 01/03 ga feil på sluttdato. Begge ga 422, markert felt og ingen meldingsfil. |
+| T71 · Telemark 01.–03/03/2027 | Én rad med høyere forbruk, 1 000 normalt og 1 100 kWh forventet per dag. Begge grensedatoene er med. | Leverandøren fikk kvittering. Begge leserne fant meldingen 1. og 3. mars. 28. februar og 4. mars ga tomt treff. Søk på 31. februar ga 422 og feltfeil. |
+| T72 · Tilgang | Feil rolle og innsending uten sikkerhetskode gir 403. Utlogget bruker omdirigeres. | Leverandøren fikk 403 på oversikt, kart, statistikk og POST uten sikkerhetskode. Begge leserne fikk 403 på GET og POST til leverandørsiden. Statistikk før innlogging, leverandørside og oversikt etter utlogging ga 303. Bare én datarad var lagret. |
+| T73 · Fra melding til kart med tastatur | 3. mars gir 1 000 mot 1 100 kWh. Tre dager gir 3 000 mot 3 300 kWh og +10 %. | Begge leserne fikk dagstallene. Tab nådde Telemark på kartet med en mørk, 3 piksler bred fokusramme. Enter beholdt perioden 1.–3. mars. Sammendrag og uketabell viste riktige summer. |
+
+**Status.** T70–T73 besto. Sjekksummene for serverens to CSV-filer var uendret. Med PHP 8.4.27 besto også `tester/demodata.php`, `tester/lagring.php`, `tester/melding.php`, `tester/oversikt.php` og `tester/statistikk.php`.
+
+### Nettleserzoom og skjermleser
+
+Codex brukte en ny testkopi med demomeldinger, Chromium 134 i et vanlig nettleservindu på en virtuell skjerm og leserkontoen `fornybar01`.
+
+| Test | Forventet | Faktisk |
+|---|---|---|
+| T74 · Nettleserens egen zoom | Statistikksiden kan brukes ved 200 % uten vannrett siderulling. Fylkesvalget beholder perioden. | Ctrl og pluss økte zoom fra 100 til 200 %. Visningsbredden gikk fra 1 300 til 650 CSS-piksler. Innholdet målte 642 piksler både før og etter Enter på Telemark. Alle tre fylkeslenkene var tilgjengelige før valget. 14.–20. desember ble beholdt. |
+| T75 · Kort prøve med Orca 46.1 | Ved Tab skal skjermleseren identifisere datofelt, valgt fylke, søkeknapp og kartområde. | Etter tilbakestilling av zoom ga Orca blant annet «Fra og med», 14/12/2026, «dd/mm/åååå», «Fylke», «Telemark», «Vis statistikk» og «Fylkeskart over Norge». Chromium viste også «Ukestatistikk» som tabell i tilgjengelighetstreet. |
+
+**Status.** T74 og den avgrensede prøven T75 besto. Codex kontrollerte teksten Orca genererte for opplesning. Lydkvalitet, uttale og full navigasjon i tabellen med skjermleser er ikke kontrollert.
